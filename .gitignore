@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+key.properties
+
+# Node / NestJS (backend)
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# IDE / Editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# Database dumps and backups
+*.dump
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
