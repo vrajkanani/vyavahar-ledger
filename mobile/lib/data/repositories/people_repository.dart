@@ -1,0 +1,210 @@
+import 'package:drift/drift.dart';
+
+import '../app_database.dart';
+import '../tables/sync_columns.dart';
+import 'repository_exceptions.dart';
+import 'repository_helpers.dart';
+
+/// Result returned when attempting to create a person.
+sealed class CreatePersonResult {
+  const CreatePersonResult();
+}
+
+/// Returned when a new [Person] row was created.
+final class PersonCreated extends CreatePersonResult {
+  const PersonCreated(this.person);
+
+  final Person person;
+}
+
+/// Returned when one or more active matching people already exist.
+final class DuplicatePeopleFound extends CreatePersonResult {
+  const DuplicatePeopleFound(this.matches);
+
+  final List<Person> matches;
+}
+
+/// Repository for creating, updating, soft-deleting, and querying [Person] rows.
+class PeopleRepository {
+  PeopleRepository(this._db);
+
+  final AppDatabase _db;
+
+  /// Creates a person after checking for active duplicates by phone or
+  /// case-insensitive name + village.
+  ///
+  /// Returns [DuplicatePeopleFound] if matches exist and [allowDuplicate] is
+  /// `false`; otherwise inserts and returns [PersonCreated].
+  Future<CreatePersonResult> create({
+    required String name,
+    String? village,
+    String? phone,
+    String? relation,
+    bool allowDuplicate = false,
+  }) async {
+    final trimmedName = trimRequired(name, 'name');
+    final trimmedVillage = trimOptional(village);
+    final trimmedPhone = trimOptional(phone);
+    final trimmedRelation = trimOptional(relation);
+
+    return _db.transaction(() async {
+      if (!allowDuplicate) {
+        final matches = await _findDuplicates(
+          name: trimmedName,
+          village: trimmedVillage,
+          phone: trimmedPhone,
+        );
+        if (matches.isNotEmpty) {
+          return DuplicatePeopleFound(matches);
+        }
+      }
+
+      final id = generateRowId();
+      final now = utcNow();
+      await _db.into(_db.people).insert(
+            PeopleCompanion.insert(
+              id: Value(id),
+              name: trimmedName,
+              village: Value(trimmedVillage),
+              phone: Value(trimmedPhone),
+              relation: Value(trimmedRelation),
+              createdAt: Value(now),
+              updatedAt: Value(now),
+            ),
+          );
+
+      final created = await _getActiveById(id);
+      return PersonCreated(created);
+    });
+  }
+
+  /// Updates an active person's fields and bumps `updatedAt` (UTC).
+  Future<Person> update({
+    required String id,
+    required String name,
+    String? village,
+    String? phone,
+    String? relation,
+  }) async {
+    final trimmedName = trimRequired(name, 'name');
+    final trimmedVillage = trimOptional(village);
+    final trimmedPhone = trimOptional(phone);
+    final trimmedRelation = trimOptional(relation);
+
+    return _db.transaction(() async {
+      await _getActiveById(id);
+      final now = utcNow();
+
+      await (_db.update(_db.people)
+            ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
+          .write(
+        PeopleCompanion(
+          name: Value(trimmedName),
+          village: Value(trimmedVillage),
+          phone: Value(trimmedPhone),
+          relation: Value(trimmedRelation),
+          updatedAt: Value(now),
+        ),
+      );
+
+      return _getActiveById(id);
+    });
+  }
+
+  /// Soft-deletes a person if they have no active entries.
+  ///
+  /// Throws [ActiveEntriesExistException] when active entries exist, or
+  /// [EntityNotFoundException] when the person is missing/already deleted.
+  Future<void> softDelete(String id) async {
+    await _db.transaction(() async {
+      await _getActiveById(id);
+
+      final activeCount = await countActiveEntries(
+        _db,
+        _db.entries.personId.equals(id),
+      );
+      if (activeCount > 0) {
+        throw ActiveEntriesExistException(
+          'Cannot delete person while active entries exist.',
+          activeEntryCount: activeCount,
+        );
+      }
+
+      final now = utcNow();
+      await (_db.update(_db.people)
+            ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
+          .write(
+        PeopleCompanion(
+          deletedAt: Value(now),
+          updatedAt: Value(now),
+        ),
+      );
+    });
+  }
+
+  /// Watches all active people sorted alphabetically by name.
+  Stream<List<Person>> watchActivePeople() {
+    final query = _db.select(_db.people)
+      ..where((t) => t.deletedAt.isNull())
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.name.lower()),
+        (t) => OrderingTerm.asc(t.name),
+      ]);
+    return query.watch();
+  }
+
+  /// Watches active people whose name matches [query] (case-insensitive,
+  /// LIKE-wildcard-escaped, UTF-8/Gujarati safe).
+  Stream<List<Person>> searchByName(String query) {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) {
+      return watchActivePeople();
+    }
+
+    final escaped = escapeLikePattern(trimmed);
+    final select = _db.select(_db.people)
+      ..where(
+        (t) =>
+            t.deletedAt.isNull() & t.name.like('%$escaped%', escapeChar: r'\'),
+      )
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.name.lower()),
+        (t) => OrderingTerm.asc(t.name),
+      ]);
+    return select.watch();
+  }
+
+  Future<Person> _getActiveById(String id) async {
+    final person = await (_db.select(_db.people)
+          ..where((t) => t.id.equals(id) & t.deletedAt.isNull()))
+        .getSingleOrNull();
+    if (person == null) {
+      throw const EntityNotFoundException('Person not found.');
+    }
+    return person;
+  }
+
+  Future<List<Person>> _findDuplicates({
+    required String name,
+    required String? village,
+    required String? phone,
+  }) {
+    final nameVillageCondition = village == null
+        ? _db.people.name.lower().equals(name.toLowerCase()) &
+            _db.people.village.isNull()
+        : _db.people.name.lower().equals(name.toLowerCase()) &
+            _db.people.village.lower().equals(village.toLowerCase());
+
+    final duplicatePredicate = phone == null
+        ? nameVillageCondition
+        : _db.people.phone.equals(phone) | nameVillageCondition;
+
+    final query = _db.select(_db.people)
+      ..where((t) => t.deletedAt.isNull() & duplicatePredicate)
+      ..orderBy([
+        (t) => OrderingTerm.asc(t.name.lower()),
+        (t) => OrderingTerm.asc(t.name),
+      ]);
+    return query.get();
+  }
+}
