@@ -1,0 +1,71 @@
+{
+  "@@locale": "en",
+  "appTitle": "Vevahar Book – Shagun & Chandlo Diary",
+  "@appTitle": {
+    "description": "Application title"
+  },
+  "languagePickerTitle": "Choose your language",
+  "@languagePickerTitle": {
+    "description": "Heading on the first-launch language picker"
+  },
+  "languagePickerSubtitle": "You can change this anytime in Settings.",
+  "@languagePickerSubtitle": {
+    "description": "Helper text under the language picker heading"
+  },
+  "languageGujarati": "ગુજરાતી",
+  "@languageGujarati": {
+    "description": "Gujarati language option button label"
+  },
+  "languageHindi": "हिन्दी",
+  "@languageHindi": {
+    "description": "Hindi language option button label"
+  },
+  "languageEnglish": "English",
+  "@languageEnglish": {
+    "description": "English language option button label"
+  },
+  "navFunctions": "Functions",
+  "@navFunctions": {
+    "description": "Bottom navigation label and screen title for family functions/events"
+  },
+  "navPeople": "People",
+  "@navPeople": {
+    "description": "Bottom navigation label and screen title for people directory"
+  },
+  "navSettings": "Settings",
+  "@navSettings": {
+    "description": "Bottom navigation label and screen title for settings"
+  },
+  "functionsEmptyTitle": "No functions yet",
+  "@functionsEmptyTitle": {
+    "description": "Empty-state headline on Functions placeholder screen"
+  },
+  "functionsEmptyMessage": "Weddings and family functions you add will appear here.",
+  "@functionsEmptyMessage": {
+    "description": "Empty-state message on Functions placeholder screen"
+  },
+  "peopleEmptyTitle": "No people added yet",
+  "@peopleEmptyTitle": {
+    "description": "Empty-state headline on People placeholder screen"
+  },
+  "peopleEmptyMessage": "Relatives, friends, and guests you record will appear here.",
+  "@peopleEmptyMessage": {
+    "description": "Empty-state message on People placeholder screen"
+  },
+  "settingsLanguageTitle": "App Language",
+  "@settingsLanguageTitle": {
+    "description": "Language section heading in Settings"
+  },
+  "settingsLanguageSubtitle": "Choose the language for buttons and labels.",
+  "@settingsLanguageSubtitle": {
+    "description": "Language section description in Settings"
+  },
+  "settingsSelectedBadge": "Selected",
+  "@settingsSelectedBadge": {
+    "description": "Label indicating the currently active language"
+  },
+  "commonLoading": "Loading...",
+  "@commonLoading": {
+    "description": "Generic loading indicator label"
+  }
+}

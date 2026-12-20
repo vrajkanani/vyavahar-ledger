@@ -1,0 +1,20 @@
+{
+  "@@locale": "gu",
+  "appTitle": "વહેવાર બુક – શગુન અને ચાંદલો ડાયરી",
+  "languagePickerTitle": "તમારી ભાષા પસંદ કરો",
+  "languagePickerSubtitle": "તમે સેટિંગ્સમાંથી ગમે ત્યારે ભાષા બદલી શકશો.",
+  "languageGujarati": "ગુજરાતી",
+  "languageHindi": "हिन्दी",
+  "languageEnglish": "English",
+  "navFunctions": "પ્રસંગો",
+  "navPeople": "લોકો",
+  "navSettings": "સેટિંગ્સ",
+  "functionsEmptyTitle": "હજુ કોઈ પ્રસંગ નથી",
+  "functionsEmptyMessage": "તમે ઉમેરેલા લગ્ન અને ઘરના પ્રસંગો અહીં દેખાશે.",
+  "peopleEmptyTitle": "હજુ કોઈનું નામ ઉમેર્યું નથી",
+  "peopleEmptyMessage": "તમે નોંધેલા સગા-સંબંધી અને મિત્રોના નામ અહીં દેખાશે.",
+  "settingsLanguageTitle": "એપની ભાષા",
+  "settingsLanguageSubtitle": "બટન અને લખાણ માટે ભાષા પસંદ કરો.",
+  "settingsSelectedBadge": "પસંદ કરેલ",
+  "commonLoading": "ખૂલી રહ્યું છે..."
+}

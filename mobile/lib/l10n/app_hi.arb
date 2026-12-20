@@ -1,0 +1,20 @@
+{
+  "@@locale": "hi",
+  "appTitle": "व्यवहार बुक – शगुन और चांदलो डायरी",
+  "languagePickerTitle": "अपनी भाषा चुनें",
+  "languagePickerSubtitle": "आप सेटिंग्स से कभी भी भाषा बदल सकते हैं।",
+  "languageGujarati": "ગુજરાતી",
+  "languageHindi": "हिन्दी",
+  "languageEnglish": "English",
+  "navFunctions": "समारोह",
+  "navPeople": "लोग",
+  "navSettings": "सेटिंग्स",
+  "functionsEmptyTitle": "अभी कोई समारोह नहीं है",
+  "functionsEmptyMessage": "आपके जोड़े गए शादी और परिवार के कार्यक्रम यहाँ दिखेंगे।",
+  "peopleEmptyTitle": "अभी कोई नाम नहीं जोड़ा गया है",
+  "peopleEmptyMessage": "आपके लिखे गए रिश्तेदार और दोस्त यहाँ दिखेंगे।",
+  "settingsLanguageTitle": "ऐप की भाषा",
+  "settingsLanguageSubtitle": "बटन और लिखावट के लिए भाषा चुनें।",
+  "settingsSelectedBadge": "चुनी हुई",
+  "commonLoading": "खुल रहा है..."
+}
