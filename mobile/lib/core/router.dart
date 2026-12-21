@@ -2,45 +2,95 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/events/event_detail_screen.dart';
+import '../../features/events/event_form_screen.dart';
+import '../../features/events/functions_screen.dart';
 import '../../features/home/home_shell_screen.dart';
 import '../../features/home/tab_placeholders.dart';
 import '../../features/settings/language_picker_screen.dart';
 import '../../features/settings/settings_screen.dart';
-import 'l10n/l10n.dart';
+import '../../features/splash/splash_controller.dart';
+import '../../features/splash/splash_screen.dart';
 import 'l10n/locale_controller.dart';
+import 'theme/theme_controller.dart';
+import 'ui/glass_controller.dart';
 
 /// Route paths for the application.
 abstract final class AppRoutes {
-  static const String loading = '/loading';
+  static const String splash = '/splash';
   static const String languagePicker = '/language-picker';
   static const String functions = '/functions';
   static const String people = '/people';
   static const String settings = '/settings';
+  static const String eventCreate = '/events/new';
+
+  static String eventDetail(String eventId) => '/events/$eventId';
+  static String eventEdit(String eventId) => '/events/$eventId/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
   void refresh() => notifyListeners();
 }
 
-/// Provides the app-wide [GoRouter] configured with first-launch language
-/// gating and a three-tab bottom navigation shell.
+CustomTransitionPage<void> _fastFadePage({
+  required LocalKey key,
+  required Widget child,
+}) {
+  return CustomTransitionPage<void>(
+    key: key,
+    child: child,
+    transitionDuration: const Duration(milliseconds: 200),
+    reverseTransitionDuration: const Duration(milliseconds: 150),
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(opacity: animation, child: child);
+    },
+  );
+}
+
+/// Provides the app-wide [GoRouter] starting at the cold-start [SplashScreen]
+/// and routing to the first-launch language picker or Home tabs once both the
+/// splash animation and startup initialization complete.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refreshNotifier = _RouterRefreshNotifier();
+  ref.listen<bool>(
+    splashSessionProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
   ref.listen<AsyncValue<LocaleSelectionState>>(
     localeControllerProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.listen<AsyncValue<bool>>(
+    glassControllerProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.listen<AsyncValue<AppThemePreference>>(
+    themeControllerProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
+  ref.listen<AsyncValue<bool>>(
+    openingAnimationControllerProvider,
     (_, _) => refreshNotifier.refresh(),
   );
   ref.onDispose(refreshNotifier.dispose);
 
   final router = GoRouter(
-    initialLocation: AppRoutes.loading,
+    initialLocation: AppRoutes.splash,
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
+      final splashDone = ref.read(splashSessionProvider);
       final localeAsync = ref.read(localeControllerProvider);
+      final glassAsync = ref.read(glassControllerProvider);
+      final themeAsync = ref.read(themeControllerProvider);
+      final openingAnimAsync = ref.read(openingAnimationControllerProvider);
       final location = state.matchedLocation;
 
-      if (localeAsync.isLoading) {
-        return location == AppRoutes.loading ? null : AppRoutes.loading;
+      if (!splashDone ||
+          localeAsync.isLoading ||
+          glassAsync.isLoading ||
+          themeAsync.isLoading ||
+          openingAnimAsync.isLoading) {
+        return location == AppRoutes.splash ? null : AppRoutes.splash;
       }
 
       final hasChosen = localeAsync.value?.hasChosenLanguage ?? false;
@@ -50,7 +100,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : AppRoutes.languagePicker;
       }
 
-      if (location == AppRoutes.loading ||
+      if (location == AppRoutes.splash ||
           location == AppRoutes.languagePicker ||
           location == '/') {
         return AppRoutes.functions;
@@ -59,23 +109,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(
-        path: AppRoutes.loading,
-        builder: (context, state) => const _StartupLoadingScreen(),
+        path: AppRoutes.splash,
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: const SplashScreen(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.languagePicker,
-        builder: (context, state) => const LanguagePickerScreen(),
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: const LanguagePickerScreen(),
+        ),
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) {
-          return HomeShellScreen(navigationShell: navigationShell);
-        },
+        pageBuilder: (context, state, navigationShell) => _fastFadePage(
+          key: state.pageKey,
+          child: HomeShellScreen(navigationShell: navigationShell),
+        ),
         branches: [
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: AppRoutes.functions,
-                builder: (context, state) => const FunctionsPlaceholderScreen(),
+                builder: (context, state) => const FunctionsScreen(),
               ),
             ],
           ),
@@ -97,36 +154,34 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(
+        path: AppRoutes.eventCreate,
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: const EventFormScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/events/:eventId',
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: EventDetailScreen(
+            eventId: state.pathParameters['eventId']!,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/events/:eventId/edit',
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: EventFormScreen(
+            eventId: state.pathParameters['eventId']!,
+          ),
+        ),
+      ),
     ],
   );
 
   ref.onDispose(router.dispose);
   return router;
 });
-
-class _StartupLoadingScreen extends StatelessWidget {
-  const _StartupLoadingScreen();
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const CircularProgressIndicator(),
-              const SizedBox(height: 16),
-              Text(
-                context.l10n.commonLoading,
-                style: Theme.of(context).textTheme.bodyLarge,
-                textAlign: TextAlign.center,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}

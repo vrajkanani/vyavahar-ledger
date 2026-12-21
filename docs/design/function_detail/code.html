@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Function Detail — Vevahar Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4E7391',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#21303D',
+        'on-primary-container': '#C8DFF2',
+        'secondary': '#7D98B0',
+        'on-secondary': '#0E0E0E',
+        'secondary-container': '#323236',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#0E0E0E',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#161618',
+        'surface-container': '#1B1B1D',
+        'surface-container-high': '#232325',
+        'on-surface-variant': '#9E9EA4',
+        'outline': '#2A2A2D',
+        'outline-variant': '#38383C',
+        'positive': '#2E9E63',
+        'on-positive': '#081C11',
+        'positive-container': '#163323',
+        'on-positive-container': '#7EE2A8',
+        'warning': '#E0961F',
+        'on-warning': '#1A1100',
+        'warning-container': '#36260E',
+        'on-warning-container': '#FFD082',
+        'error': '#F26B6B',
+        'on-error': '#1F0606',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'bar': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    @keyframes iosPageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-enter { animation: iosPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ios-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-x-hidden pb-16" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Telegram Dark Frosted Top Header -->
+    <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-xl border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../functions/Functions.html" onclick="navigateWithTransition(event, this.href)" aria-label="Back to functions" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-secondary-container">
+        <span class="material-symbols-outlined text-2xl text-secondary" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs relative">
+        <!-- Language Translation Button -->
+        <button type="button" onclick="toggleLangMenu()" aria-label="Change language" aria-expanded="false" id="lang-btn" class="inline-flex items-center gap-1.5 min-h-14 px-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container">
+          <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">translate</span>
+          <span id="lang-code" data-design-text-token="label-md" class="text-label-md">EN</span>
+        </button>
+
+        <div id="lang-menu" hidden class="absolute right-14 top-16 w-44 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <button type="button" onclick="setLang(&#39;EN&#39;, &#39;Rahul\&#39;s Wedding&#39;, &#39;Add entry&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">English</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;ગુજ&#39;, &#39;રાહુલના લગ્ન&#39;, &#39;નવી નોંધ ઉમેરો&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ગુજરાતી</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;हिन्दी&#39;, &#39;राहुल की शादी&#39;, &#39;नई एंट्री जोड़ें&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">हिन्दी</span>
+          </button>
+        </div>
+
+        <!-- Edit/Delete Menu Button -->
+        <!-- COMPONENT: button-icon -->
+        <button type="button" onclick="toggleMenu()" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="More options" aria-expanded="false" id="menu-button" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant text-on-surface transition-colors duration-state-change ease-state-change hover:bg-secondary-container">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">more_vert</span>
+        </button>
+
+        <!-- Edit / Delete Menu -->
+        <div id="function-menu" hidden class="absolute right-0 top-16 w-52 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <a href="../create-function/CreateFunction.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 px-gutter-md rounded-lg flex items-center gap-gutter-md text-on-surface hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Edit function</span>
+          </a>
+          <button type="button" onclick="toggleMenu()" class="min-h-14 px-gutter-md rounded-lg flex items-center gap-gutter-md text-error hover:bg-surface-container-high text-left w-full">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Delete function</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ios-enter relative z-10 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Title -->
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">Rahul&#39;s Wedding</h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">12 Dec 2026 • Morbi</p>
+      </div>
+
+      <!-- Summary Card (3 numbers: total cash, entries, gifts) -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full rounded-xl bg-surface-container border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Total cash received</span>
+          <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-positive-container tabular-nums">₹4,56,000</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md pt-gutter-md border-t border-outline">
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">184</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Entries</span>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">12</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Gifts</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Big Slate-Blue Pill Add Entry Button -->
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../add-entry/AddEntry.html" onclick="navigateWithTransition(event, this.href)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm w-full min-h-14 px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label shadow-sm transition-colors duration-state-change ease-state-change active:scale-[0.99]">
+        <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+        <span id="add-entry-label" data-design-text-token="label-lg" class="text-label-lg">Add entry</span>
+      </a>
+
+      <!-- Entries Telegram Grouped Dark List -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-gutter-xs">Entries</h2>
+
+        <div class="rounded-xl bg-surface-container border border-outline divide-y divide-outline overflow-hidden">
+          <!-- Entry 1: Rameshbhai Patel -->
+          <a href="../person-history/PersonHistory.html" onclick="navigateWithTransition(event, this.href)" class="block w-full p-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="min-w-0 flex-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">રમેશભાઈ પટેલ</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Morbi</p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end gap-1">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">₹2,101</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-positive-container text-on-positive-container text-label-md">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">south_west</span>
+                  <span>Received</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Entry 2: Sureshbhai Shah -->
+          <a href="../person-history/PersonHistory.html" onclick="navigateWithTransition(event, this.href)" class="block w-full p-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="min-w-0 flex-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">સુરેશભાઈ શાહ</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Rajkot</p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end gap-1">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">₹5,001</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-positive-container text-on-positive-container text-label-md">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">south_west</span>
+                  <span>Received</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Entry 3: Kiranben Mehta -->
+          <a href="../person-history/PersonHistory.html" onclick="navigateWithTransition(event, this.href)" class="block w-full p-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="min-w-0 flex-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">કિરણબેન મહેતા</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Jamnagar • Silver coin (10g)</p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end gap-1">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">₹1,101</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-positive-container text-on-positive-container text-label-md">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">south_west</span>
+                  <span>Received</span>
+                </span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Entry 4: Jayesh Bhai Vyas -->
+          <a href="../person-history/PersonHistory.html" onclick="navigateWithTransition(event, this.href)" class="block w-full p-gutter-lg hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="min-w-0 flex-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Jayesh Bhai Vyas</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Wankaner</p>
+              </div>
+              <div class="text-right shrink-0 flex flex-col items-end gap-1">
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">₹1,101</span>
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-warning-container text-on-warning-container text-label-md">
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">north_east</span>
+                  <span>Given</span>
+                </span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Transition Loading Overlay -->
+    <div id="ios-loader" hidden class="fixed inset-0 z-50 bg-surface/75 backdrop-blur-md flex items-center justify-center">
+      <div class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-2xl text-secondary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Opening...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('function-menu');
+      const btn = document.getElementById('menu-button');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLang(shortLabel, titleText, ctaText) {
+      document.getElementById('lang-code').textContent = shortLabel;
+      document.getElementById('page-title').textContent = titleText;
+      document.getElementById('add-entry-label').textContent = ctaText;
+      toggleLangMenu();
+    }
+
+    function navigateWithTransition(e, href) {
+      e.preventDefault();
+      document.getElementById('ios-loader').removeAttribute('hidden');
+      setTimeout(() => { window.location.href = href; }, 160);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Entry — Vevahar Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4E7391',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#21303D',
+        'on-primary-container': '#C8DFF2',
+        'secondary': '#7D98B0',
+        'on-secondary': '#0E0E0E',
+        'secondary-container': '#323236',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#0E0E0E',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#161618',
+        'surface-container': '#1B1B1D',
+        'surface-container-high': '#232325',
+        'on-surface-variant': '#9E9EA4',
+        'outline': '#2A2A2D',
+        'outline-variant': '#38383C',
+        'positive': '#2E9E63',
+        'on-positive': '#081C11',
+        'positive-container': '#163323',
+        'on-positive-container': '#7EE2A8',
+        'warning': '#E0961F',
+        'on-warning': '#1A1100',
+        'warning-container': '#36260E',
+        'on-warning-container': '#FFD082',
+        'error': '#F26B6B',
+        'on-error': '#1F0606',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'bar': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    @keyframes iosPageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-enter { animation: iosPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ios-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-x-hidden pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Telegram Dark Frosted Top Header (icon-only back button) -->
+    <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-xl border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../function-detail/FunctionDetail.html" onclick="navigateWithTransition(event, this.href)" aria-label="Back" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-secondary-container">
+        <span class="material-symbols-outlined text-2xl text-secondary" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Rahul&#39;s Wedding</span>
+
+      <div class="relative">
+        <button type="button" onclick="toggleLangMenu()" aria-label="Change language" aria-expanded="false" id="lang-btn" class="inline-flex items-center gap-1.5 min-h-14 px-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container">
+          <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">translate</span>
+          <span id="lang-code" data-design-text-token="label-md" class="text-label-md">EN</span>
+        </button>
+
+        <div id="lang-menu" hidden class="absolute right-0 top-16 w-44 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <button type="button" onclick="setLang(&#39;EN&#39;, &#39;Add entry&#39;, &#39;Save&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">English</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;ગુજ&#39;, &#39;નવી નોંધ ઉમેરો&#39;, &#39;સાચવો&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ગુજરાતી</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;हिन्दी&#39;, &#39;नई एंट्री जोड़ें&#39;, &#39;सहेजें&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ios-enter relative z-10 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Title -->
+      <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Add entry</h1>
+
+      <!-- Person Search + Suggestions -->
+      <section class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: input-field-icon -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Person name</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined text-2xl text-on-surface-variant absolute left-4 pointer-events-none">search</span>
+            <input id="person-search" type="search" value="રમેશભાઈ પટેલ" placeholder="Search name or village..." class="w-full min-h-14 pl-12 pr-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline text-body-lg text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+          </div>
+        </label>
+
+        <!-- Suggestions -->
+        <div class="rounded-xl bg-surface-container border border-outline divide-y divide-outline overflow-hidden">
+          <button type="button" onclick="selectPerson(&#39;રમેશભાઈ પટેલ&#39;)" class="w-full min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left bg-primary-container hover:bg-surface-container-high">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-primary-container">રમેશભાઈ પટેલ</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Morbi • Gave ₹2,100 in 2022</p>
+            </div>
+            <span class="material-symbols-outlined text-2xl text-secondary shrink-0" aria-hidden="true">check_circle</span>
+          </button>
+          <button type="button" onclick="selectPerson(&#39;સુરેશભાઈ શાહ&#39;)" class="w-full min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm text-left hover:bg-surface-container-high">
+            <div class="min-w-0">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">સુરેશભાઈ શાહ</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Rajkot • Gave ₹5,001 in 2024</p>
+            </div>
+            <span class="material-symbols-outlined text-2xl text-on-surface-variant shrink-0" aria-hidden="true">add_circle</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Return Suggestion Banner -->
+      <!-- COMPONENT: card-action -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full rounded-xl bg-warning-container border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-gutter-md">
+          <span class="material-symbols-outlined text-2xl text-on-warning-container shrink-0" aria-hidden="true">lightbulb</span>
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-warning-container">Return suggestion</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">રમેશભાઈ gave you ₹2,100 at your wedding in 2022. Give ₹2,100 or more?</p>
+          </div>
+        </header>
+        <footer>
+          <button type="button" onclick="setAmount(&#39;2100&#39;)" class="inline-flex items-center justify-center min-h-14 px-gutter-xl py-gutter-sm rounded-full bg-primary text-on-primary font-label">
+            <span data-design-text-token="label-lg" class="text-label-lg tabular-nums">Use ₹2,100</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Cash / Gift Choice -->
+      <!-- COMPONENT: tabs-with-icon -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+        <div role="tablist" aria-label="Entry type" class="grid grid-cols-2 p-1 rounded-full bg-surface-container border border-outline gap-1">
+          <button role="tab" id="tab-cash" type="button" aria-selected="true" tabindex="0" onclick="switchEntryType(&#39;cash&#39;)" class="min-h-14 px-gutter-lg py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">payments</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Cash</span>
+          </button>
+          <button role="tab" id="tab-gift" type="button" aria-selected="false" tabindex="-1" onclick="switchEntryType(&#39;gift&#39;)" class="min-h-14 px-gutter-lg py-gutter-sm rounded-full text-on-surface-variant font-label flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">redeem</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Gift</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Very Large Amount Display + Quick Shagun Chips + Big Number Pad -->
+      <section id="cash-section" class="flex flex-col gap-gutter-md">
+        <div class="w-full rounded-xl bg-surface-container border border-outline p-gutter-lg text-center">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant block mb-1">Amount</span>
+          <div id="amount-display" data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface tabular-nums">₹2,101</div>
+        </div>
+
+        <!-- Quick-Amount Shagun Chips -->
+        <div class="flex flex-wrap gap-gutter-sm" aria-label="Quick shagun amounts">
+          <button type="button" onclick="setAmount(&#39;101&#39;)" class="amount-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg tabular-nums">₹101</button>
+          <button type="button" onclick="setAmount(&#39;501&#39;)" class="amount-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg tabular-nums">₹501</button>
+          <button type="button" onclick="setAmount(&#39;1101&#39;)" class="amount-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg tabular-nums">₹1,101</button>
+          <button type="button" onclick="setAmount(&#39;2101&#39;)" class="amount-chip min-h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg tabular-nums">₹2,101</button>
+          <button type="button" onclick="setAmount(&#39;5001&#39;)" class="amount-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg tabular-nums">₹5,001</button>
+          <button type="button" onclick="setAmount(&#39;11001&#39;)" class="amount-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg tabular-nums">₹11,001</button>
+        </div>
+
+        <!-- Big Number Pad -->
+        <div class="grid grid-cols-3 gap-gutter-sm" aria-label="Number pad">
+          <button type="button" onclick="appendDigit(&#39;1&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">1</button>
+          <button type="button" onclick="appendDigit(&#39;2&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">2</button>
+          <button type="button" onclick="appendDigit(&#39;3&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">3</button>
+          <button type="button" onclick="appendDigit(&#39;4&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">4</button>
+          <button type="button" onclick="appendDigit(&#39;5&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">5</button>
+          <button type="button" onclick="appendDigit(&#39;6&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">6</button>
+          <button type="button" onclick="appendDigit(&#39;7&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">7</button>
+          <button type="button" onclick="appendDigit(&#39;8&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">8</button>
+          <button type="button" onclick="appendDigit(&#39;9&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">9</button>
+          <button type="button" onclick="appendDigit(&#39;00&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">00</button>
+          <button type="button" onclick="appendDigit(&#39;0&#39;)" class="min-h-14 rounded-lg bg-surface-container border border-outline text-headline-md font-headline text-on-surface active:bg-surface-container-high">0</button>
+          <button type="button" onclick="backspaceDigit()" aria-label="Backspace" class="min-h-14 rounded-lg bg-surface-container-high border border-outline text-on-surface flex items-center justify-center active:bg-secondary-container">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">backspace</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Relation Chips + Other Manual Input -->
+      <section class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Relation</span>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" onclick="selectRelation(this, false)" class="rel-chip min-h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg">Mama</button>
+          <button type="button" onclick="selectRelation(this, false)" class="rel-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg">Kaka</button>
+          <button type="button" onclick="selectRelation(this, false)" class="rel-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg">Friend</button>
+          <button type="button" onclick="selectRelation(this, false)" class="rel-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg">Neighbour</button>
+          <button type="button" onclick="selectRelation(this, true)" class="rel-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg">Other</button>
+        </div>
+        <div id="other-relation-wrap" hidden class="pt-gutter-xs">
+          <input id="other-relation-input" type="text" placeholder="Enter relation manually (e.g. Masa, Fua)..." class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+        </div>
+      </section>
+
+      <!-- Optional Note with Voice Microphone Button -->
+      <section class="flex flex-col gap-gutter-xs">
+        <label for="entry-note" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Note (optional)</label>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="entry-note" type="text" placeholder="e.g. Envelope with silver coin" class="flex-1 min-h-14 px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+          <!-- COMPONENT: button-mic -->
+          <button type="button" data-component-id="button-mic" data-component-type="button" data-component-variant="icon" aria-label="Speak note" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">mic</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Two Floating Pill Buttons (No Outer Bar Background) -->
+    <div class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 grid grid-cols-2 gap-gutter-sm">
+      <!-- COMPONENT: button-secondary -->
+      <a href="../function-detail/FunctionDetail.html" onclick="navigateWithTransition(event, this.href)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-14 px-gutter-md py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant shadow-2xl font-label text-center">
+        <span id="save-btn-label" data-design-text-token="label-lg" class="text-label-lg">Save</span>
+      </a>
+      <!-- COMPONENT: button-primary -->
+      <button type="button" onclick="resetForNext()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-14 px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary shadow-2xl font-label text-center">
+        <span data-design-text-token="label-lg" class="text-label-lg">Save &amp; next</span>
+      </button>
+    </div>
+
+    <!-- Transition Loading Overlay -->
+    <div id="ios-loader" hidden class="fixed inset-0 z-50 bg-surface/75 backdrop-blur-md flex items-center justify-center">
+      <div class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-2xl text-secondary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Saving...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rawAmount = '2101';
+
+    function formatINR(numStr) {
+      if (!numStr) return '₹0';
+      const n = parseInt(numStr, 10);
+      if (isNaN(n)) return '₹0';
+      return '₹' + n.toLocaleString('en-IN');
+    }
+
+    function updateDisplay() {
+      document.getElementById('amount-display').textContent = formatINR(rawAmount);
+    }
+
+    function setAmount(val) {
+      rawAmount = val;
+      updateDisplay();
+    }
+
+    function appendDigit(d) {
+      if (rawAmount === '0') rawAmount = '';
+      if (rawAmount.length >= 7) return;
+      rawAmount += d;
+      updateDisplay();
+    }
+
+    function backspaceDigit() {
+      rawAmount = rawAmount.slice(0, -1) || '0';
+      updateDisplay();
+    }
+
+    function selectPerson(name) {
+      document.getElementById('person-search').value = name;
+    }
+
+    function selectRelation(btn, isOther) {
+      document.querySelectorAll('.rel-chip').forEach(el => {
+        el.className = 'rel-chip min-h-14 px-gutter-lg rounded-full bg-surface-container border border-outline text-on-surface font-label text-label-lg';
+      });
+      btn.className = 'rel-chip min-h-14 px-gutter-lg rounded-full bg-primary text-on-primary font-label text-label-lg';
+      const otherWrap = document.getElementById('other-relation-wrap');
+      if (isOther) {
+        otherWrap.removeAttribute('hidden');
+        document.getElementById('other-relation-input').focus();
+      } else {
+        otherWrap.setAttribute('hidden', '');
+      }
+    }
+
+    function switchEntryType(type) {
+      const isCash = type === 'cash';
+      const tabCash = document.getElementById('tab-cash');
+      const tabGift = document.getElementById('tab-gift');
+      tabCash.setAttribute('aria-selected', String(isCash));
+      tabGift.setAttribute('aria-selected', String(!isCash));
+      tabCash.className = isCash
+        ? 'min-h-14 px-gutter-lg py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change'
+        : 'min-h-14 px-gutter-lg py-gutter-sm rounded-full text-on-surface-variant font-label flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change';
+      tabGift.className = !isCash
+        ? 'min-h-14 px-gutter-lg py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change'
+        : 'min-h-14 px-gutter-lg py-gutter-sm rounded-full text-on-surface-variant font-label flex items-center justify-center gap-gutter-sm transition-colors duration-state-change ease-state-change';
+    }
+
+    function resetForNext() {
+      document.getElementById('person-search').value = '';
+      document.getElementById('entry-note').value = '';
+      rawAmount = '0';
+      updateDisplay();
+    }
+
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLang(shortLabel, titleText, saveText) {
+      document.getElementById('lang-code').textContent = shortLabel;
+      document.getElementById('page-title').textContent = titleText;
+      document.getElementById('save-btn-label').textContent = saveText;
+      toggleLangMenu();
+    }
+
+    function navigateWithTransition(e, href) {
+      e.preventDefault();
+      document.getElementById('ios-loader').removeAttribute('hidden');
+      setTimeout(() => { window.location.href = href; }, 160);
+    }
+  </script>
+
+
+</body></html>

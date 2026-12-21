@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Functions — Vevahar Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4E7391',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#21303D',
+        'on-primary-container': '#C8DFF2',
+        'secondary': '#7D98B0',
+        'on-secondary': '#0E0E0E',
+        'secondary-container': '#323236',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#0E0E0E',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#161618',
+        'surface-container': '#1B1B1D',
+        'surface-container-high': '#232325',
+        'on-surface-variant': '#9E9EA4',
+        'outline': '#2A2A2D',
+        'outline-variant': '#38383C',
+        'positive': '#2E9E63',
+        'on-positive': '#081C11',
+        'positive-container': '#163323',
+        'on-positive-container': '#7EE2A8',
+        'warning': '#E0961F',
+        'on-warning': '#1A1100',
+        'warning-container': '#36260E',
+        'on-warning-container': '#FFD082',
+        'error': '#F26B6B',
+        'on-error': '#1F0606',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'bar': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    @keyframes iosPageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-enter { animation: iosPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ios-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-x-hidden pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Telegram Dark Frosted Top Header -->
+    <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-xl border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vevahar Book</span>
+      </div>
+
+      <!-- Top-Right Language Pill -->
+      <div class="relative">
+        <button type="button" onclick="toggleLangMenu()" aria-label="Change language" aria-expanded="false" id="lang-btn" class="inline-flex items-center gap-1.5 min-h-14 px-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">translate</span>
+          <span id="lang-code" data-design-text-token="label-md" class="text-label-md">EN</span>
+        </button>
+
+        <div id="lang-menu" hidden class="absolute right-0 top-16 w-44 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <button type="button" onclick="setLang(&#39;en&#39;, &#39;EN&#39;, &#39;Functions&#39;, &#39;Create function&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">English</span>
+            <span class="material-symbols-outlined text-lg text-secondary" aria-hidden="true">check</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;gu&#39;, &#39;ગુજ&#39;, &#39;પ્રસંગો (Functions)&#39;, &#39;નવો પ્રસંગ ઉમેરો&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ગુજરાતી</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;hi&#39;, &#39;हिन्दी&#39;, &#39;समारोह (Functions)&#39;, &#39;नया समारोह जोड़ें&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ios-enter relative z-10 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Page Title -->
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Functions</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Shagun &amp; Chandlo Diary</p>
+      </div>
+
+      <!-- Telegram-style Pill Search Bar -->
+      <label class="flex flex-col w-full">
+        <span class="sr-only">Search functions</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-2xl text-on-surface-variant absolute left-4 pointer-events-none">search</span>
+          <input id="func-search" type="search" oninput="filterFunctions()" placeholder="Search function or city..." class="w-full min-h-14 pl-12 pr-gutter-lg py-gutter-sm rounded-full bg-surface-container-high border border-outline text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+        </div>
+      </label>
+
+      <!-- Telegram Dark Pill Segmented Tabs: Upcoming / Past -->
+      <!-- COMPONENT: tabs-horizontal -->
+      <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="w-full flex flex-col gap-gutter-lg">
+        <div role="tablist" aria-label="Function timeframe" class="grid grid-cols-2 p-1 rounded-full bg-surface-container border border-outline gap-1">
+          <button role="tab" id="tab-upcoming" type="button" aria-selected="false" aria-controls="panel-upcoming" tabindex="-1" onclick="switchTab(&#39;upcoming&#39;)" class="min-h-14 px-gutter-lg py-gutter-sm rounded-full text-on-surface-variant font-label flex items-center justify-center transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Upcoming (1)</span>
+          </button>
+          <button role="tab" id="tab-past" type="button" aria-selected="true" aria-controls="panel-past" tabindex="0" onclick="switchTab(&#39;past&#39;)" class="min-h-14 px-gutter-lg py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Past (2)</span>
+          </button>
+        </div>
+
+        <!-- Upcoming Panel -->
+        <div role="tabpanel" id="panel-upcoming" aria-labelledby="tab-upcoming" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+          <!-- COMPONENT: card-interactive -->
+          <a href="../function-detail/FunctionDetail.html" onclick="navigateWithTransition(event, this.href)" data-name="suresh son engagement rajkot" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="func-card block w-full rounded-xl bg-surface-container border border-outline p-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start gap-gutter-md mb-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-warning text-on-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">diamond</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Suresh&#39;s Son&#39;s Engagement</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3 Jan 2027 • Rajkot</p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-warning-container text-on-warning-container text-label-md">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">directions_walk</span>
+                <span>I attended</span>
+              </span>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-1 text-label-lg text-secondary">
+                <span>View</span>
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_right</span>
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Past Panel -->
+        <div role="tabpanel" id="panel-past" aria-labelledby="tab-past" tabindex="0" class="flex flex-col gap-gutter-md">
+          <!-- Function 1: Rahul's Wedding (Hosted at my home) -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="../function-detail/FunctionDetail.html" onclick="navigateWithTransition(event, this.href)" data-name="rahul wedding morbi" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="func-card block w-full rounded-xl bg-surface-container border border-outline p-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start gap-gutter-md mb-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-positive text-on-positive flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">celebration</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Rahul&#39;s Wedding</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">12 Dec 2026 • Morbi</p>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline">
+              <div class="flex items-center justify-between gap-gutter-sm flex-wrap">
+                <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-positive-container text-on-positive-container text-label-md">
+                  <span class="material-symbols-outlined text-lg" aria-hidden="true">home</span>
+                  <span>Hosted at my home</span>
+                </span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">184 entries</span>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-gutter-sm">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Total received</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-positive-container tabular-nums">₹4,56,000</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Function 2: Housewarming - Patel Family -->
+          <!-- COMPONENT: card-interactive -->
+          <a href="../function-detail/FunctionDetail.html" onclick="navigateWithTransition(event, this.href)" data-name="housewarming patel family jamnagar" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="func-card block w-full rounded-xl bg-surface-container border border-outline p-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <header class="flex items-start gap-gutter-md mb-gutter-md">
+              <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-2xl" aria-hidden="true">cottage</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Housewarming – Patel Family</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">20 Nov 2026 • Jamnagar</p>
+              </div>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline">
+              <span data-design-text-token="label-md" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded-full bg-warning-container text-on-warning-container text-label-md">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">directions_walk</span>
+                <span>I attended</span>
+              </span>
+              <span data-design-text-token="label-lg" class="inline-flex items-center gap-1 text-label-lg text-secondary">
+                <span>View</span>
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">chevron_right</span>
+              </span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Floating Circular Create Function FAB (Telegram style) -->
+    <a href="../create-function/CreateFunction.html" onclick="navigateWithTransition(event, this.href)" aria-label="Create function" class="fixed bottom-28 right-6 w-14 h-14 rounded-full bg-primary text-on-primary shadow-2xl flex items-center justify-center z-30 transition-transform duration-state-change ease-state-change hover:opacity-95 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <span class="material-symbols-outlined text-2xl" aria-hidden="true">add</span>
+    </a>
+
+    <!-- Telegram Dark Frosted Floating Bottom Navigation Pill -->
+    <nav aria-label="Main navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 rounded-full bg-surface-container/85 backdrop-blur-2xl border border-outline-variant/60 shadow-2xl p-1.5">
+      <div class="grid grid-cols-3 gap-1">
+        <a href="Functions.html" aria-current="page" class="min-h-14 rounded-full bg-secondary-container text-on-secondary-container flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1.5 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">event_note</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Functions</span>
+        </a>
+        <a href="../people/People.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1.5 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">People</span>
+        </a>
+        <a href="../settings/Settings.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1.5 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Transition Loading Overlay -->
+    <div id="ios-loader" hidden class="fixed inset-0 z-50 bg-surface/75 backdrop-blur-md flex items-center justify-center">
+      <div class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-2xl text-secondary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Opening...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const isUpcoming = tab === 'upcoming';
+      const tabUpcoming = document.getElementById('tab-upcoming');
+      const tabPast = document.getElementById('tab-past');
+      const panelUpcoming = document.getElementById('panel-upcoming');
+      const panelPast = document.getElementById('panel-past');
+
+      tabUpcoming.setAttribute('aria-selected', String(isUpcoming));
+      tabUpcoming.setAttribute('tabindex', isUpcoming ? '0' : '-1');
+      tabUpcoming.className = isUpcoming
+        ? 'min-h-14 px-gutter-lg py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change'
+        : 'min-h-14 px-gutter-lg py-gutter-sm rounded-full text-on-surface-variant font-label flex items-center justify-center transition-colors duration-state-change ease-state-change';
+
+      tabPast.setAttribute('aria-selected', String(!isUpcoming));
+      tabPast.setAttribute('tabindex', !isUpcoming ? '0' : '-1');
+      tabPast.className = !isUpcoming
+        ? 'min-h-14 px-gutter-lg py-gutter-sm rounded-full bg-secondary-container text-on-secondary-container font-label flex items-center justify-center shadow-sm transition-colors duration-state-change ease-state-change'
+        : 'min-h-14 px-gutter-lg py-gutter-sm rounded-full text-on-surface-variant font-label flex items-center justify-center transition-colors duration-state-change ease-state-change';
+
+      if (isUpcoming) {
+        panelUpcoming.removeAttribute('hidden');
+        panelPast.setAttribute('hidden', '');
+      } else {
+        panelPast.removeAttribute('hidden');
+        panelUpcoming.setAttribute('hidden', '');
+      }
+    }
+
+    function filterFunctions() {
+      const q = document.getElementById('func-search').value.trim().toLowerCase();
+      document.querySelectorAll('.func-card').forEach(card => {
+        const name = (card.getAttribute('data-name') || '').toLowerCase();
+        if (!q || name.includes(q)) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLang(code, shortLabel, titleText, ctaText) {
+      document.getElementById('lang-code').textContent = shortLabel;
+      document.getElementById('page-title').textContent = titleText;
+      toggleLangMenu();
+    }
+
+    function navigateWithTransition(e, href) {
+      e.preventDefault();
+      document.getElementById('ios-loader').removeAttribute('hidden');
+      setTimeout(() => { window.location.href = href; }, 160);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Function — Vevahar Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4E7391',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#21303D',
+        'on-primary-container': '#C8DFF2',
+        'secondary': '#7D98B0',
+        'on-secondary': '#0E0E0E',
+        'secondary-container': '#323236',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#0E0E0E',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#161618',
+        'surface-container': '#1B1B1D',
+        'surface-container-high': '#232325',
+        'on-surface-variant': '#9E9EA4',
+        'outline': '#2A2A2D',
+        'outline-variant': '#38383C',
+        'positive': '#2E9E63',
+        'on-positive': '#081C11',
+        'positive-container': '#163323',
+        'on-positive-container': '#7EE2A8',
+        'warning': '#E0961F',
+        'on-warning': '#1A1100',
+        'warning-container': '#36260E',
+        'on-warning-container': '#FFD082',
+        'error': '#F26B6B',
+        'on-error': '#1F0606',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'bar': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    @keyframes iosPageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-enter { animation: iosPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ios-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-x-hidden pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Telegram Dark Frosted Top Header (icon-only back button) -->
+    <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-xl border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../functions/Functions.html" onclick="navigateWithTransition(event, this.href)" aria-label="Back to functions" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-secondary-container">
+        <span class="material-symbols-outlined text-2xl text-secondary" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">New Function</span>
+
+      <div class="relative">
+        <button type="button" onclick="toggleLangMenu()" aria-label="Change language" aria-expanded="false" id="lang-btn" class="inline-flex items-center gap-1.5 min-h-14 px-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container">
+          <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">translate</span>
+          <span id="lang-code" data-design-text-token="label-md" class="text-label-md">EN</span>
+        </button>
+
+        <div id="lang-menu" hidden class="absolute right-0 top-16 w-44 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <button type="button" onclick="setLang(&#39;EN&#39;, &#39;Create function&#39;, &#39;Save&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">English</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;ગુજ&#39;, &#39;નવો પ્રસંગ બનાવો&#39;, &#39;સાચવો (Save)&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ગુજરાતી</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;हिन्दी&#39;, &#39;नया समारोह बनाएं&#39;, &#39;सहेजें (Save)&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ios-enter relative z-10 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Page Title -->
+      <h1 id="page-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create function</h1>
+
+      <!-- Section 1: iOS-Themed Function Type Dropdown -->
+      <section class="flex flex-col gap-gutter-sm relative">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">1. Type of function</span>
+        <button type="button" id="type-dropdown-btn" onclick="toggleTypeDropdown()" aria-expanded="false" aria-haspopup="listbox" class="w-full min-h-14 px-gutter-lg py-gutter-sm rounded-xl bg-surface-container border border-outline-variant text-on-surface flex items-center justify-between gap-gutter-md hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-md">
+            <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span id="selected-type-icon" class="material-symbols-outlined text-xl" aria-hidden="true">celebration</span>
+            </span>
+            <span id="selected-type-label" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wedding</span>
+          </span>
+          <span class="material-symbols-outlined text-2xl text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </button>
+
+        <!-- iOS Dark Frosted Dropdown Menu -->
+        <div id="type-dropdown-menu" hidden role="listbox" class="rounded-xl bg-surface-container/95 backdrop-blur-2xl border border-outline-variant shadow-2xl divide-y divide-outline overflow-hidden">
+          <button type="button" role="option" onclick="selectType(&#39;Wedding&#39;, &#39;celebration&#39;, this)" class="type-opt w-full min-h-14 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">celebration</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Wedding</span>
+            </span>
+            <span class="material-symbols-outlined text-xl text-secondary type-check" aria-hidden="true">check</span>
+          </button>
+          <button type="button" role="option" onclick="selectType(&#39;Engagement&#39;, &#39;diamond&#39;, this)" class="type-opt w-full min-h-14 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">diamond</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Engagement</span>
+            </span>
+            <span class="material-symbols-outlined text-xl text-secondary type-check opacity-0" aria-hidden="true">check</span>
+          </button>
+          <button type="button" role="option" onclick="selectType(&#39;Housewarming&#39;, &#39;cottage&#39;, this)" class="type-opt w-full min-h-14 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">cottage</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Housewarming</span>
+            </span>
+            <span class="material-symbols-outlined text-xl text-secondary type-check opacity-0" aria-hidden="true">check</span>
+          </button>
+          <button type="button" role="option" onclick="selectType(&#39;Baby shower&#39;, &#39;child_friendly&#39;, this)" class="type-opt w-full min-h-14 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">child_friendly</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Baby shower</span>
+            </span>
+            <span class="material-symbols-outlined text-xl text-secondary type-check opacity-0" aria-hidden="true">check</span>
+          </button>
+          <button type="button" role="option" onclick="selectType(&#39;Memorial&#39;, &#39;candle&#39;, this)" class="type-opt w-full min-h-14 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">candle</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Memorial</span>
+            </span>
+            <span class="material-symbols-outlined text-xl text-secondary type-check opacity-0" aria-hidden="true">check</span>
+          </button>
+          <button type="button" role="option" onclick="selectType(&#39;Other&#39;, &#39;event&#39;, this)" class="type-opt w-full min-h-14 px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">event</span>
+              <span data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Other</span>
+            </span>
+            <span class="material-symbols-outlined text-xl text-secondary type-check opacity-0" aria-hidden="true">check</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 2: Direction -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">2. Whose function is it?</h2>
+        <div class="flex flex-col gap-gutter-md" role="radiogroup" aria-label="Function direction">
+          <button type="button" onclick="selectDirection(this)" class="dir-tile w-full min-h-14 p-gutter-lg rounded-xl bg-primary-container border-2 border-secondary text-on-primary-container flex items-center gap-gutter-md text-left transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">home</span>
+            <div class="flex-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md block">Function at my home</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant block">We are hosting &amp; receiving shagun</span>
+            </div>
+            <span class="material-symbols-outlined text-2xl shrink-0 dir-check" aria-hidden="true">check_circle</span>
+          </button>
+          <button type="button" onclick="selectDirection(this)" class="dir-tile w-full min-h-14 p-gutter-lg rounded-xl bg-surface-container border border-outline text-on-surface flex items-center gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-high">
+            <span class="material-symbols-outlined text-2xl text-secondary shrink-0" aria-hidden="true">directions_walk</span>
+            <div class="flex-1">
+              <span data-design-text-token="title-md" class="font-title text-title-md block">I attended a function</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant block">We are giving shagun to someone</span>
+            </div>
+            <span class="material-symbols-outlined text-2xl text-on-surface-variant shrink-0 dir-check" aria-hidden="true">radio_button_unchecked</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section 3: Title, Custom Date Picker, Optional Place -->
+      <section class="flex flex-col gap-gutter-lg">
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Function title</span>
+          <input id="function-title-input" type="text" value="Wedding – Family Function" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high border border-outline-variant text-body-lg text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+        </label>
+
+        <!-- Custom Themed Date Picker -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Date</span>
+          <button type="button" onclick="toggleDatePicker()" aria-expanded="false" id="date-btn" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-xl bg-surface-container-high border border-outline-variant flex items-center justify-between text-on-surface hover:bg-secondary-container">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-2xl text-secondary" aria-hidden="true">calendar_today</span>
+              <span id="selected-date-label" data-design-text-token="body-lg" class="font-body text-body-lg">Today, 20 Dec 2026</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Change</span>
+          </button>
+
+          <!-- Custom Dark iOS/Telegram Date Picker Card (Full Month) -->
+          <div id="custom-date-picker" hidden class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">December 2026</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="selectDate(&#39;Today, 20 Dec 2026&#39;, null)" class="px-gutter-md py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">Today</button>
+                <button type="button" onclick="selectDate(&#39;3 Jan 2027&#39;, null)" class="px-gutter-md py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-md">Next mo</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-label-md text-on-surface-variant">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center">
+              <span></span><span></span>
+              <button type="button" onclick="selectDate(&#39;1 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">1</button>
+              <button type="button" onclick="selectDate(&#39;2 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">2</button>
+              <button type="button" onclick="selectDate(&#39;3 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">3</button>
+              <button type="button" onclick="selectDate(&#39;4 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">4</button>
+              <button type="button" onclick="selectDate(&#39;5 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">5</button>
+              <button type="button" onclick="selectDate(&#39;6 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">6</button>
+              <button type="button" onclick="selectDate(&#39;7 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">7</button>
+              <button type="button" onclick="selectDate(&#39;8 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">8</button>
+              <button type="button" onclick="selectDate(&#39;9 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">9</button>
+              <button type="button" onclick="selectDate(&#39;10 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">10</button>
+              <button type="button" onclick="selectDate(&#39;11 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">11</button>
+              <button type="button" onclick="selectDate(&#39;12 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">12</button>
+              <button type="button" onclick="selectDate(&#39;13 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">13</button>
+              <button type="button" onclick="selectDate(&#39;14 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">14</button>
+              <button type="button" onclick="selectDate(&#39;15 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">15</button>
+              <button type="button" onclick="selectDate(&#39;16 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">16</button>
+              <button type="button" onclick="selectDate(&#39;17 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">17</button>
+              <button type="button" onclick="selectDate(&#39;18 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">18</button>
+              <button type="button" onclick="selectDate(&#39;19 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">19</button>
+              <button type="button" onclick="selectDate(&#39;Today, 20 Dec 2026&#39;, this)" class="date-day h-10 rounded-full bg-primary text-on-primary font-label text-label-md">20</button>
+              <button type="button" onclick="selectDate(&#39;21 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">21</button>
+              <button type="button" onclick="selectDate(&#39;22 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">22</button>
+              <button type="button" onclick="selectDate(&#39;23 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">23</button>
+              <button type="button" onclick="selectDate(&#39;24 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">24</button>
+              <button type="button" onclick="selectDate(&#39;25 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">25</button>
+              <button type="button" onclick="selectDate(&#39;26 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">26</button>
+              <button type="button" onclick="selectDate(&#39;27 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">27</button>
+              <button type="button" onclick="selectDate(&#39;28 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">28</button>
+              <button type="button" onclick="selectDate(&#39;29 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">29</button>
+              <button type="button" onclick="selectDate(&#39;30 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">30</button>
+              <button type="button" onclick="selectDate(&#39;31 Dec 2026&#39;, this)" class="date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md">31</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Place -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Place (optional)</span>
+          <input type="text" placeholder="Village, city, or wadi name (e.g. Morbi)" class="w-full min-h-14 px-gutter-lg py-gutter-md rounded-lg bg-surface-container-high border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20">
+        </label>
+      </section>
+    </main>
+
+    <!-- Floating Save Pill Button (No Outer Bar Background) -->
+    <!-- COMPONENT: button-primary -->
+    <a href="../function-detail/FunctionDetail.html" onclick="navigateWithTransition(event, this.href)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="fixed bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 inline-flex items-center justify-center min-h-14 px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary font-label shadow-2xl transition-colors duration-state-change ease-state-change active:scale-[0.99]">
+      <span id="save-btn-label" data-design-text-token="label-lg" class="text-label-lg">Save</span>
+    </a>
+
+    <!-- Transition Loading Overlay -->
+    <div id="ios-loader" hidden class="fixed inset-0 z-50 bg-surface/75 backdrop-blur-md flex items-center justify-center">
+      <div class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-2xl text-secondary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Saving...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTypeDropdown() {
+      const menu = document.getElementById('type-dropdown-menu');
+      const btn = document.getElementById('type-dropdown-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectType(typeName, iconName, optBtn) {
+      document.getElementById('selected-type-label').textContent = typeName;
+      document.getElementById('selected-type-icon').textContent = iconName;
+      document.getElementById('function-title-input').value = typeName + ' – Family Function';
+      document.querySelectorAll('.type-check').forEach(c => c.classList.add('opacity-0'));
+      optBtn.querySelector('.type-check').classList.remove('opacity-0');
+      toggleTypeDropdown();
+    }
+
+    function toggleDatePicker() {
+      const picker = document.getElementById('custom-date-picker');
+      const btn = document.getElementById('date-btn');
+      const isHidden = picker.hasAttribute('hidden');
+      if (isHidden) {
+        picker.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        picker.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function selectDate(label, el) {
+      document.getElementById('selected-date-label').textContent = label;
+      if (el && el.classList) {
+        document.querySelectorAll('.date-day').forEach(d => {
+          d.className = 'date-day h-10 rounded-full text-on-surface hover:bg-surface-container-high font-label text-label-md';
+        });
+        el.className = 'date-day h-10 rounded-full bg-primary text-on-primary font-label text-label-md';
+      }
+      toggleDatePicker();
+    }
+
+    function selectDirection(btn) {
+      document.querySelectorAll('.dir-tile').forEach(el => {
+        el.className = 'dir-tile w-full min-h-14 p-gutter-lg rounded-xl bg-surface-container border border-outline text-on-surface flex items-center gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-surface-container-high';
+        el.querySelector('.dir-check').textContent = 'radio_button_unchecked';
+        el.querySelector('.dir-check').className = 'material-symbols-outlined text-2xl text-on-surface-variant shrink-0 dir-check';
+      });
+      btn.className = 'dir-tile w-full min-h-14 p-gutter-lg rounded-xl bg-primary-container border-2 border-secondary text-on-primary-container flex items-center gap-gutter-md text-left transition-colors duration-state-change ease-state-change';
+      btn.querySelector('.dir-check').textContent = 'check_circle';
+      btn.querySelector('.dir-check').className = 'material-symbols-outlined text-2xl shrink-0 dir-check';
+    }
+
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLang(shortLabel, titleText, saveText) {
+      document.getElementById('lang-code').textContent = shortLabel;
+      document.getElementById('page-title').textContent = titleText;
+      document.getElementById('save-btn-label').textContent = saveText;
+      toggleLangMenu();
+    }
+
+    function navigateWithTransition(e, href) {
+      e.preventDefault();
+      document.getElementById('ios-loader').removeAttribute('hidden');
+      setTimeout(() => { window.location.href = href; }, 160);
+    }
+  </script>
+
+
+</body></html>

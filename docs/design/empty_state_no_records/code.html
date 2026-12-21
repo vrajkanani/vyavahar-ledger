@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empty State — Vevahar Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4E7391',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#21303D',
+        'on-primary-container': '#C8DFF2',
+        'secondary': '#7D98B0',
+        'on-secondary': '#0E0E0E',
+        'secondary-container': '#323236',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#0E0E0E',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#161618',
+        'surface-container': '#1B1B1D',
+        'surface-container-high': '#232325',
+        'on-surface-variant': '#9E9EA4',
+        'outline': '#2A2A2D',
+        'outline-variant': '#38383C',
+        'positive': '#2E9E63',
+        'on-positive': '#081C11',
+        'positive-container': '#163323',
+        'on-positive-container': '#7EE2A8',
+        'warning': '#E0961F',
+        'on-warning': '#1A1100',
+        'warning-container': '#36260E',
+        'on-warning-container': '#FFD082',
+        'error': '#F26B6B',
+        'on-error': '#1F0606',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'bar': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    @keyframes iosPageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-enter { animation: iosPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ios-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-x-hidden pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Telegram Dark Frosted Top Header (icon-only back button) -->
+    <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-xl border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <a href="../people/People.html" onclick="navigateWithTransition(event, this.href)" aria-label="Back to people" class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant text-on-surface hover:bg-secondary-container">
+        <span class="material-symbols-outlined text-2xl text-secondary" aria-hidden="true">chevron_left</span>
+      </a>
+
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Empty State</span>
+
+      <div class="relative">
+        <button type="button" onclick="toggleLangMenu()" aria-label="Change language" aria-expanded="false" id="lang-btn" class="inline-flex items-center gap-1.5 min-h-14 px-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container">
+          <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">translate</span>
+          <span id="lang-code" data-design-text-token="label-md" class="text-label-md">EN</span>
+        </button>
+
+        <div id="lang-menu" hidden class="absolute right-0 top-16 w-44 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <button type="button" onclick="setLang(&#39;EN&#39;, &#39;No records found&#39;, &#39;કોઈ રેકોર્ડ મળ્યો નથી&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">English</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;ગુજ&#39;, &#39;કોઈ રેકોર્ડ મળ્યો નથી&#39;, &#39;કૃપા કરીને નવી નોંધ ઉમેરો અથવા શોધ બદલો&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ગુજરાતી</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;हिन्दी&#39;, &#39;कोई रिकॉर्ड नहीं मिला&#39;, &#39;कृपया नई प्रविष्टि जोड़ें या खोज बदलें&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ios-enter relative z-10 px-page-margin pt-gutter-lg min-h-[calc(884px-180px)] flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[calc(884px-180px)]===min-h-[calc(100vh-180px)]">
+      <!-- Page Title -->
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Empty State</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Shown when a list or search has 0 records</p>
+      </div>
+
+      <!-- Context Switcher Pill -->
+      <div role="tablist" aria-label="Empty state context" class="grid grid-cols-3 p-1 rounded-full bg-surface-container-high border border-outline gap-1">
+        <button type="button" role="tab" aria-selected="true" onclick="setContext(&#39;People&#39;, &#39;search_off&#39;, &#39;No records found&#39;, &#39;કોઈ રેકોર્ડ મળ્યો નથી — Try another name or village&#39;, &#39;Reset search&#39;, &#39;../people/People.html&#39;, this)" class="ctx-tab min-h-14 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md flex items-center justify-center shadow-sm">People</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setContext(&#39;Functions&#39;, &#39;event_busy&#39;, &#39;No functions yet&#39;, &#39;કોઈ પ્રસંગ નથી — Create your first wedding or function&#39;, &#39;Create function&#39;, &#39;../create-function/CreateFunction.html&#39;, this)" class="ctx-tab min-h-14 rounded-full text-on-surface-variant font-label text-label-md flex items-center justify-center">Functions</button>
+        <button type="button" role="tab" aria-selected="false" onclick="setContext(&#39;Entries&#39;, &#39;receipt_long&#39;, &#39;No entries recorded&#39;, &#39;કોઈ નોંધ નથી — Tap below to add your first shagun&#39;, &#39;Add entry&#39;, &#39;../add-entry/AddEntry.html&#39;, this)" class="ctx-tab min-h-14 rounded-full text-on-surface-variant font-label text-label-md flex items-center justify-center">Entries</button>
+      </div>
+
+      <!-- Canonical Empty State (Centered on screen, no card background) -->
+      <section aria-label="Empty state preview" class="flex-1 py-gutter-xl px-gutter-md text-center flex flex-col items-center justify-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline-variant text-secondary flex items-center justify-center">
+          <span id="empty-icon" class="material-symbols-outlined text-3xl" aria-hidden="true">search_off</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs max-w-xs">
+          <h2 id="empty-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No records found</h2>
+          <p id="empty-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">કોઈ રેકોર્ડ મળ્યો નથી — Try another name or village</p>
+        </div>
+
+        <a id="empty-cta" href="../people/People.html" onclick="navigateWithTransition(event, this.href)" class="mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm min-h-14 px-gutter-xl rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary/90 transition-colors duration-state-change ease-state-change">
+          <span id="empty-cta-label" data-design-text-token="label-lg" class="text-label-lg">Reset search</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Floating Dark Frosted Bottom Nav Pill -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 rounded-full bg-surface-container/85 backdrop-blur-2xl border border-outline-variant/60 shadow-2xl p-1.5">
+      <div class="grid grid-cols-3 gap-1">
+        <a href="../functions/Functions.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">event_note</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Functions</span>
+        </a>
+        <a href="../people/People.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">People</span>
+        </a>
+        <a href="../settings/Settings.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Transition Loading Overlay -->
+    <div id="ios-loader" hidden class="fixed inset-0 z-50 bg-surface/75 backdrop-blur-md flex items-center justify-center">
+      <div class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-2xl text-secondary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Opening...</span>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLang(code, titleText, subText) {
+      document.getElementById('lang-code').textContent = code;
+      document.getElementById('empty-title').textContent = titleText;
+      document.getElementById('empty-subtitle').textContent = subText;
+      document.getElementById('lang-menu').setAttribute('hidden', '');
+      document.getElementById('lang-btn').setAttribute('aria-expanded', 'false');
+    }
+
+    function setContext(name, icon, title, subtitle, ctaLabel, ctaHref, el) {
+      document.getElementById('empty-icon').textContent = icon;
+      document.getElementById('empty-title').textContent = title;
+      document.getElementById('empty-subtitle').textContent = subtitle;
+      document.getElementById('empty-cta-label').textContent = ctaLabel;
+      document.getElementById('empty-cta').setAttribute('href', ctaHref);
+      document.querySelectorAll('.ctx-tab').forEach((t) => {
+        t.setAttribute('aria-selected', 'false');
+        t.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'shadow-sm');
+        t.classList.add('text-on-surface-variant');
+      });
+      el.setAttribute('aria-selected', 'true');
+      el.classList.remove('text-on-surface-variant');
+      el.classList.add('bg-secondary-container', 'text-on-secondary-container', 'shadow-sm');
+    }
+
+    function navigateWithTransition(event, href) {
+      event.preventDefault();
+      document.getElementById('ios-loader').removeAttribute('hidden');
+      setTimeout(() => { window.location.href = href; }, 180);
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — Vevahar Book</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#4E7391',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#21303D',
+        'on-primary-container': '#C8DFF2',
+        'secondary': '#7D98B0',
+        'on-secondary': '#0E0E0E',
+        'secondary-container': '#323236',
+        'on-secondary-container': '#FFFFFF',
+        'surface': '#0E0E0E',
+        'on-surface': '#FFFFFF',
+        'surface-container-low': '#161618',
+        'surface-container': '#1B1B1D',
+        'surface-container-high': '#232325',
+        'on-surface-variant': '#9E9EA4',
+        'outline': '#2A2A2D',
+        'outline-variant': '#38383C',
+        'positive': '#2E9E63',
+        'on-positive': '#081C11',
+        'positive-container': '#163323',
+        'on-positive-container': '#7EE2A8',
+        'warning': '#E0961F',
+        'on-warning': '#1A1100',
+        'warning-container': '#36260E',
+        'on-warning-container': '#FFD082',
+        'error': '#F26B6B',
+        'on-error': '#1F0606',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '16px',
+        'xl': '20px',
+        'bar': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans"', 'sans-serif'],
+        'headline': ['"Noto Sans"', 'sans-serif'],
+        'title': ['"Noto Sans"', 'sans-serif'],
+        'body': ['"Noto Sans"', 'sans-serif'],
+        'label': ['"Noto Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&amp;family=Noto+Sans+Gujarati:wght@400;600;700&amp;family=Noto+Sans+Devanagari:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    body { font-family: 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; }
+    @keyframes iosPageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ios-enter { animation: iosPageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both; }
+    @media (prefers-reduced-motion: reduce) { .ios-enter { animation: none; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-surface overflow-x-hidden pb-32" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Telegram Dark Frosted Top Header -->
+    <header class="sticky top-0 z-20 bg-surface/85 backdrop-blur-xl border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-lg" aria-hidden="true">menu_book</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Vevahar Book</span>
+      </div>
+
+      <!-- Top-Right Language Pill -->
+      <div class="relative">
+        <button type="button" onclick="toggleLangMenu()" aria-label="Change language" aria-expanded="false" id="lang-btn" class="inline-flex items-center gap-1.5 min-h-14 px-gutter-md rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:bg-secondary-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-xl text-secondary" aria-hidden="true">translate</span>
+          <span id="lang-code" data-design-text-token="label-md" class="text-label-md">EN</span>
+        </button>
+
+        <div id="lang-menu" hidden class="absolute right-0 top-16 w-44 rounded-xl bg-surface-container border border-outline-variant shadow-2xl p-gutter-xs z-40 flex flex-col gap-1">
+          <button type="button" onclick="setLang(&#39;EN&#39;, &#39;Settings&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">English</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;ગુજ&#39;, &#39;સેટિંગ્સ (Settings)&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ગુજરાતી</span>
+          </button>
+          <button type="button" onclick="setLang(&#39;हिन्दी&#39;, &#39;सेटिंग्स (Settings)&#39;)" class="min-h-14 px-gutter-md rounded-lg flex items-center justify-between text-on-surface hover:bg-surface-container-high text-left">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">हिन्दी</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="ios-enter relative z-10 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+      <!-- Telegram Settings Profile Header -->
+      <section class="flex flex-col items-center text-center gap-gutter-sm pt-gutter-sm">
+        <div class="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-lg">
+          <span class="material-symbols-outlined text-4xl" aria-hidden="true">menu_book</span>
+        </div>
+        <h1 id="page-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Settings</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Patel Family – Morbi • 184 entries</p>
+      </section>
+
+      <!-- Family Diary Backup Card -->
+      <section class="rounded-xl bg-surface-container border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Family Diary Backup</span>
+          <span data-design-text-token="label-md" class="px-gutter-md py-1 rounded-full bg-positive-container text-on-positive-container font-label text-label-md">Synced</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" onclick="toggleDropdown(&#39;lang-dropdown&#39;)" class="min-h-14 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 hover:opacity-95">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">translate</span>
+            <span>Language</span>
+          </button>
+          <a href="../functions/Functions.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 hover:opacity-95">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">event_note</span>
+            <span>Functions</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Section 1: iOS Appearance (Light / Dark Preview + Automatic) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-gutter-xs">Appearance</h2>
+        <div class="rounded-xl bg-surface-container border border-outline divide-y divide-outline overflow-hidden">
+          <div class="p-gutter-lg grid grid-cols-2 gap-gutter-lg">
+            <!-- Light Appearance Option -->
+            <button type="button" onclick="selectAppearance(&#39;light&#39;, this)" aria-pressed="false" class="app-opt flex flex-col items-center gap-gutter-sm p-gutter-sm rounded-xl hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <div class="w-16 h-28 rounded-lg bg-on-surface border border-outline-variant p-1.5 flex flex-col gap-1.5 shadow-sm overflow-hidden">
+                <span class="text-[10px] font-semibold text-surface text-center leading-none pt-0.5">09:41</span>
+                <div class="w-full h-5 rounded-sm bg-on-surface-variant/30"></div>
+                <div class="w-full h-5 rounded-sm bg-on-surface-variant/30"></div>
+                <div class="mt-auto w-8 h-1 rounded-full bg-surface/40 mx-auto"></div>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Light</span>
+              <span class="app-radio w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center">
+                <span class="material-symbols-outlined text-base text-on-primary opacity-0" aria-hidden="true">check</span>
+              </span>
+            </button>
+
+            <!-- Dark Appearance Option (Active) -->
+            <button type="button" onclick="selectAppearance(&#39;dark&#39;, this)" aria-pressed="true" class="app-opt flex flex-col items-center gap-gutter-sm p-gutter-sm rounded-xl hover:bg-surface-container-high transition-colors duration-state-change ease-state-change">
+              <div class="w-16 h-28 rounded-lg bg-surface border-2 border-secondary p-1.5 flex flex-col gap-1.5 shadow-sm overflow-hidden">
+                <span class="text-[10px] font-semibold text-on-surface text-center leading-none pt-0.5">09:41</span>
+                <div class="w-full h-5 rounded-sm bg-primary-container"></div>
+                <div class="w-full h-5 rounded-sm bg-surface-container-high"></div>
+                <div class="mt-auto w-8 h-1 rounded-full bg-on-surface-variant/50 mx-auto"></div>
+              </div>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Dark</span>
+              <span class="app-radio w-6 h-6 rounded-full bg-primary border-2 border-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-base text-on-primary" aria-hidden="true">check</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Automatic Toggle Row -->
+          <div class="min-h-14 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Automatic</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Automatic appearance" onclick="toggleSwitch(this)" class="w-14 h-8 rounded-full bg-positive p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-6 h-6 rounded-full bg-on-surface shadow-sm block"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Language & Text Size Slider -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-gutter-xs">Language &amp; Reading</h2>
+        <div class="rounded-xl bg-surface-container border border-outline divide-y divide-outline overflow-hidden">
+
+          <!-- Language Row + iOS Dropdown -->
+          <div class="flex flex-col">
+            <button type="button" onclick="toggleDropdown(&#39;lang-dropdown&#39;)" class="w-full min-h-14 p-gutter-lg flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-positive text-on-positive flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">translate</span>
+                </div>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Language</p>
+                  <p id="lang-value" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">ગુજરાતી + English</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-2xl text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <!-- iOS Settings Language Dropdown -->
+            <div id="lang-dropdown" hidden class="bg-surface-container-low border-t border-outline divide-y divide-outline">
+              <button type="button" onclick="selectSettingsLang(&#39;ગુજરાતી + English&#39;, this)" class="lang-opt w-full min-h-14 px-gutter-xl py-gutter-sm flex items-center justify-between text-left hover:bg-surface-container-high">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ગુજરાતી + English</span>
+                <span class="material-symbols-outlined text-xl text-secondary lang-check" aria-hidden="true">check</span>
+              </button>
+              <button type="button" onclick="selectSettingsLang(&#39;ગુજરાતી (Gujarati)&#39;, this)" class="lang-opt w-full min-h-14 px-gutter-xl py-gutter-sm flex items-center justify-between text-left hover:bg-surface-container-high">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">ગુજરાતી (Gujarati)</span>
+                <span class="material-symbols-outlined text-xl text-secondary lang-check opacity-0" aria-hidden="true">check</span>
+              </button>
+              <button type="button" onclick="selectSettingsLang(&#39;हिन्दी (Hindi)&#39;, this)" class="lang-opt w-full min-h-14 px-gutter-xl py-gutter-sm flex items-center justify-between text-left hover:bg-surface-container-high">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">हिन्दी (Hindi)</span>
+                <span class="material-symbols-outlined text-xl text-secondary lang-check opacity-0" aria-hidden="true">check</span>
+              </button>
+              <button type="button" onclick="selectSettingsLang(&#39;English&#39;, this)" class="lang-opt w-full min-h-14 px-gutter-xl py-gutter-sm flex items-center justify-between text-left hover:bg-surface-container-high">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">English</span>
+                <span class="material-symbols-outlined text-xl text-secondary lang-check opacity-0" aria-hidden="true">check</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Text Size: iOS Stepped Slider with Top A Labels -->
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-xl" aria-hidden="true">format_size</span>
+                </div>
+                <div>
+                  <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Text size</p>
+                  <p id="text-size-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Medium (Recommended)</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stepped A — A — A Slider -->
+            <div class="pt-gutter-xs pb-gutter-xs flex flex-col gap-gutter-sm">
+              <div class="flex items-baseline justify-between px-1">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">A</span>
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">A</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">A</span>
+              </div>
+              <div class="relative h-10 flex items-center px-2">
+                <div class="w-full h-0.5 bg-outline-variant relative flex items-center justify-between">
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                  <span class="w-0.5 h-3 bg-outline-variant block"></span>
+                </div>
+                <div id="text-slider-thumb" class="absolute left-1/2 -translate-x-1/2 w-7 h-7 rounded-full bg-on-surface shadow-lg pointer-events-none transition-transform duration-state-change ease-state-change"></div>
+                <input type="range" min="0" max="6" value="3" aria-label="Text size slider" oninput="updateTextSlider(this.value)" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Reminders & Backup -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant px-gutter-xs">Reminders &amp; Backup</h2>
+        <div class="rounded-xl bg-surface-container border border-outline divide-y divide-outline overflow-hidden">
+          <!-- Function Reminders Toggle -->
+          <div class="min-h-14 p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-warning text-on-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications_active</span>
+              </div>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Function reminders</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Remind 1 day before function</p>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Function reminders" onclick="toggleSwitch(this)" class="w-14 h-8 rounded-full bg-primary p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-6 h-6 rounded-full bg-on-primary shadow-sm block"></span>
+            </button>
+          </div>
+
+          <!-- Auto Backup Toggle -->
+          <div class="min-h-14 p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-positive text-on-positive flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-xl" aria-hidden="true">cloud_done</span>
+              </div>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Auto backup</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Saved today at 10:15 AM</p>
+              </div>
+            </div>
+            <button type="button" role="switch" aria-checked="true" aria-label="Auto backup" onclick="toggleSwitch(this)" class="w-14 h-8 rounded-full bg-primary p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="w-6 h-6 rounded-full bg-on-primary shadow-sm block"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Telegram Dark Frosted Floating Bottom Navigation Pill -->
+    <nav aria-label="Main navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30 rounded-full bg-surface-container/85 backdrop-blur-2xl border border-outline-variant/60 shadow-2xl p-1.5">
+      <div class="grid grid-cols-3 gap-1">
+        <a href="../functions/Functions.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1.5 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">event_note</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Functions</span>
+        </a>
+        <a href="../people/People.html" onclick="navigateWithTransition(event, this.href)" class="min-h-14 rounded-full text-on-surface-variant hover:text-on-surface flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1.5 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-2xl" aria-hidden="true">group</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">People</span>
+        </a>
+        <a href="Settings.html" aria-current="page" class="min-h-14 rounded-full bg-secondary-container text-on-secondary-container flex flex-col items-center justify-center gap-0.5 px-gutter-sm py-1.5 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Transition Loading Overlay -->
+    <div id="ios-loader" hidden class="fixed inset-0 z-50 bg-surface/75 backdrop-blur-md flex items-center justify-center">
+      <div class="rounded-xl bg-surface-container border border-outline-variant shadow-2xl px-gutter-xl py-gutter-lg flex items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-2xl text-secondary animate-spin" aria-hidden="true">progress_activity</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Opening...</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      btn.className = next
+        ? 'w-14 h-8 rounded-full bg-primary p-1 flex items-center justify-end transition-colors duration-state-change ease-state-change shrink-0'
+        : 'w-14 h-8 rounded-full bg-outline-variant p-1 flex items-center justify-start transition-colors duration-state-change ease-state-change shrink-0';
+    }
+
+    function toggleDropdown(id) {
+      const el = document.getElementById(id);
+      if (el.hasAttribute('hidden')) {
+        el.removeAttribute('hidden');
+      } else {
+        el.setAttribute('hidden', '');
+      }
+    }
+
+    function selectAppearance(mode, btn) {
+      document.querySelectorAll('.app-opt').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        const radio = el.querySelector('.app-radio');
+        const check = radio.querySelector('span');
+        radio.className = 'app-radio w-6 h-6 rounded-full border-2 border-outline-variant flex items-center justify-center';
+        check.classList.add('opacity-0');
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      const radio = btn.querySelector('.app-radio');
+      const check = radio.querySelector('span');
+      radio.className = 'app-radio w-6 h-6 rounded-full bg-primary border-2 border-primary flex items-center justify-center';
+      check.classList.remove('opacity-0');
+    }
+
+    function selectSettingsLang(name, btn) {
+      document.getElementById('lang-value').textContent = name;
+      document.querySelectorAll('.lang-check').forEach(c => c.classList.add('opacity-0'));
+      btn.querySelector('.lang-check').classList.remove('opacity-0');
+      toggleDropdown('lang-dropdown');
+    }
+
+    function updateTextSlider(val) {
+      const step = Number(val);
+      const thumb = document.getElementById('text-slider-thumb');
+      const desc = document.getElementById('text-size-desc');
+      const pct = (step / 6) * 100;
+      thumb.style.left = `calc(${pct}% + ${8 - (pct / 100) * 16}px)`;
+      const labels = ['Extra Small', 'Small', 'Compact', 'Medium (Recommended)', 'Large', 'Extra Large', 'Largest'];
+      desc.textContent = labels[step] || 'Medium (Recommended)';
+    }
+
+    function toggleLangMenu() {
+      const menu = document.getElementById('lang-menu');
+      const btn = document.getElementById('lang-btn');
+      const isHidden = menu.hasAttribute('hidden');
+      if (isHidden) {
+        menu.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        menu.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLang(shortLabel, titleText) {
+      document.getElementById('lang-code').textContent = shortLabel;
+      document.getElementById('page-title').textContent = titleText;
+      toggleLangMenu();
+    }
+
+    function navigateWithTransition(e, href) {
+      e.preventDefault();
+      document.getElementById('ios-loader').removeAttribute('hidden');
+      setTimeout(() => { window.location.href = href; }, 160);
+    }
+  </script>
+
+
+</body></html>

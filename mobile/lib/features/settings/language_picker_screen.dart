@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/l10n/locale_controller.dart';
+import '../../core/ui/app_background.dart';
 import 'language_buttons.dart';
 
 /// Full-screen language selector shown on first launch.
@@ -15,8 +16,10 @@ class LanguagePickerScreen extends ConsumerWidget {
     final colors = theme.colorScheme;
     final l10n = context.l10n;
 
-    return Scaffold(
-      body: SafeArea(
+    return AppBackground(
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
         child: LayoutBuilder(
           builder: (context, constraints) {
             return SingleChildScrollView(
@@ -84,6 +87,7 @@ class LanguagePickerScreen extends ConsumerWidget {
             );
           },
         ),
+      ),
       ),
     );
   }

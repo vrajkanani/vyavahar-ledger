@@ -64,8 +64,262 @@
   "@settingsSelectedBadge": {
     "description": "Label indicating the currently active language"
   },
+  "settingsGlassTitle": "Glass effect",
+  "@settingsGlassTitle": {
+    "description": "Title for the glass effect toggle switch in Settings"
+  },
+  "settingsGlassSubtitle": "Soft frosted look for header and bottom bar. Turn off for faster speed on older phones.",
+  "@settingsGlassSubtitle": {
+    "description": "Helper description for the glass effect toggle switch in Settings"
+  },
+  "settingsAppearanceTitle": "Appearance",
+  "@settingsAppearanceTitle": {
+    "description": "Section label for theme and glass settings"
+  },
+  "settingsThemeTitle": "Theme",
+  "@settingsThemeTitle": {
+    "description": "Row label for selecting light/dark/automatic theme"
+  },
+  "settingsThemeLight": "Light",
+  "@settingsThemeLight": {
+    "description": "Light theme option"
+  },
+  "settingsThemeDark": "Dark",
+  "@settingsThemeDark": {
+    "description": "Dark theme option"
+  },
+  "settingsThemeAutomatic": "Automatic",
+  "@settingsThemeAutomatic": {
+    "description": "System/automatic theme option"
+  },
+  "splashAppName": "Vevahar Book",
+  "@splashAppName": {
+    "description": "Short app name shown during the opening splash reveal"
+  },
+  "splashTagline": "Shagun & Chandlo Diary",
+  "@splashTagline": {
+    "description": "Tagline shown below app name during opening splash reveal"
+  },
+  "settingsOpeningAnimationTitle": "Opening animation",
+  "@settingsOpeningAnimationTitle": {
+    "description": "Title for the opening book animation toggle in Settings"
+  },
+  "settingsOpeningAnimationSubtitle": "Play book-opening animation on launch",
+  "@settingsOpeningAnimationSubtitle": {
+    "description": "Subtitle explaining the opening animation toggle in Settings"
+  },
+  "settingsAboutTitle": "About",
+  "@settingsAboutTitle": {
+    "description": "Section label for app information"
+  },
+  "settingsVersionLabel": "Version",
+  "@settingsVersionLabel": {
+    "description": "Label for app version row in About section"
+  },
+  "changeLanguageTooltip": "Change language",
+  "@changeLanguageTooltip": {
+    "description": "Tooltip for top-right language switcher icon button"
+  },
+  "datePickerToday": "Today",
+  "@datePickerToday": {
+    "description": "Quick-select button for today in custom date picker"
+  },
+  "datePickerYesterday": "Yesterday",
+  "@datePickerYesterday": {
+    "description": "Quick-select button for yesterday in custom date picker"
+  },
+  "datePickerTomorrow": "Tomorrow",
+  "@datePickerTomorrow": {
+    "description": "Quick-select button for tomorrow in custom date picker"
+  },
+  "datePickerSelect": "Select",
+  "@datePickerSelect": {
+    "description": "Confirm button in custom date picker"
+  },
   "commonLoading": "Loading...",
   "@commonLoading": {
     "description": "Generic loading indicator label"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "description": "Cancel button label"
+  },
+  "commonDelete": "Delete",
+  "@commonDelete": {
+    "description": "Delete button label"
+  },
+  "commonGenericError": "Something went wrong. Please try again.",
+  "@commonGenericError": {
+    "description": "Fallback error message"
+  },
+  "functionsUpcomingSection": "Upcoming",
+  "@functionsUpcomingSection": {
+    "description": "Section heading for upcoming functions"
+  },
+  "functionsPastSection": "Past",
+  "@functionsPastSection": {
+    "description": "Section heading for past functions"
+  },
+  "functionsCreateButton": "Create function",
+  "@functionsCreateButton": {
+    "description": "Button label to create a new function"
+  },
+  "functionDirectionHostedShort": "At my home",
+  "@functionDirectionHostedShort": {
+    "description": "Short label on a hosted function card"
+  },
+  "functionDirectionAttendedShort": "Attended",
+  "@functionDirectionAttendedShort": {
+    "description": "Short label on an attended function card"
+  },
+  "functionEntryCount": "{count, plural, =0{0 entries} =1{1 entry} other{{count} entries}}",
+  "@functionEntryCount": {
+    "description": "Number of entries in a function",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "functionGiftCount": "{count, plural, =0{0 gifts} =1{1 gift} other{{count} gifts}}",
+  "@functionGiftCount": {
+    "description": "Number of gift entries in a function",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "functionTotalCashReceived": "Cash received",
+  "@functionTotalCashReceived": {
+    "description": "Label for total cash received at a hosted function"
+  },
+  "functionTotalCash": "Total cash",
+  "@functionTotalCash": {
+    "description": "Label for total cash in function summary"
+  },
+  "eventTypeWedding": "Wedding",
+  "@eventTypeWedding": {
+    "description": "Wedding event type label"
+  },
+  "eventTypeEngagement": "Engagement",
+  "@eventTypeEngagement": {
+    "description": "Engagement event type label"
+  },
+  "eventTypeHousewarming": "Housewarming",
+  "@eventTypeHousewarming": {
+    "description": "Housewarming event type label"
+  },
+  "eventTypeBabyShower": "Baby shower",
+  "@eventTypeBabyShower": {
+    "description": "Baby shower event type label"
+  },
+  "eventTypeMemorial": "Memorial",
+  "@eventTypeMemorial": {
+    "description": "Memorial event type label"
+  },
+  "eventTypeOther": "Other",
+  "@eventTypeOther": {
+    "description": "Other event type label"
+  },
+  "eventFormCreateTitle": "Create function",
+  "@eventFormCreateTitle": {
+    "description": "Screen title when creating a function"
+  },
+  "eventFormEditTitle": "Edit function",
+  "@eventFormEditTitle": {
+    "description": "Screen title when editing a function"
+  },
+  "eventFormTypeLabel": "Type of function",
+  "@eventFormTypeLabel": {
+    "description": "Section label for event type tiles"
+  },
+  "eventFormDirectionLabel": "Where was the function?",
+  "@eventFormDirectionLabel": {
+    "description": "Section label for hosted vs attended choice"
+  },
+  "eventDirectionHostedOption": "Function at my home",
+  "@eventDirectionHostedOption": {
+    "description": "Plain-language option for hosted event"
+  },
+  "eventDirectionAttendedOption": "I attended a function",
+  "@eventDirectionAttendedOption": {
+    "description": "Plain-language option for attended event"
+  },
+  "eventFormTitleLabel": "Function name",
+  "@eventFormTitleLabel": {
+    "description": "Label for function title input"
+  },
+  "eventFormTitleHint": "e.g. Rameshbhai's Wedding",
+  "@eventFormTitleHint": {
+    "description": "Hint for function title input"
+  },
+  "eventFormDateLabel": "Date",
+  "@eventFormDateLabel": {
+    "description": "Label for function date picker"
+  },
+  "eventFormPlaceLabel": "Place (optional)",
+  "@eventFormPlaceLabel": {
+    "description": "Label for optional function place input"
+  },
+  "eventFormPlaceHint": "e.g. Rajkot or Wadi name",
+  "@eventFormPlaceHint": {
+    "description": "Hint for function place input"
+  },
+  "eventFormSaveButton": "Save",
+  "@eventFormSaveButton": {
+    "description": "Save button label"
+  },
+  "eventFormTitleRequiredError": "Please enter a function name.",
+  "@eventFormTitleRequiredError": {
+    "description": "Validation error when function title is blank"
+  },
+  "eventFormDirectionChangeBlockedError": "Cannot switch between home and attended after entries are added.",
+  "@eventFormDirectionChangeBlockedError": {
+    "description": "Error shown when changing event direction with active entries"
+  },
+  "eventDetailSummaryTitle": "Summary",
+  "@eventDetailSummaryTitle": {
+    "description": "Heading for function summary card"
+  },
+  "eventDetailEntriesHeading": "Entries",
+  "@eventDetailEntriesHeading": {
+    "description": "Heading above entries list on function detail screen"
+  },
+  "eventDetailNoEntries": "No entries recorded for this function yet.",
+  "@eventDetailNoEntries": {
+    "description": "Empty state for entries on function detail screen"
+  },
+  "eventDetailAddEntryButton": "Add entry",
+  "@eventDetailAddEntryButton": {
+    "description": "Primary button label on function detail screen"
+  },
+  "eventDetailAddEntryComingSoon": "Add entry screen is coming soon.",
+  "@eventDetailAddEntryComingSoon": {
+    "description": "Temporary snackbar message when Add entry is tapped"
+  },
+  "eventDetailNotFound": "This function could not be found.",
+  "@eventDetailNotFound": {
+    "description": "Shown if the event was deleted or missing"
+  },
+  "eventDetailEditTooltip": "Edit",
+  "@eventDetailEditTooltip": {
+    "description": "Tooltip for edit function action"
+  },
+  "eventDetailDeleteTooltip": "Delete",
+  "@eventDetailDeleteTooltip": {
+    "description": "Tooltip for delete function action"
+  },
+  "eventDeleteConfirmTitle": "Delete this function?",
+  "@eventDeleteConfirmTitle": {
+    "description": "Confirmation dialog title when deleting a function"
+  },
+  "eventDeleteConfirmMessage": "You can delete it only if there are no entries in it.",
+  "@eventDeleteConfirmMessage": {
+    "description": "Confirmation dialog body when deleting a function"
+  },
+  "eventDeleteBlockedHasEntries": "Please delete the entries in this function first before deleting it.",
+  "@eventDeleteBlockedHasEntries": {
+    "description": "Message shown when soft-delete is rejected because active entries exist"
   }
 }

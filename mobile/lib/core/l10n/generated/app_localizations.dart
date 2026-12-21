@@ -193,11 +193,377 @@ abstract class AppLocalizations {
   /// **'Selected'**
   String get settingsSelectedBadge;
 
+  /// Title for the glass effect toggle switch in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Glass effect'**
+  String get settingsGlassTitle;
+
+  /// Helper description for the glass effect toggle switch in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Soft frosted look for header and bottom bar. Turn off for faster speed on older phones.'**
+  String get settingsGlassSubtitle;
+
+  /// Section label for theme and glass settings
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsAppearanceTitle;
+
+  /// Row label for selecting light/dark/automatic theme
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settingsThemeTitle;
+
+  /// Light theme option
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// Dark theme option
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// System/automatic theme option
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get settingsThemeAutomatic;
+
+  /// Short app name shown during the opening splash reveal
+  ///
+  /// In en, this message translates to:
+  /// **'Vevahar Book'**
+  String get splashAppName;
+
+  /// Tagline shown below app name during opening splash reveal
+  ///
+  /// In en, this message translates to:
+  /// **'Shagun & Chandlo Diary'**
+  String get splashTagline;
+
+  /// Title for the opening book animation toggle in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Opening animation'**
+  String get settingsOpeningAnimationTitle;
+
+  /// Subtitle explaining the opening animation toggle in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Play book-opening animation on launch'**
+  String get settingsOpeningAnimationSubtitle;
+
+  /// Section label for app information
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAboutTitle;
+
+  /// Label for app version row in About section
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersionLabel;
+
+  /// Tooltip for top-right language switcher icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get changeLanguageTooltip;
+
+  /// Quick-select button for today in custom date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get datePickerToday;
+
+  /// Quick-select button for yesterday in custom date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get datePickerYesterday;
+
+  /// Quick-select button for tomorrow in custom date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow'**
+  String get datePickerTomorrow;
+
+  /// Confirm button in custom date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get datePickerSelect;
+
   /// Generic loading indicator label
   ///
   /// In en, this message translates to:
   /// **'Loading...'**
   String get commonLoading;
+
+  /// Cancel button label
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get commonCancel;
+
+  /// Delete button label
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// Fallback error message
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get commonGenericError;
+
+  /// Section heading for upcoming functions
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get functionsUpcomingSection;
+
+  /// Section heading for past functions
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get functionsPastSection;
+
+  /// Button label to create a new function
+  ///
+  /// In en, this message translates to:
+  /// **'Create function'**
+  String get functionsCreateButton;
+
+  /// Short label on a hosted function card
+  ///
+  /// In en, this message translates to:
+  /// **'At my home'**
+  String get functionDirectionHostedShort;
+
+  /// Short label on an attended function card
+  ///
+  /// In en, this message translates to:
+  /// **'Attended'**
+  String get functionDirectionAttendedShort;
+
+  /// Number of entries in a function
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 entries} =1{1 entry} other{{count} entries}}'**
+  String functionEntryCount(int count);
+
+  /// Number of gift entries in a function
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 gifts} =1{1 gift} other{{count} gifts}}'**
+  String functionGiftCount(int count);
+
+  /// Label for total cash received at a hosted function
+  ///
+  /// In en, this message translates to:
+  /// **'Cash received'**
+  String get functionTotalCashReceived;
+
+  /// Label for total cash in function summary
+  ///
+  /// In en, this message translates to:
+  /// **'Total cash'**
+  String get functionTotalCash;
+
+  /// Wedding event type label
+  ///
+  /// In en, this message translates to:
+  /// **'Wedding'**
+  String get eventTypeWedding;
+
+  /// Engagement event type label
+  ///
+  /// In en, this message translates to:
+  /// **'Engagement'**
+  String get eventTypeEngagement;
+
+  /// Housewarming event type label
+  ///
+  /// In en, this message translates to:
+  /// **'Housewarming'**
+  String get eventTypeHousewarming;
+
+  /// Baby shower event type label
+  ///
+  /// In en, this message translates to:
+  /// **'Baby shower'**
+  String get eventTypeBabyShower;
+
+  /// Memorial event type label
+  ///
+  /// In en, this message translates to:
+  /// **'Memorial'**
+  String get eventTypeMemorial;
+
+  /// Other event type label
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get eventTypeOther;
+
+  /// Screen title when creating a function
+  ///
+  /// In en, this message translates to:
+  /// **'Create function'**
+  String get eventFormCreateTitle;
+
+  /// Screen title when editing a function
+  ///
+  /// In en, this message translates to:
+  /// **'Edit function'**
+  String get eventFormEditTitle;
+
+  /// Section label for event type tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Type of function'**
+  String get eventFormTypeLabel;
+
+  /// Section label for hosted vs attended choice
+  ///
+  /// In en, this message translates to:
+  /// **'Where was the function?'**
+  String get eventFormDirectionLabel;
+
+  /// Plain-language option for hosted event
+  ///
+  /// In en, this message translates to:
+  /// **'Function at my home'**
+  String get eventDirectionHostedOption;
+
+  /// Plain-language option for attended event
+  ///
+  /// In en, this message translates to:
+  /// **'I attended a function'**
+  String get eventDirectionAttendedOption;
+
+  /// Label for function title input
+  ///
+  /// In en, this message translates to:
+  /// **'Function name'**
+  String get eventFormTitleLabel;
+
+  /// Hint for function title input
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Rameshbhai\'s Wedding'**
+  String get eventFormTitleHint;
+
+  /// Label for function date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get eventFormDateLabel;
+
+  /// Label for optional function place input
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get eventFormPlaceLabel;
+
+  /// Hint for function place input
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Rajkot or Wadi name'**
+  String get eventFormPlaceHint;
+
+  /// Save button label
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get eventFormSaveButton;
+
+  /// Validation error when function title is blank
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a function name.'**
+  String get eventFormTitleRequiredError;
+
+  /// Error shown when changing event direction with active entries
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot switch between home and attended after entries are added.'**
+  String get eventFormDirectionChangeBlockedError;
+
+  /// Heading for function summary card
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get eventDetailSummaryTitle;
+
+  /// Heading above entries list on function detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Entries'**
+  String get eventDetailEntriesHeading;
+
+  /// Empty state for entries on function detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'No entries recorded for this function yet.'**
+  String get eventDetailNoEntries;
+
+  /// Primary button label on function detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get eventDetailAddEntryButton;
+
+  /// Temporary snackbar message when Add entry is tapped
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry screen is coming soon.'**
+  String get eventDetailAddEntryComingSoon;
+
+  /// Shown if the event was deleted or missing
+  ///
+  /// In en, this message translates to:
+  /// **'This function could not be found.'**
+  String get eventDetailNotFound;
+
+  /// Tooltip for edit function action
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get eventDetailEditTooltip;
+
+  /// Tooltip for delete function action
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get eventDetailDeleteTooltip;
+
+  /// Confirmation dialog title when deleting a function
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this function?'**
+  String get eventDeleteConfirmTitle;
+
+  /// Confirmation dialog body when deleting a function
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete it only if there are no entries in it.'**
+  String get eventDeleteConfirmMessage;
+
+  /// Message shown when soft-delete is rejected because active entries exist
+  ///
+  /// In en, this message translates to:
+  /// **'Please delete the entries in this function first before deleting it.'**
+  String get eventDeleteBlockedHasEntries;
 }
 
 class _AppLocalizationsDelegate

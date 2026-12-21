@@ -203,4 +203,75 @@ void main() {
       ['Future Event', 'Today Event', 'Past Event'],
     );
   });
+
+  test('watches upcoming and past events with grouped cash and entry summaries',
+      () async {
+    final person =
+        (await peopleRepo.create(name: 'Rameshbhai') as PersonCreated).person;
+
+    final pastHosted = await eventsRepo.create(
+      title: 'Past Hosted',
+      type: EventTypes.wedding,
+      direction: EventDirection.hosted,
+      date: DateTime(2026, 12, 10),
+    );
+    final upcomingHosted = await eventsRepo.create(
+      title: 'Upcoming Hosted',
+      type: EventTypes.housewarming,
+      direction: EventDirection.hosted,
+      date: DateTime(2026, 12, 22),
+    );
+    final upcomingNoEntries = await eventsRepo.create(
+      title: 'Upcoming Empty',
+      type: EventTypes.engagement,
+      direction: EventDirection.attended,
+      date: DateTime(2026, 12, 25),
+    );
+
+    await entriesRepo.create(
+      eventId: pastHosted.id,
+      personId: person.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 501,
+    );
+    await entriesRepo.create(
+      eventId: pastHosted.id,
+      personId: person.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.gift,
+      giftNote: 'Silver coin',
+    );
+    final deletedEntry = await entriesRepo.create(
+      eventId: upcomingHosted.id,
+      personId: person.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 999,
+    );
+    await entriesRepo.softDelete(deletedEntry.id);
+
+    final referenceDay = DateTime(2026, 12, 20);
+    final upcoming = await eventsRepo
+        .watchUpcomingEventsWithSummary(fromDate: referenceDay)
+        .first;
+    expect(
+      upcoming.map((s) => (s.event.id, s.totalCash, s.entryCount)),
+      [
+        (upcomingHosted.id, 0, 0),
+        (upcomingNoEntries.id, 0, 0),
+      ],
+    );
+
+    final past = await eventsRepo
+        .watchPastEventsWithSummary(beforeDate: referenceDay)
+        .first;
+    expect(
+      past.map((s) => (s.event.id, s.totalCash, s.entryCount)),
+      [(pastHosted.id, 501, 2)],
+    );
+
+    final watched = await eventsRepo.watchEventById(pastHosted.id).first;
+    expect(watched?.title, 'Past Hosted');
+  });
 }
