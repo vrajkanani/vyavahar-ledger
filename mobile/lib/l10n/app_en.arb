@@ -92,22 +92,6 @@
   "@settingsThemeAutomatic": {
     "description": "System/automatic theme option"
   },
-  "splashAppName": "Vevahar Book",
-  "@splashAppName": {
-    "description": "Short app name shown during the opening splash reveal"
-  },
-  "splashTagline": "Shagun & Chandlo Diary",
-  "@splashTagline": {
-    "description": "Tagline shown below app name during opening splash reveal"
-  },
-  "settingsOpeningAnimationTitle": "Opening animation",
-  "@settingsOpeningAnimationTitle": {
-    "description": "Title for the opening book animation toggle in Settings"
-  },
-  "settingsOpeningAnimationSubtitle": "Play book-opening animation on launch",
-  "@settingsOpeningAnimationSubtitle": {
-    "description": "Subtitle explaining the opening animation toggle in Settings"
-  },
   "settingsAboutTitle": "About",
   "@settingsAboutTitle": {
     "description": "Section label for app information"

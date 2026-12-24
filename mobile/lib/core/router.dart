@@ -9,15 +9,13 @@ import '../../features/home/home_shell_screen.dart';
 import '../../features/home/tab_placeholders.dart';
 import '../../features/settings/language_picker_screen.dart';
 import '../../features/settings/settings_screen.dart';
-import '../../features/splash/splash_controller.dart';
-import '../../features/splash/splash_screen.dart';
 import 'l10n/locale_controller.dart';
 import 'theme/theme_controller.dart';
 import 'ui/glass_controller.dart';
 
 /// Route paths for the application.
 abstract final class AppRoutes {
-  static const String splash = '/splash';
+  static const String loading = '/loading';
   static const String languagePicker = '/language-picker';
   static const String functions = '/functions';
   static const String people = '/people';
@@ -47,15 +45,10 @@ CustomTransitionPage<void> _fastFadePage({
   );
 }
 
-/// Provides the app-wide [GoRouter] starting at the cold-start [SplashScreen]
-/// and routing to the first-launch language picker or Home tabs once both the
-/// splash animation and startup initialization complete.
+/// Provides the app-wide [GoRouter] routing directly to the first-launch
+/// language picker or Home tabs once startup preferences finish loading.
 final appRouterProvider = Provider<GoRouter>((ref) {
   final refreshNotifier = _RouterRefreshNotifier();
-  ref.listen<bool>(
-    splashSessionProvider,
-    (_, _) => refreshNotifier.refresh(),
-  );
   ref.listen<AsyncValue<LocaleSelectionState>>(
     localeControllerProvider,
     (_, _) => refreshNotifier.refresh(),
@@ -68,29 +61,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     themeControllerProvider,
     (_, _) => refreshNotifier.refresh(),
   );
-  ref.listen<AsyncValue<bool>>(
-    openingAnimationControllerProvider,
-    (_, _) => refreshNotifier.refresh(),
-  );
   ref.onDispose(refreshNotifier.dispose);
 
   final router = GoRouter(
-    initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.functions,
     refreshListenable: refreshNotifier,
     redirect: (context, state) {
-      final splashDone = ref.read(splashSessionProvider);
       final localeAsync = ref.read(localeControllerProvider);
       final glassAsync = ref.read(glassControllerProvider);
       final themeAsync = ref.read(themeControllerProvider);
-      final openingAnimAsync = ref.read(openingAnimationControllerProvider);
       final location = state.matchedLocation;
 
-      if (!splashDone ||
-          localeAsync.isLoading ||
+      if (localeAsync.isLoading ||
           glassAsync.isLoading ||
-          themeAsync.isLoading ||
-          openingAnimAsync.isLoading) {
-        return location == AppRoutes.splash ? null : AppRoutes.splash;
+          themeAsync.isLoading) {
+        return location == AppRoutes.loading ? null : AppRoutes.loading;
       }
 
       final hasChosen = localeAsync.value?.hasChosenLanguage ?? false;
@@ -100,7 +85,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             : AppRoutes.languagePicker;
       }
 
-      if (location == AppRoutes.splash ||
+      if (location == AppRoutes.loading ||
           location == AppRoutes.languagePicker ||
           location == '/') {
         return AppRoutes.functions;
@@ -109,10 +94,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     },
     routes: [
       GoRoute(
-        path: AppRoutes.splash,
+        path: AppRoutes.loading,
         pageBuilder: (context, state) => _fastFadePage(
           key: state.pageKey,
-          child: const SplashScreen(),
+          child: const Scaffold(),
         ),
       ),
       GoRoute(

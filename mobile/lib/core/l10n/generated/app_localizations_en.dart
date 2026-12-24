@@ -84,19 +84,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsThemeAutomatic => 'Automatic';
 
   @override
-  String get splashAppName => 'Vevahar Book';
-
-  @override
-  String get splashTagline => 'Shagun & Chandlo Diary';
-
-  @override
-  String get settingsOpeningAnimationTitle => 'Opening animation';
-
-  @override
-  String get settingsOpeningAnimationSubtitle =>
-      'Play book-opening animation on launch';
-
-  @override
   String get settingsAboutTitle => 'About';
 
   @override

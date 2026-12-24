@@ -8,7 +8,6 @@ import '../../core/theme/theme_controller.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/glass_controller.dart';
 import '../../core/ui/grouped_inset_card.dart';
-import '../splash/splash_controller.dart';
 
 /// iOS-style grouped Settings tab (Appearance and About).
 ///
@@ -27,7 +26,6 @@ class SettingsScreen extends ConsumerWidget {
     final currentTheme =
         ref.watch(themeControllerProvider).value ?? AppThemePreference.dark;
     final glassEnabled = ref.watch(glassEnabledProvider);
-    final openingAnimationEnabled = ref.watch(openingAnimationEnabledProvider);
     final platformDark =
         MediaQuery.platformBrightnessOf(context) == Brightness.dark;
 
@@ -98,19 +96,6 @@ class SettingsScreen extends ConsumerWidget {
                           onChanged: (value) {
                             ref
                                 .read(glassControllerProvider.notifier)
-                                .setEnabled(value);
-                          },
-                        ),
-                        _SwitchSettingsRow(
-                          icon: Icons.auto_stories_outlined,
-                          iconBg: colors.primaryContainer,
-                          iconFg: colors.onPrimaryContainer,
-                          title: l10n.settingsOpeningAnimationTitle,
-                          subtitle: l10n.settingsOpeningAnimationSubtitle,
-                          value: openingAnimationEnabled,
-                          onChanged: (value) {
-                            ref
-                                .read(openingAnimationControllerProvider.notifier)
                                 .setEnabled(value);
                           },
                         ),

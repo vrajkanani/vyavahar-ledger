@@ -83,19 +83,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get settingsThemeAutomatic => 'આપોઆપ';
 
   @override
-  String get splashAppName => 'વહેવાર બુક';
-
-  @override
-  String get splashTagline => 'શગુન અને ચાંદલો ડાયરી';
-
-  @override
-  String get settingsOpeningAnimationTitle => 'શરૂઆતનું એનિમેશન';
-
-  @override
-  String get settingsOpeningAnimationSubtitle =>
-      'એપ ખોલતી વખતે બુક ખૂલવાનું એનિમેશન બતાવો';
-
-  @override
   String get settingsAboutTitle => 'એપ વિશે';
 
   @override

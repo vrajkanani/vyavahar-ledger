@@ -235,30 +235,6 @@ abstract class AppLocalizations {
   /// **'Automatic'**
   String get settingsThemeAutomatic;
 
-  /// Short app name shown during the opening splash reveal
-  ///
-  /// In en, this message translates to:
-  /// **'Vevahar Book'**
-  String get splashAppName;
-
-  /// Tagline shown below app name during opening splash reveal
-  ///
-  /// In en, this message translates to:
-  /// **'Shagun & Chandlo Diary'**
-  String get splashTagline;
-
-  /// Title for the opening book animation toggle in Settings
-  ///
-  /// In en, this message translates to:
-  /// **'Opening animation'**
-  String get settingsOpeningAnimationTitle;
-
-  /// Subtitle explaining the opening animation toggle in Settings
-  ///
-  /// In en, this message translates to:
-  /// **'Play book-opening animation on launch'**
-  String get settingsOpeningAnimationSubtitle;
-
   /// Section label for app information
   ///
   /// In en, this message translates to:

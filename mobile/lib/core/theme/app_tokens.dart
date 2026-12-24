@@ -78,19 +78,6 @@ abstract final class AppTokens {
   static const Color softShadowLight = Color(0x14000000); // 8% black (glass)
   static const Color softShadowDark = Color(0x52000000); // 32% black
 
-  // Splash & brand icon sampled colors (from docs/design/brand/app_icon_512_512.jpeg)
-  static const Color splashNavy = Color(0xFF172029);
-  static const Color splashSpineBlue = Color(0xFF355773);
-  static const Color splashCoverBlue = Color(0xFF446888);
-  static const Color splashMandalaGold = Color(0xFFBA9F74);
-  static const Color splashCoinRim = Color(0xFFD89733);
-  static const Color splashCoinGold = Color(0xFFECB14D);
-  static const Color splashCoinHighlight = Color(0xFFF8B751);
-  static const Color splashCoinGlyph = Color(0xFFB67211);
-  static const Color splashPagesWhite = Color(0xFFFFFFFF);
-  static const Color splashPagesShade = Color(0xFFE7ECF2);
-  static const Color splashRibbonBlue = Color(0xFF45698B);
-
   static List<BoxShadow> cardShadows(bool isDark) => [
         BoxShadow(
           color: isDark ? softShadowDark : cardShadowColorLight,

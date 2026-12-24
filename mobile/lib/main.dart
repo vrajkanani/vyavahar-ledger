@@ -8,7 +8,6 @@ import 'core/router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'core/ui/glass_controller.dart';
-import 'features/splash/splash_controller.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -26,13 +25,9 @@ class VevaharBookApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Initialize DB, preferences, and providers in parallel while splash plays.
     final localeState = ref.watch(localeControllerProvider);
     final themeMode = ref.watch(themeModeProvider);
     ref.watch(glassControllerProvider);
-    ref.watch(openingAnimationControllerProvider);
-    ref.watch(splashLaunchCountProvider);
-    ref.watch(appDatabaseWarmupProvider);
     final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(

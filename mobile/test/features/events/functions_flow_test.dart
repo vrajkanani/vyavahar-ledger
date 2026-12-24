@@ -12,7 +12,6 @@ import 'package:vevahar_book/data/repositories/entries_repository.dart';
 import 'package:vevahar_book/data/repositories/events_repository.dart';
 import 'package:vevahar_book/data/repositories/people_repository.dart';
 import 'package:vevahar_book/data/repositories/providers.dart';
-import 'package:vevahar_book/features/splash/splash_controller.dart';
 import 'package:vevahar_book/main.dart';
 
 class _InMemoryLocaleStore implements LocalePreferenceStore {
@@ -58,20 +57,6 @@ class _InMemoryThemeStore implements ThemePreferenceStore {
   Future<void> writeThemeKey(String key) async {}
 }
 
-class _InMemorySplashStore implements SplashPreferenceStore {
-  @override
-  Future<bool?> readOpeningAnimationEnabled() async => true;
-
-  @override
-  Future<void> writeOpeningAnimationEnabled(bool enabled) async {}
-
-  @override
-  Future<int> readLaunchCount() async => 0;
-
-  @override
-  Future<void> writeLaunchCount(int count) async {}
-}
-
 Future<void> _settleAsync(WidgetTester tester) async {
   await tester.pump();
   await tester.runAsync(
@@ -111,16 +96,12 @@ void main() {
               .overrideWithValue(_InMemoryGlassStore(true)),
           themePreferenceStoreProvider
               .overrideWithValue(_InMemoryThemeStore()),
-          splashPreferenceStoreProvider
-              .overrideWithValue(_InMemorySplashStore()),
           lowRamDeviceCheckerProvider
               .overrideWithValue(const _FakeLowRamChecker()),
         ],
         child: const VevaharBookApp(),
       ),
     );
-    await _settleAsync(tester);
-    await tester.pump(const Duration(milliseconds: 1500));
     await _settleAsync(tester);
     return db;
   }

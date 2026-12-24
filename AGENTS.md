@@ -41,14 +41,6 @@ phones with poor network. Languages: Gujarati, Hindi, English.
 - All main/feature screens use `AppPageScaffold` (`CustomScrollView` slivers): scrolling 32 sp bold large title, compact glass header that fades in with `BackdropFilter` only after scrolling past `40 dp`, and bottom clearance so content never hides behind floating bars or FABs.
 - Typography bundles `Figtree` (`400`, `600`, `700`) for English and tabular numbers with `fontFamilyFallback` `['NotoSans', 'NotoSansGujarati', 'NotoSansDevanagari']`, body text `>= 16 sp` (regular body `16`/`18 sp`; `14 sp w600` labels strictly for pills/overlines), and layouts tested at large system font sizes.
 
-## Splash and motion
-
-- Cold-start opening animation lives in `mobile/lib/features/splash/` (`SplashScreen`, `BookSplashPainter`, `SplashController`).
-- Draw all splash layers in code (`CustomPainter` + perspective `Matrix4`, precomputed/cached `Path`s and `Paint`s, `RepaintBoundary`, `repaint` listenable). No video, Lottie, Rive, `BackdropFilter`, large-area `Opacity`, or `setState` per frame.
-- Runs once on cold start only (never on background resume): ~1400 ms on the first 3 launches, ~700 ms from launch 4 onward (`shared_preferences` counter), `<= 300 ms` static fade when `MediaQuery.disableAnimations` is true or Settings `"Opening animation"` is off.
-- Startup never waits for the animation: DB, preferences, and providers initialize in parallel; tap anywhere skips immediately; if init is slower, hold final frame without looping.
-- Native splash (`flutter_native_splash`) matches frame 0 (`#172029` navy + Android 12 safe-zone centered book icon).
-
 ## Tech
 
 Flutter, Riverpod, go_router, Drift. Package APIs change between versions:

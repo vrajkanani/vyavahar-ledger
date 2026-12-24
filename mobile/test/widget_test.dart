@@ -9,7 +9,6 @@ import 'package:vevahar_book/core/ui/glass_surface.dart';
 import 'package:vevahar_book/core/ui/language_menu_button.dart';
 import 'package:vevahar_book/data/app_database.dart';
 import 'package:vevahar_book/data/repositories/providers.dart';
-import 'package:vevahar_book/features/splash/splash_controller.dart';
 import 'package:vevahar_book/main.dart';
 
 class _InMemoryLocaleStore implements LocalePreferenceStore {
@@ -51,27 +50,6 @@ class _InMemoryThemeStore implements ThemePreferenceStore {
   @override
   Future<void> writeThemeKey(String key) async {
     savedKey = key;
-  }
-}
-
-class _InMemorySplashStore implements SplashPreferenceStore {
-  bool? openingAnimationEnabled = true;
-  int launchCount = 0;
-
-  @override
-  Future<bool?> readOpeningAnimationEnabled() async => openingAnimationEnabled;
-
-  @override
-  Future<void> writeOpeningAnimationEnabled(bool enabled) async {
-    openingAnimationEnabled = enabled;
-  }
-
-  @override
-  Future<int> readLaunchCount() async => launchCount;
-
-  @override
-  Future<void> writeLaunchCount(int count) async {
-    launchCount = count;
   }
 }
 
@@ -130,8 +108,6 @@ void main() {
       );
     }
 
-    final splashStore = _InMemorySplashStore();
-
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -139,15 +115,12 @@ void main() {
           localePreferenceStoreProvider.overrideWithValue(localeStore),
           glassPreferenceStoreProvider.overrideWithValue(glassStore),
           themePreferenceStoreProvider.overrideWithValue(themeStore),
-          splashPreferenceStoreProvider.overrideWithValue(splashStore),
           lowRamDeviceCheckerProvider
               .overrideWithValue(_FakeLowRamChecker(isLowRamDevice)),
         ],
         child: child,
       ),
     );
-    await _settle(tester);
-    await tester.pump(const Duration(milliseconds: 1500));
     await _settle(tester);
     return (
       localeStore: localeStore,

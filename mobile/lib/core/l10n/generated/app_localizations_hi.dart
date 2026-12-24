@@ -83,19 +83,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsThemeAutomatic => 'अपने आप';
 
   @override
-  String get splashAppName => 'व्यवहार बुक';
-
-  @override
-  String get splashTagline => 'शगुन और चांदलो डायरी';
-
-  @override
-  String get settingsOpeningAnimationTitle => 'ओपनिंग एनिमेशन';
-
-  @override
-  String get settingsOpeningAnimationSubtitle =>
-      'ऐप खोलते समय किताब खुलने का एनिमेशन दिखाएं';
-
-  @override
   String get settingsAboutTitle => 'ऐप के बारे में';
 
   @override
