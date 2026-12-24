@@ -1,13 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/theme/text_scale_controller.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/glass_controller.dart';
 import '../../core/ui/grouped_inset_card.dart';
+
+/// Reads the installed app version string from platform package metadata.
+final appVersionProvider = FutureProvider<String>((ref) async {
+  final info = await PackageInfo.fromPlatform();
+  return info.version;
+});
 
 /// iOS-style grouped Settings tab (Appearance and About).
 ///
@@ -16,8 +24,6 @@ import '../../core/ui/grouped_inset_card.dart';
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
-  static const String _appVersion = '1.0.0';
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -25,7 +31,11 @@ class SettingsScreen extends ConsumerWidget {
     final semantic = AppSemanticColors.of(context);
     final currentTheme =
         ref.watch(themeControllerProvider).value ?? AppThemePreference.dark;
+    final currentTextScale =
+        ref.watch(textScaleControllerProvider).value ??
+            AppTextScalePreference.medium;
     final glassEnabled = ref.watch(glassEnabledProvider);
+    final appVersion = ref.watch(appVersionProvider).value ?? '';
     final platformDark =
         MediaQuery.platformBrightnessOf(context) == Brightness.dark;
 
@@ -86,6 +96,25 @@ class SettingsScreen extends ConsumerWidget {
                                 );
                           },
                         ),
+                        _TextSizeSettingsRow(
+                          title: l10n.settingsTextSizeTitle,
+                          selected: currentTextScale,
+                          labels: {
+                            AppTextScalePreference.small:
+                                l10n.settingsTextSizeSmall,
+                            AppTextScalePreference.medium:
+                                l10n.settingsTextSizeMedium,
+                            AppTextScalePreference.large:
+                                l10n.settingsTextSizeLarge,
+                            AppTextScalePreference.extraLarge:
+                                l10n.settingsTextSizeExtraLarge,
+                          },
+                          onSelected: (preference) {
+                            ref
+                                .read(textScaleControllerProvider.notifier)
+                                .selectTextScale(preference);
+                          },
+                        ),
                         _SwitchSettingsRow(
                           icon: Icons.blur_on_outlined,
                           iconBg: colors.surfaceContainer,
@@ -113,7 +142,7 @@ class SettingsScreen extends ConsumerWidget {
                         ),
                         _InfoRow(
                           label: l10n.settingsVersionLabel,
-                          trailingValue: _appVersion,
+                          trailingValue: appVersion,
                         ),
                       ],
                     ),
@@ -373,6 +402,130 @@ class _ThemePreviewOption extends StatelessWidget {
                 color: selected ? colors.primary : colors.outlineVariant,
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TextSizeSettingsRow extends StatelessWidget {
+  const _TextSizeSettingsRow({
+    required this.title,
+    required this.selected,
+    required this.labels,
+    required this.onSelected,
+  });
+
+  final String title;
+  final AppTextScalePreference selected;
+  final Map<AppTextScalePreference, String> labels;
+  final ValueChanged<AppTextScalePreference> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+
+    return Padding(
+      padding: const EdgeInsets.all(AppTokens.space16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _LeadingIconBadge(
+                icon: Icons.text_fields_rounded,
+                backgroundColor: colors.secondaryContainer,
+                foregroundColor: colors.onSecondaryContainer,
+              ),
+              const SizedBox(width: AppTokens.space16),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppTokens.space12),
+          Wrap(
+            spacing: AppTokens.space8,
+            runSpacing: AppTokens.space8,
+            children: [
+              for (final option in AppTextScalePreference.values)
+                _TextSizeChip(
+                  label: labels[option] ?? option.storageKey,
+                  selected: option == selected,
+                  onTap: () => onSelected(option),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _TextSizeChip extends StatelessWidget {
+  const _TextSizeChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
+    final bg = selected
+        ? (isDark
+            ? colors.primaryContainer
+            : colors.primary.withValues(alpha: 0.14))
+        : colors.surfaceContainerHigh;
+    final border = selected
+        ? (isDark ? colors.secondary : colors.primary)
+        : colors.outlineVariant;
+    final fg = selected
+        ? (isDark ? colors.onPrimaryContainer : colors.primary)
+        : colors.onSurface;
+
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      child: Material(
+        color: bg,
+        shape: StadiumBorder(
+          side: BorderSide(color: border, width: selected ? 1.5 : 1),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.space16,
+                vertical: AppTokens.space8,
+              ),
+              child: Center(
+                widthFactor: 1.0,
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: fg,
+                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),

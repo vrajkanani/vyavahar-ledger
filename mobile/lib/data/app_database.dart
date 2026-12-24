@@ -8,6 +8,7 @@ import 'tables/sync_columns.dart' show generateRowId;
 
 export 'tables/entries_table.dart' show EntryDirection, EntryKind;
 export 'tables/events_table.dart' show EventDirection, EventTypes;
+export 'tables/people_table.dart' show PersonRelations;
 
 part 'app_database.g.dart';
 

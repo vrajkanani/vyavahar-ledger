@@ -1,12 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_tokens.dart';
-import 'glass_surface.dart';
 import 'tactile_press.dart';
 
-/// Shows an iOS-style frosted glass confirmation dialog with centered title,
+/// Shows a solid iOS-style confirmation dialog with centered title,
 /// message, and side-by-side Cancel / Confirm buttons separated by hairline
-/// dividers.
+/// dividers. Uses no glass/BackdropFilter per `AGENTS.md` glass rules.
 Future<bool> showAppConfirmDialog({
   required BuildContext context,
   required String title,
@@ -74,10 +73,16 @@ class _AppConfirmDialog extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppTokens.space24),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 340),
-            child: Material(
-              color: Colors.transparent,
-              child: GlassSurface(
+            child: Container(
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: colors.surfaceContainerLowest,
                 borderRadius: BorderRadius.circular(AppTokens.radiusCard),
+                border: Border.all(color: colors.outline, width: 1),
+                boxShadow: AppTokens.cardShadows(isDark),
+              ),
+              child: Material(
+                color: Colors.transparent,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,

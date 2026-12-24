@@ -127,6 +127,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
             Row(
               children: [
                 IconButton(
+                  tooltip: l10n.datePickerPreviousMonth,
                   onPressed: () => _shiftMonth(-1),
                   icon: Icon(Icons.chevron_left, color: colors.secondary),
                 ),
@@ -138,6 +139,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
                   ),
                 ),
                 IconButton(
+                  tooltip: l10n.datePickerNextMonth,
                   onPressed: () => _shiftMonth(1),
                   icon: Icon(Icons.chevron_right, color: colors.secondary),
                 ),
@@ -252,7 +254,7 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
   }) {
     final dayNumber = cellIndex - firstDayOffset + 1;
     if (dayNumber < 1 || dayNumber > daysInMonth) {
-      return const SizedBox(height: 44);
+      return const SizedBox(height: 48);
     }
 
     final cellDate = DateTime(
@@ -274,9 +276,13 @@ class _AppDatePickerSheetState extends State<_AppDatePickerSheet> {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => _selectDate(cellDate),
-          child: SizedBox(
-            width: 44,
-            height: 44,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minWidth: 44,
+              maxWidth: 48,
+              minHeight: 48,
+              maxHeight: 48,
+            ),
             child: Center(
               child: Text(
                 '$dayNumber',
@@ -313,24 +319,35 @@ class _QuickDatePill extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Material(
-      color:
-          selected ? colors.secondaryContainer : colors.surfaceContainerHigh,
-      shape: const StadiumBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppTokens.space12,
-            vertical: AppTokens.space8,
-          ),
-          child: Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: selected
-                  ? colors.onSecondaryContainer
-                  : colors.onSurfaceVariant,
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      child: Material(
+        color:
+            selected ? colors.secondaryContainer : colors.surfaceContainerHigh,
+        shape: const StadiumBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 48),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.space16,
+                vertical: AppTokens.space8,
+              ),
+              child: Center(
+                widthFactor: 1.0,
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: selected
+                        ? colors.onSecondaryContainer
+                        : colors.onSurfaceVariant,
+                  ),
+                ),
+              ),
             ),
           ),
         ),

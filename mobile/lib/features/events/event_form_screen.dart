@@ -10,7 +10,7 @@ import '../../core/ui/app_date_picker.dart';
 import '../../core/ui/app_dropdown_field.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/app_top_banner.dart';
-import '../../core/ui/glass_header.dart';
+import '../../core/ui/glass_bottom_action_bar.dart';
 import '../../data/app_database.dart';
 import '../../data/repositories/providers.dart';
 import '../../data/repositories/repository_exceptions.dart';
@@ -193,6 +193,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           child: AppPageScaffold(
             title: l10n.eventFormEditTitle,
             leading: AppCircleIconButton(
+              tooltip: l10n.commonBackTooltip,
               icon: Icons.chevron_left,
               iconSize: 28,
               onPressed: () => context.pop(),
@@ -211,6 +212,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
               child: AppPageScaffold(
                 title: l10n.eventFormEditTitle,
                 leading: AppCircleIconButton(
+                  tooltip: l10n.commonBackTooltip,
                   icon: Icons.chevron_left,
                   iconSize: 28,
                   onPressed: () => context.pop(),
@@ -251,6 +253,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
       child: AppPageScaffold(
         title: _isEditing ? l10n.eventFormEditTitle : l10n.eventFormCreateTitle,
         leading: AppCircleIconButton(
+          tooltip: l10n.commonBackTooltip,
           icon: Icons.chevron_left,
           iconSize: 28,
           onPressed: () => context.pop(),

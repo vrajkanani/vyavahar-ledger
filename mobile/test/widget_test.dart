@@ -2,7 +2,9 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:vevahar_book/core/l10n/locale_controller.dart';
+import 'package:vevahar_book/core/theme/text_scale_controller.dart';
 import 'package:vevahar_book/core/theme/theme_controller.dart';
 import 'package:vevahar_book/core/ui/glass_controller.dart';
 import 'package:vevahar_book/core/ui/glass_surface.dart';
@@ -53,6 +55,20 @@ class _InMemoryThemeStore implements ThemePreferenceStore {
   }
 }
 
+class _InMemoryTextScaleStore implements TextScalePreferenceStore {
+  _InMemoryTextScaleStore(this.savedKey);
+
+  String? savedKey;
+
+  @override
+  Future<String?> readTextScaleKey() async => savedKey;
+
+  @override
+  Future<void> writeTextScaleKey(String key) async {
+    savedKey = key;
+  }
+}
+
 class _FakeLowRamChecker implements LowRamDeviceChecker {
   const _FakeLowRamChecker(this.lowRam);
 
@@ -78,18 +94,28 @@ void main() {
         _InMemoryLocaleStore localeStore,
         _InMemoryGlassStore glassStore,
         _InMemoryThemeStore themeStore,
+        _InMemoryTextScaleStore textScaleStore,
       })> pumpApp(
     WidgetTester tester, {
     String? initialLanguageCode,
     bool? initialGlassEnabled,
     String? initialThemeKey,
+    String? initialTextScaleKey,
     bool isLowRamDevice = false,
     TextScaler? textScaler,
   }) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Vevahar Book',
+      packageName: 'com.vevahar.book',
+      version: '1.0.0',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     final db = AppDatabase(NativeDatabase.memory());
     final localeStore = _InMemoryLocaleStore(initialLanguageCode);
     final glassStore = _InMemoryGlassStore(initialGlassEnabled);
     final themeStore = _InMemoryThemeStore(initialThemeKey);
+    final textScaleStore = _InMemoryTextScaleStore(initialTextScaleKey);
     await tester.runAsync(() => db.customSelect('SELECT 1').get());
     addTearDown(() async {
       await tester.pumpWidget(const SizedBox.shrink());
@@ -115,6 +141,7 @@ void main() {
           localePreferenceStoreProvider.overrideWithValue(localeStore),
           glassPreferenceStoreProvider.overrideWithValue(glassStore),
           themePreferenceStoreProvider.overrideWithValue(themeStore),
+          textScalePreferenceStoreProvider.overrideWithValue(textScaleStore),
           lowRamDeviceCheckerProvider
               .overrideWithValue(_FakeLowRamChecker(isLowRamDevice)),
         ],
@@ -126,6 +153,7 @@ void main() {
       localeStore: localeStore,
       glassStore: glassStore,
       themeStore: themeStore,
+      textScaleStore: textScaleStore,
     );
   }
 
@@ -271,5 +299,81 @@ void main() {
     await tester.tap(find.text('English').last);
     await _settle(tester);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Text size setting persists, scales text, and clamps to 2.0 at max',
+      (WidgetTester tester) async {
+    final stores = await pumpApp(
+      tester,
+      initialLanguageCode: 'en',
+      textScaler: const TextScaler.linear(2.0),
+    );
+
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+
+    expect(find.text('Text size'), findsOneWidget);
+    expect(find.text('Small'), findsOneWidget);
+    expect(find.text('Medium'), findsOneWidget);
+    expect(find.text('Large'), findsOneWidget);
+    expect(find.text('Extra large'), findsOneWidget);
+
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Extra large')),
+      alignment: 0.4,
+    );
+    await _settle(tester);
+    await tester.tap(find.text('Extra large'));
+    await _settle(tester);
+
+    expect(stores.textScaleStore.savedKey, 'extra_large');
+    final scaledContext = tester.element(find.text('Text size'));
+    // System scale 2.0 * 1.3 must clamp to 2.0 maximum without overflow.
+    expect(MediaQuery.textScalerOf(scaledContext).scale(1.0), 2.0);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Text size setting applies 0.9, 1.0, 1.15, and 1.3 multipliers',
+      (WidgetTester tester) async {
+    final stores = await pumpApp(
+      tester,
+      initialLanguageCode: 'en',
+      textScaler: const TextScaler.linear(1.0),
+    );
+
+    await tester.tap(find.text('Settings'));
+    await _settle(tester);
+
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Small')),
+      alignment: 0.4,
+    );
+    await _settle(tester);
+    await tester.tap(find.text('Small'));
+    await _settle(tester);
+    expect(stores.textScaleStore.savedKey, 'small');
+    expect(
+      MediaQuery.textScalerOf(tester.element(find.text('Text size')))
+          .scale(1.0),
+      closeTo(0.9, 0.001),
+    );
+
+    await tester.tap(find.text('Large'));
+    await _settle(tester);
+    expect(stores.textScaleStore.savedKey, 'large');
+    expect(
+      MediaQuery.textScalerOf(tester.element(find.text('Text size')))
+          .scale(1.0),
+      closeTo(1.15, 0.001),
+    );
+
+    await tester.tap(find.text('Extra large'));
+    await _settle(tester);
+    expect(stores.textScaleStore.savedKey, 'extra_large');
+    expect(
+      MediaQuery.textScalerOf(tester.element(find.text('Text size')))
+          .scale(1.0),
+      closeTo(1.3, 0.001),
+    );
   });
 }

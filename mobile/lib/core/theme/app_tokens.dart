@@ -9,6 +9,7 @@ abstract final class AppTokens {
   // Brand (Telegram Slate-Blue)
   static const Color brandPrimary = Color(0xFF4E7391);
   static const Color brandSecondary = Color(0xFF7D98B0);
+  static const Color pureWhite = Color(0xFFFFFFFF);
 
   // Dark theme (default)
   static const Color darkBackground = Color(0xFF0E0E0E);
@@ -25,6 +26,8 @@ abstract final class AppTokens {
   static const Color darkDivider = Color(0xFF2A2A2D);
   static const Color darkError = Color(0xFFF26B6B);
   static const Color darkOnError = Color(0xFF1F0606);
+  static const Color darkErrorContainer = Color(0xFF4A1818);
+  static const Color darkOnErrorContainer = Color(0xFFFFDADA);
   static const Color darkGlassBase = Color(0xFF1E1E20);
 
   // Light theme counterpart (high contrast >= 4.5:1)
@@ -33,16 +36,23 @@ abstract final class AppTokens {
   static const Color lightSurfaceLow = Color(0xFFF7F8FA);
   static const Color lightSurfaceContainer = Color(0xFFEFF2F5);
   static const Color lightSurfaceHigh = Color(0xFFE5E9EE);
+  static const Color lightSurfaceHighest = Color(0xFFD9DFE6);
+  static const Color lightSecondary = Color(0xFF42637E);
   static const Color lightSecondaryContainer = Color(0xFFE8EEF3);
   static const Color lightSecondaryText = Color(0xFF1C1B1A);
   static const Color lightPrimaryContainer = Color(0xFFE6EEF5);
   static const Color lightPrimaryText = Color(0xFF1B354A);
+  static const Color lightTertiary = Color(0xFF6B5D2F);
+  static const Color lightTertiaryContainer = Color(0xFFF5E1A7);
+  static const Color lightOnTertiaryContainer = Color(0xFF231B00);
   static const Color lightCardBorder = Color(0xFFE2E6EB);
   static const Color lightOutlineVariant = Color(0xFFCBD2DA);
   static const Color lightTextPrimary = Color(0xFF1C1B1A);
   static const Color lightTextSecondary = Color(0xFF545861);
   static const Color lightDivider = Color(0xFFE2E6EB);
   static const Color lightError = Color(0xFFBA1A1A);
+  static const Color lightErrorContainer = Color(0xFFF9DEDC);
+  static const Color lightOnErrorContainer = Color(0xFF410E0B);
 
   // Semantic status (Dark & Light, >= 4.5:1 contrast)
   static const Color positiveDark = Color(0xFF2E9E63);

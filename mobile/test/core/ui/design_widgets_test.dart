@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vevahar_book/core/l10n/generated/app_localizations.dart';
 import 'package:vevahar_book/core/theme/app_theme.dart';
 import 'package:vevahar_book/core/theme/app_tokens.dart';
+import 'package:vevahar_book/core/ui/app_confirm_dialog.dart';
 import 'package:vevahar_book/core/ui/app_date_picker.dart';
 import 'package:vevahar_book/core/ui/app_dropdown_field.dart';
+import 'package:vevahar_book/core/ui/app_top_banner.dart';
 import 'package:vevahar_book/core/ui/grouped_inset_card.dart';
 import 'package:vevahar_book/core/ui/segmented_tab_bar.dart';
 import 'package:vevahar_book/core/ui/status_pill.dart';
@@ -191,11 +193,116 @@ void main() {
 
     expect(find.text('December 2026'), findsOneWidget);
     expect(find.text('Today'), findsOneWidget);
+    expect(tester.getSize(find.text('25')).height, greaterThanOrEqualTo(0));
+    final day25Surface = find.ancestor(
+      of: find.text('25'),
+      matching: find.byType(InkWell),
+    );
+    expect(tester.getSize(day25Surface).height, greaterThanOrEqualTo(48));
+    expect(tester.getSize(day25Surface).width, greaterThanOrEqualTo(44));
+    final todayPill = find.ancestor(
+      of: find.text('Today'),
+      matching: find.byType(InkWell),
+    );
+    expect(tester.getSize(todayPill).height, greaterThanOrEqualTo(48));
+
     await tester.tap(find.text('25'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Select'));
     await tester.pumpAndSettle();
 
     expect(picked, DateTime(2026, 12, 25));
+  });
+
+  testWidgets('AppConfirmDialog is solid with no BackdropFilter and returns result',
+      (WidgetTester tester) async {
+    bool? result;
+
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(),
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => FilledButton(
+              onPressed: () async {
+                result = await showAppConfirmDialog(
+                  context: context,
+                  title: 'Delete item?',
+                  message: 'Confirm action',
+                  cancelLabel: 'Cancel',
+                  confirmLabel: 'Delete',
+                  isDestructive: true,
+                );
+              },
+              child: const Text('Show Dialog'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Show Dialog'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Delete item?'), findsOneWidget);
+    expect(find.byType(BackdropFilter), findsNothing);
+
+    await tester.tap(find.text('Delete'));
+    await tester.pumpAndSettle();
+    expect(result, isTrue);
+  });
+
+  testWidgets(
+      'AppTopBanner floats at bottom and dismisses via tap, swipe, and timer',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.dark(),
+        locale: const Locale('en'),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        home: Scaffold(
+          body: Builder(
+            builder: (context) => Center(
+              child: FilledButton(
+                onPressed: () => showAppTopBanner(
+                  context,
+                  message: 'Saved alert message',
+                  tone: AppBannerTone.warning,
+                ),
+                child: const Text('Show Banner'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    // 1. Tap-to-dismiss & verify bottom placement (y below viewport midpoint).
+    await tester.tap(find.text('Show Banner'));
+    await tester.pumpAndSettle();
+    final bannerText = find.text('Saved alert message');
+    expect(bannerText, findsOneWidget);
+    expect(tester.getCenter(bannerText).dy, greaterThan(300));
+
+    await tester.tap(bannerText);
+    await tester.pumpAndSettle();
+    expect(bannerText, findsNothing);
+
+    // 2. Swipe downward to dismiss.
+    await tester.tap(find.text('Show Banner'));
+    await tester.pumpAndSettle();
+    expect(bannerText, findsOneWidget);
+    await tester.fling(bannerText, const Offset(0, 140), 600);
+    await tester.pumpAndSettle();
+    expect(bannerText, findsNothing);
+
+    // 3. Auto-dismiss after 3 seconds.
+    await tester.tap(find.text('Show Banner'));
+    await tester.pumpAndSettle();
+    expect(bannerText, findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(bannerText, findsNothing);
   });
 }

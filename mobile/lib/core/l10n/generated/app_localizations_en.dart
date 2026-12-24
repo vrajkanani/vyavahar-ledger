@@ -84,6 +84,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsThemeAutomatic => 'Automatic';
 
   @override
+  String get settingsTextSizeTitle => 'Text size';
+
+  @override
+  String get settingsTextSizeSmall => 'Small';
+
+  @override
+  String get settingsTextSizeMedium => 'Medium';
+
+  @override
+  String get settingsTextSizeLarge => 'Large';
+
+  @override
+  String get settingsTextSizeExtraLarge => 'Extra large';
+
+  @override
   String get settingsAboutTitle => 'About';
 
   @override
@@ -91,6 +106,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changeLanguageTooltip => 'Change language';
+
+  @override
+  String get commonBackTooltip => 'Back';
+
+  @override
+  String get commonDismissTooltip => 'Dismiss';
+
+  @override
+  String get datePickerPreviousMonth => 'Previous month';
+
+  @override
+  String get datePickerNextMonth => 'Next month';
 
   @override
   String get datePickerToday => 'Today';
@@ -236,10 +263,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventDetailAddEntryButton => 'Add entry';
 
   @override
-  String get eventDetailAddEntryComingSoon =>
-      'Add entry screen is coming soon.';
-
-  @override
   String get eventDetailNotFound => 'This function could not be found.';
 
   @override
@@ -258,4 +281,202 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get eventDeleteBlockedHasEntries =>
       'Please delete the entries in this function first before deleting it.';
+
+  @override
+  String get addEntryTitle => 'Add entry';
+
+  @override
+  String get addEntryReceivedFrom => 'Received from';
+
+  @override
+  String get addEntryGivenTo => 'Given to';
+
+  @override
+  String get addEntrySearchHint => 'Search or add person';
+
+  @override
+  String addEntryLastExchangeLine(
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return 'Last: $amount · $eventTitle · $year';
+  }
+
+  @override
+  String get addEntryChangePersonButton => 'Change';
+
+  @override
+  String addEntryAddNewPersonRow(String name) {
+    return '+ Add \"$name\" as new person';
+  }
+
+  @override
+  String get addEntryNewPersonHeading => 'New person details';
+
+  @override
+  String get addEntryPersonNameLabel => 'Name';
+
+  @override
+  String get addEntryPersonVillageLabel => 'Village / City (optional)';
+
+  @override
+  String get addEntryPersonPhoneLabel => 'Phone number (optional)';
+
+  @override
+  String get addEntryAddPersonButton => 'Add person';
+
+  @override
+  String get addEntryPersonNameRequiredError => 'Please enter a person name.';
+
+  @override
+  String get addEntryDuplicateTitle => 'Same person already in book?';
+
+  @override
+  String get addEntryDuplicateSubtitle =>
+      'We found matching names in your book.';
+
+  @override
+  String get addEntryDuplicateSamePersonButton => 'Yes, same person';
+
+  @override
+  String get addEntryDuplicateAddNewButton => 'No, add as new';
+
+  @override
+  String addEntryReturnHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return '$name gave you $amount at $eventTitle ($year). Give $amount or more?';
+  }
+
+  @override
+  String addEntryReturnHintUseButton(String amount) {
+    return 'Use $amount';
+  }
+
+  @override
+  String addEntryGivenHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return 'You gave $name $amount at $eventTitle ($year).';
+  }
+
+  @override
+  String get addEntryKindCash => 'Cash';
+
+  @override
+  String get addEntryKindGift => 'Gift';
+
+  @override
+  String get addEntryAmountLabel => 'Amount';
+
+  @override
+  String get addEntryBackspaceTooltip => 'Delete digit';
+
+  @override
+  String get addEntryGiftLabel => 'Gift details';
+
+  @override
+  String get addEntryGiftHint => 'Gift, for example silver coin or saree';
+
+  @override
+  String get addEntryRelationLabel => 'Relation';
+
+  @override
+  String get relationMama => 'Mama';
+
+  @override
+  String get relationKaka => 'Kaka';
+
+  @override
+  String get relationFriend => 'Friend';
+
+  @override
+  String get relationNeighbour => 'Neighbour';
+
+  @override
+  String get relationOther => 'Other';
+
+  @override
+  String get addEntryNoteLabel => 'Note (optional)';
+
+  @override
+  String get addEntryNoteHint => 'e.g. Envelope note';
+
+  @override
+  String get addEntrySaveAndNextButton => 'Save & next';
+
+  @override
+  String get addEntrySavedShort => 'Saved';
+
+  @override
+  String addEntrySavedWithSummary(String name, String value) {
+    return 'Saved: $name $value';
+  }
+
+  @override
+  String get commonUndo => 'Undo';
+
+  @override
+  String get addEntryValidationError =>
+      'Please check the person and amount or gift details.';
+
+  @override
+  String get editEntryTitle => 'Edit entry';
+
+  @override
+  String get editEntrySaveChangesButton => 'Save changes';
+
+  @override
+  String get editEntryDeleteButton => 'Delete entry';
+
+  @override
+  String get editEntryDeleteConfirmTitle => 'Delete this entry?';
+
+  @override
+  String editEntryDeleteConfirmMessage(String name, String value) {
+    return 'Delete entry for $name ($value)?';
+  }
+
+  @override
+  String get entryDeletedBanner => 'Entry deleted';
+
+  @override
+  String get entrySearchHint => 'Search name, village, gift, or amount';
+
+  @override
+  String get entrySortLatest => 'Latest first';
+
+  @override
+  String get entrySortNameAZ => 'Name A to Z';
+
+  @override
+  String get entrySortAmountHigh => 'Amount high to low';
+
+  @override
+  String entryFilteredSummary(
+    int shownCount,
+    int totalCount,
+    String totalCash,
+  ) {
+    return '$shownCount of $totalCount entries · $totalCash';
+  }
+
+  @override
+  String get entrySearchEmptyMessage => 'No entries match your search.';
+
+  @override
+  String get entrySearchResetButton => 'Reset search';
+
+  @override
+  String get entryDirectionReceivedBadge => 'Received';
+
+  @override
+  String get entryDirectionGivenBadge => 'Given';
 }

@@ -320,6 +320,18 @@ void main() {
     // Soft-deleting the newer entry falls back to older hosted cash entry (501)
     await entriesRepo.softDelete(newerEntry.id);
     expect(await entriesRepo.getReturnSuggestion(person.id), 501);
+
+    // Detail hints provide amount, event title, and date for both directions.
+    final receivedHint =
+        await entriesRepo.watchReturnSuggestionDetail(person.id).first;
+    expect(receivedHint?.amount, 501);
+    expect(receivedHint?.eventTitle, 'Older Hosted');
+    expect(receivedHint?.eventDate, DateTime(2026, 10, 10));
+
+    final givenHint = await entriesRepo.watchLastGivenCashHint(person.id).first;
+    expect(givenHint?.amount, 2100);
+    expect(givenHint?.eventTitle, 'Attended');
+    expect(givenHint?.eventDate, DateTime(2026, 12, 28));
   });
 
   test('Riverpod providers wire AppDatabase and repositories cleanly', () async {
@@ -350,5 +362,149 @@ void main() {
 
     final ledger = await entries.watchPersonLedger(person.id).first;
     expect(ledger.totalReceived, 251);
+  });
+
+  test('restore clears deletedAt, bumps updatedAt, and restores ledger and summary totals',
+      () async {
+    final person =
+        (await peopleRepo.create(name: 'Restore User') as PersonCreated).person;
+    final event = await eventsRepo.create(
+      title: 'Restore Event',
+      type: EventTypes.wedding,
+      direction: EventDirection.hosted,
+      date: DateTime(2026, 12, 20),
+    );
+    final created = await entriesRepo.create(
+      eventId: event.id,
+      personId: person.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 1101,
+    );
+
+    await entriesRepo.softDelete(created.id);
+    expect(
+      (await entriesRepo.watchEventSummary(event.id).first).totalCash,
+      0,
+    );
+    expect(
+      (await entriesRepo.watchPersonLedger(person.id).first).totalReceived,
+      0,
+    );
+    expect(await entriesRepo.watchEntryWithPerson(created.id).first, isNull);
+
+    final restored = await entriesRepo.restore(created.id);
+    expect(restored.deletedAt, isNull);
+    expect(
+      (await entriesRepo.watchEventSummary(event.id).first).totalCash,
+      1101,
+    );
+    expect(
+      (await entriesRepo.watchPersonLedger(person.id).first).totalReceived,
+      1101,
+    );
+    final fetched = await entriesRepo.watchEntryWithPerson(created.id).first;
+    expect(fetched?.person.id, person.id);
+  });
+
+  test('watchEntriesForEvent filters in SQL by name, village, gift note, amount, LIKE wildcards, Gujarati, and sorts',
+      () async {
+    final p1 = (await peopleRepo.create(
+      name: 'bhavesh 100%',
+      village: 'Morbi',
+    ) as PersonCreated)
+        .person;
+    final p2 = (await peopleRepo.create(
+      name: 'Amit Patel',
+      village: 'Rajkot',
+    ) as PersonCreated)
+        .person;
+    final p3 = (await peopleRepo.create(
+      name: 'રમેશભાઈ',
+      village: 'Surat',
+    ) as PersonCreated)
+        .person;
+
+    final event = await eventsRepo.create(
+      title: 'Filter Test Event',
+      type: EventTypes.wedding,
+      direction: EventDirection.hosted,
+      date: DateTime(2026, 12, 25),
+    );
+
+    await entriesRepo.create(
+      eventId: event.id,
+      personId: p1.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 501,
+    );
+    await entriesRepo.create(
+      eventId: event.id,
+      personId: p2.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 2101,
+    );
+    await entriesRepo.create(
+      eventId: event.id,
+      personId: p3.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.gift,
+      giftNote: 'Silver Thali',
+    );
+
+    // Search by name (case-insensitive)
+    final byName = await entriesRepo
+        .watchEntriesForEvent(event.id, searchQuery: 'AMIT')
+        .first;
+    expect(byName.map((e) => e.personName), ['Amit Patel']);
+
+    // Search by village
+    final byVillage = await entriesRepo
+        .watchEntriesForEvent(event.id, searchQuery: 'morbi')
+        .first;
+    expect(byVillage.map((e) => e.personName), ['bhavesh 100%']);
+
+    // Search by gift note
+    final byGift = await entriesRepo
+        .watchEntriesForEvent(event.id, searchQuery: 'thali')
+        .first;
+    expect(byGift.map((e) => e.personName), ['રમેશભાઈ']);
+
+    // Search by Gujarati name
+    final byGujarati = await entriesRepo
+        .watchEntriesForEvent(event.id, searchQuery: 'રમે')
+        .first;
+    expect(byGujarati.map((e) => e.personName), ['રમેશભાઈ']);
+
+    // Search by amount (2101 matches ₹2,101)
+    final byAmount = await entriesRepo
+        .watchEntriesForEvent(event.id, searchQuery: '2101')
+        .first;
+    expect(byAmount.map((e) => e.personName), ['Amit Patel']);
+
+    // LIKE wildcard escaping: '%' matches only literal '%'
+    final byPercent = await entriesRepo
+        .watchEntriesForEvent(event.id, searchQuery: '%')
+        .first;
+    expect(byPercent.map((e) => e.personName), ['bhavesh 100%']);
+
+    // Sort orders
+    final nameAsc = await entriesRepo
+        .watchEntriesForEvent(event.id, sortOrder: EntrySortOrder.nameAsc)
+        .first;
+    expect(
+      nameAsc.map((e) => e.personName),
+      ['Amit Patel', 'bhavesh 100%', 'રમેશભાઈ'],
+    );
+
+    final amountDesc = await entriesRepo
+        .watchEntriesForEvent(event.id, sortOrder: EntrySortOrder.amountDesc)
+        .first;
+    expect(
+      amountDesc.map((e) => e.entry.amount),
+      [2101, 501, 0],
+    );
   });
 }

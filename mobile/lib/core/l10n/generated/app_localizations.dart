@@ -235,6 +235,36 @@ abstract class AppLocalizations {
   /// **'Automatic'**
   String get settingsThemeAutomatic;
 
+  /// Title for the in-app text size selector in Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSizeTitle;
+
+  /// Small text size option
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get settingsTextSizeSmall;
+
+  /// Default medium text size option
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get settingsTextSizeMedium;
+
+  /// Large text size option
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get settingsTextSizeLarge;
+
+  /// Extra large text size option
+  ///
+  /// In en, this message translates to:
+  /// **'Extra large'**
+  String get settingsTextSizeExtraLarge;
+
   /// Section label for app information
   ///
   /// In en, this message translates to:
@@ -252,6 +282,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change language'**
   String get changeLanguageTooltip;
+
+  /// Tooltip for back navigation icon button
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get commonBackTooltip;
+
+  /// Tooltip and semantic label for dismissing a notification banner
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get commonDismissTooltip;
+
+  /// Tooltip for previous month icon button in date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get datePickerPreviousMonth;
+
+  /// Tooltip for next month icon button in date picker
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get datePickerNextMonth;
 
   /// Quick-select button for today in custom date picker
   ///
@@ -499,12 +553,6 @@ abstract class AppLocalizations {
   /// **'Add entry'**
   String get eventDetailAddEntryButton;
 
-  /// Temporary snackbar message when Add entry is tapped
-  ///
-  /// In en, this message translates to:
-  /// **'Add entry screen is coming soon.'**
-  String get eventDetailAddEntryComingSoon;
-
   /// Shown if the event was deleted or missing
   ///
   /// In en, this message translates to:
@@ -540,6 +588,344 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please delete the entries in this function first before deleting it.'**
   String get eventDeleteBlockedHasEntries;
+
+  /// Screen title on Add Entry
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry'**
+  String get addEntryTitle;
+
+  /// Direction header label for hosted function entries
+  ///
+  /// In en, this message translates to:
+  /// **'Received from'**
+  String get addEntryReceivedFrom;
+
+  /// Direction header label for attended function entries
+  ///
+  /// In en, this message translates to:
+  /// **'Given to'**
+  String get addEntryGivenTo;
+
+  /// Hint text for person search box on Add Entry
+  ///
+  /// In en, this message translates to:
+  /// **'Search or add person'**
+  String get addEntrySearchHint;
+
+  /// Subtitle showing person's most recent cash exchange in search results
+  ///
+  /// In en, this message translates to:
+  /// **'Last: {amount} · {eventTitle} · {year}'**
+  String addEntryLastExchangeLine(
+    String amount,
+    String eventTitle,
+    String year,
+  );
+
+  /// Button to clear selected person and search again
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get addEntryChangePersonButton;
+
+  /// Action row shown when search query has no exact name match
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add \"{name}\" as new person'**
+  String addEntryAddNewPersonRow(String name);
+
+  /// Heading inside inline new-person creation panel
+  ///
+  /// In en, this message translates to:
+  /// **'New person details'**
+  String get addEntryNewPersonHeading;
+
+  /// Name field label in inline new-person panel
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get addEntryPersonNameLabel;
+
+  /// Village field label in inline new-person panel
+  ///
+  /// In en, this message translates to:
+  /// **'Village / City (optional)'**
+  String get addEntryPersonVillageLabel;
+
+  /// Phone field label in inline new-person panel
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (optional)'**
+  String get addEntryPersonPhoneLabel;
+
+  /// Button inside inline new-person panel to create and select person
+  ///
+  /// In en, this message translates to:
+  /// **'Add person'**
+  String get addEntryAddPersonButton;
+
+  /// Validation message when new person name is blank
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a person name.'**
+  String get addEntryPersonNameRequiredError;
+
+  /// Bottom sheet title when duplicate people are detected
+  ///
+  /// In en, this message translates to:
+  /// **'Same person already in book?'**
+  String get addEntryDuplicateTitle;
+
+  /// Bottom sheet description when duplicate people are detected
+  ///
+  /// In en, this message translates to:
+  /// **'We found matching names in your book.'**
+  String get addEntryDuplicateSubtitle;
+
+  /// Button to pick an existing matching person
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, same person'**
+  String get addEntryDuplicateSamePersonButton;
+
+  /// Button to confirm adding a new person despite duplicate match
+  ///
+  /// In en, this message translates to:
+  /// **'No, add as new'**
+  String get addEntryDuplicateAddNewButton;
+
+  /// Suggestion banner on attended function when person previously gave cash
+  ///
+  /// In en, this message translates to:
+  /// **'{name} gave you {amount} at {eventTitle} ({year}). Give {amount} or more?'**
+  String addEntryReturnHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  );
+
+  /// Button to fill the suggested return cash amount
+  ///
+  /// In en, this message translates to:
+  /// **'Use {amount}'**
+  String addEntryReturnHintUseButton(String amount);
+
+  /// Informational history banner on hosted function when user previously gave cash
+  ///
+  /// In en, this message translates to:
+  /// **'You gave {name} {amount} at {eventTitle} ({year}).'**
+  String addEntryGivenHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  );
+
+  /// Segmented tab option for cash entry
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get addEntryKindCash;
+
+  /// Segmented tab option for gift entry
+  ///
+  /// In en, this message translates to:
+  /// **'Gift'**
+  String get addEntryKindGift;
+
+  /// Label above large cash amount display
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get addEntryAmountLabel;
+
+  /// Tooltip and semantic label for number pad backspace key
+  ///
+  /// In en, this message translates to:
+  /// **'Delete digit'**
+  String get addEntryBackspaceTooltip;
+
+  /// Label for required gift description field
+  ///
+  /// In en, this message translates to:
+  /// **'Gift details'**
+  String get addEntryGiftLabel;
+
+  /// Hint for gift description field
+  ///
+  /// In en, this message translates to:
+  /// **'Gift, for example silver coin or saree'**
+  String get addEntryGiftHint;
+
+  /// Section label for person relation chips
+  ///
+  /// In en, this message translates to:
+  /// **'Relation'**
+  String get addEntryRelationLabel;
+
+  /// Relation chip: maternal uncle
+  ///
+  /// In en, this message translates to:
+  /// **'Mama'**
+  String get relationMama;
+
+  /// Relation chip: paternal uncle
+  ///
+  /// In en, this message translates to:
+  /// **'Kaka'**
+  String get relationKaka;
+
+  /// Relation chip: friend
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get relationFriend;
+
+  /// Relation chip: neighbour
+  ///
+  /// In en, this message translates to:
+  /// **'Neighbour'**
+  String get relationNeighbour;
+
+  /// Relation chip: other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get relationOther;
+
+  /// Optional note input label
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get addEntryNoteLabel;
+
+  /// Hint for optional entry note
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Envelope note'**
+  String get addEntryNoteHint;
+
+  /// Bottom action bar button that saves entry and resets for next entry
+  ///
+  /// In en, this message translates to:
+  /// **'Save & next'**
+  String get addEntrySaveAndNextButton;
+
+  /// Short confirmation banner after Save returns to detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get addEntrySavedShort;
+
+  /// Banner message after Save & next with person name and cash/gift summary
+  ///
+  /// In en, this message translates to:
+  /// **'Saved: {name} {value}'**
+  String addEntrySavedWithSummary(String name, String value);
+
+  /// Action label to undo a just-saved entry
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get commonUndo;
+
+  /// Fallback validation error message when saving an entry
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the person and amount or gift details.'**
+  String get addEntryValidationError;
+
+  /// Screen title when editing an existing entry
+  ///
+  /// In en, this message translates to:
+  /// **'Edit entry'**
+  String get editEntryTitle;
+
+  /// Primary bottom button label in Edit Entry mode
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get editEntrySaveChangesButton;
+
+  /// Destructive button label to delete an entry on Edit Entry screen
+  ///
+  /// In en, this message translates to:
+  /// **'Delete entry'**
+  String get editEntryDeleteButton;
+
+  /// Confirmation dialog title when deleting an entry
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this entry?'**
+  String get editEntryDeleteConfirmTitle;
+
+  /// Confirmation dialog body showing person name and amount or gift
+  ///
+  /// In en, this message translates to:
+  /// **'Delete entry for {name} ({value})?'**
+  String editEntryDeleteConfirmMessage(String name, String value);
+
+  /// Banner message shown after deleting an entry with Undo button
+  ///
+  /// In en, this message translates to:
+  /// **'Entry deleted'**
+  String get entryDeletedBanner;
+
+  /// Placeholder text in search field on Function detail screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, village, gift, or amount'**
+  String get entrySearchHint;
+
+  /// Sort option ordering entries newest first
+  ///
+  /// In en, this message translates to:
+  /// **'Latest first'**
+  String get entrySortLatest;
+
+  /// Sort option ordering entries alphabetically by person name
+  ///
+  /// In en, this message translates to:
+  /// **'Name A to Z'**
+  String get entrySortNameAZ;
+
+  /// Sort option ordering entries by highest cash amount first
+  ///
+  /// In en, this message translates to:
+  /// **'Amount high to low'**
+  String get entrySortAmountHigh;
+
+  /// Summary line shown while filtering entries on Function detail
+  ///
+  /// In en, this message translates to:
+  /// **'{shownCount} of {totalCount} entries · {totalCash}'**
+  String entryFilteredSummary(int shownCount, int totalCount, String totalCash);
+
+  /// Message shown when entry search yields zero matches
+  ///
+  /// In en, this message translates to:
+  /// **'No entries match your search.'**
+  String get entrySearchEmptyMessage;
+
+  /// Button label to clear search filter when empty
+  ///
+  /// In en, this message translates to:
+  /// **'Reset search'**
+  String get entrySearchResetButton;
+
+  /// Short pill label on a received entry row
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get entryDirectionReceivedBadge;
+
+  /// Short pill label on a given entry row
+  ///
+  /// In en, this message translates to:
+  /// **'Given'**
+  String get entryDirectionGivenBadge;
 }
 
 class _AppLocalizationsDelegate

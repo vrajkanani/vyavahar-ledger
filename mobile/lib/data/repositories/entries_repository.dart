@@ -5,15 +5,36 @@ import '../tables/sync_columns.dart';
 import 'repository_exceptions.dart';
 import 'repository_helpers.dart';
 
-/// Entry paired with the associated person's name for event detail views.
+/// Sort order for listing entries inside an event.
+enum EntrySortOrder {
+  latestFirst,
+  nameAsc,
+  amountDesc,
+}
+
+/// Entry paired with the associated person's name and village for event detail
+/// views.
 class EventEntryWithPerson {
   const EventEntryWithPerson({
     required this.entry,
     required this.personName,
+    this.personVillage,
   });
 
   final Entry entry;
   final String personName;
+  final String? personVillage;
+}
+
+/// Full active [Entry] paired with its active [Person] for edit mode.
+class EntryWithPerson {
+  const EntryWithPerson({
+    required this.entry,
+    required this.person,
+  });
+
+  final Entry entry;
+  final Person person;
 }
 
 /// Entry paired with the associated event's title and date for person views.
@@ -53,6 +74,19 @@ class EventSummary {
   final int totalCash;
   final int entryCount;
   final int giftCount;
+}
+
+/// Most recent cash exchange metadata shown as a history hint during entry.
+class ExchangeHint {
+  const ExchangeHint({
+    required this.amount,
+    required this.eventTitle,
+    required this.eventDate,
+  });
+
+  final int amount;
+  final String eventTitle;
+  final DateTime eventDate;
 }
 
 /// Repository for creating, updating, soft-deleting, and querying [Entry] rows.
@@ -172,30 +206,124 @@ class EntriesRepository {
     });
   }
 
-  /// Watches active entries for [eventId] joined with each person's name.
-  Stream<List<EventEntryWithPerson>> watchEntriesForEvent(String eventId) {
+  /// Restores a soft-deleted entry by clearing `deletedAt` and setting
+  /// `updatedAt` (UTC). Throws [EntityNotFoundException] if missing or if its
+  /// parent event or person is deleted/missing.
+  Future<Entry> restore(String id) async {
+    return _db.transaction(() async {
+      final row = await (_db.select(_db.entries)
+            ..where((t) => t.id.equals(id)))
+          .getSingleOrNull();
+      if (row == null) {
+        throw const EntityNotFoundException('Entry not found.');
+      }
+
+      final event = await (_db.select(_db.events)
+            ..where((t) => t.id.equals(row.eventId) & t.deletedAt.isNull()))
+          .getSingleOrNull();
+      if (event == null) {
+        throw const EntityNotFoundException('Event not found.');
+      }
+
+      final person = await (_db.select(_db.people)
+            ..where((t) => t.id.equals(row.personId) & t.deletedAt.isNull()))
+          .getSingleOrNull();
+      if (person == null) {
+        throw const EntityNotFoundException('Person not found.');
+      }
+
+      final now = utcNow();
+      await (_db.update(_db.entries)..where((t) => t.id.equals(id))).write(
+        EntriesCompanion(
+          deletedAt: const Value(null),
+          updatedAt: Value(now),
+        ),
+      );
+
+      return _getActiveById(id);
+    });
+  }
+
+  /// Watches a single active entry paired with its active [Person], or `null`.
+  Stream<EntryWithPerson?> watchEntryWithPerson(String entryId) {
     final query = _db.select(_db.entries).join([
       innerJoin(_db.people, _db.people.id.equalsExp(_db.entries.personId)),
     ])
       ..where(
-        _db.entries.eventId.equals(eventId) &
+        _db.entries.id.equals(entryId) &
             _db.entries.deletedAt.isNull() &
             _db.people.deletedAt.isNull(),
-      )
-      ..orderBy([
-        OrderingTerm.desc(_db.entries.createdAt),
-        OrderingTerm.desc(_db.entries.id),
-      ]);
+      );
+
+    return query.watchSingleOrNull().map((row) {
+      if (row == null) return null;
+      return EntryWithPerson(
+        entry: row.readTable(_db.entries),
+        person: row.readTable(_db.people),
+      );
+    });
+  }
+
+  /// Watches active entries for [eventId] joined with each person's name and
+  /// village, filtered in SQL by [searchQuery] (name, village, gift note, or
+  /// cash amount) and sorted by [sortOrder].
+  Stream<List<EventEntryWithPerson>> watchEntriesForEvent(
+    String eventId, {
+    String searchQuery = '',
+    EntrySortOrder sortOrder = EntrySortOrder.latestFirst,
+  }) {
+    final trimmed = searchQuery.trim();
+    Expression<bool> filter = _db.entries.eventId.equals(eventId) &
+        _db.entries.deletedAt.isNull() &
+        _db.people.deletedAt.isNull();
+
+    if (trimmed.isNotEmpty) {
+      final textPattern = '%${escapeLikePattern(trimmed)}%';
+      final numericPattern =
+          '%${escapeLikePattern(trimmed.replaceAll(',', ''))}%';
+      filter = filter &
+          (_db.people.name.like(textPattern, escapeChar: r'\') |
+              _db.people.village.like(textPattern, escapeChar: r'\') |
+              _db.entries.giftNote.like(textPattern, escapeChar: r'\') |
+              (_db.entries.kind.equalsValue(EntryKind.cash) &
+                  _db.entries.amount
+                      .cast<String>()
+                      .like(numericPattern, escapeChar: r'\')));
+    }
+
+    final orderBy = switch (sortOrder) {
+      EntrySortOrder.latestFirst => [
+          OrderingTerm.desc(_db.entries.createdAt),
+          OrderingTerm.desc(_db.entries.id),
+        ],
+      EntrySortOrder.nameAsc => [
+          OrderingTerm.asc(_db.people.name.lower()),
+          OrderingTerm.asc(_db.people.name),
+          OrderingTerm.desc(_db.entries.createdAt),
+          OrderingTerm.desc(_db.entries.id),
+        ],
+      EntrySortOrder.amountDesc => [
+          OrderingTerm.desc(_db.entries.amount),
+          OrderingTerm.desc(_db.entries.createdAt),
+          OrderingTerm.desc(_db.entries.id),
+        ],
+    };
+
+    final query = _db.select(_db.entries).join([
+      innerJoin(_db.people, _db.people.id.equalsExp(_db.entries.personId)),
+    ])
+      ..where(filter)
+      ..orderBy(orderBy);
 
     return query.watch().map(
-          (rows) => rows
-              .map(
-                (row) => EventEntryWithPerson(
-                  entry: row.readTable(_db.entries),
-                  personName: row.readTable(_db.people).name,
-                ),
-              )
-              .toList(),
+          (rows) => rows.map((row) {
+            final person = row.readTable(_db.people);
+            return EventEntryWithPerson(
+              entry: row.readTable(_db.entries),
+              personName: person.name,
+              personVillage: person.village,
+            );
+          }).toList(),
         );
   }
 
@@ -291,20 +419,69 @@ class EntriesRepository {
   /// Returns the most recent cash amount (in rupees) that [personId] gave at
   /// a hosted event, or `null` if none exists.
   Future<int?> getReturnSuggestion(String personId) async {
-    final row = await _returnSuggestionQuery(personId).getSingleOrNull();
+    final row = await _cashHintQuery(
+      personId,
+      eventDirection: EventDirection.hosted,
+      entryDirection: EntryDirection.received,
+    ).getSingleOrNull();
     return row?.readTable(_db.entries).amount;
   }
 
-  /// Watches the return suggestion for [personId].
+  /// Watches the return suggestion amount for [personId].
   Stream<int?> watchReturnSuggestion(String personId) {
-    return _returnSuggestionQuery(personId)
-        .watchSingleOrNull()
-        .map((row) => row?.readTable(_db.entries).amount);
+    return _cashHintQuery(
+      personId,
+      eventDirection: EventDirection.hosted,
+      entryDirection: EntryDirection.received,
+    ).watchSingleOrNull().map((row) => row?.readTable(_db.entries).amount);
   }
 
-  JoinedSelectStatement<HasResultSet, dynamic> _returnSuggestionQuery(
-    String personId,
-  ) {
+  /// Watches the most recent cash amount, event title, and date that [personId]
+  /// gave at a hosted event (used as a return suggestion on attended events).
+  Stream<ExchangeHint?> watchReturnSuggestionDetail(String personId) {
+    return _watchCashHint(
+      personId,
+      eventDirection: EventDirection.hosted,
+      entryDirection: EntryDirection.received,
+    );
+  }
+
+  /// Watches the most recent cash amount, event title, and date given to
+  /// [personId] at an attended event (informational hint on hosted events).
+  Stream<ExchangeHint?> watchLastGivenCashHint(String personId) {
+    return _watchCashHint(
+      personId,
+      eventDirection: EventDirection.attended,
+      entryDirection: EntryDirection.given,
+    );
+  }
+
+  Stream<ExchangeHint?> _watchCashHint(
+    String personId, {
+    required EventDirection eventDirection,
+    required EntryDirection entryDirection,
+  }) {
+    return _cashHintQuery(
+      personId,
+      eventDirection: eventDirection,
+      entryDirection: entryDirection,
+    ).watchSingleOrNull().map((row) {
+      if (row == null) return null;
+      final entry = row.readTable(_db.entries);
+      final event = row.readTable(_db.events);
+      return ExchangeHint(
+        amount: entry.amount,
+        eventTitle: event.title,
+        eventDate: event.date,
+      );
+    });
+  }
+
+  JoinedSelectStatement<HasResultSet, dynamic> _cashHintQuery(
+    String personId, {
+    required EventDirection eventDirection,
+    required EntryDirection entryDirection,
+  }) {
     return _db.select(_db.entries).join([
       innerJoin(_db.events, _db.events.id.equalsExp(_db.entries.eventId)),
     ])
@@ -312,8 +489,8 @@ class EntriesRepository {
         _db.entries.personId.equals(personId) &
             _db.entries.deletedAt.isNull() &
             _db.events.deletedAt.isNull() &
-            _db.events.direction.equalsValue(EventDirection.hosted) &
-            _db.entries.direction.equalsValue(EntryDirection.received) &
+            _db.events.direction.equalsValue(eventDirection) &
+            _db.entries.direction.equalsValue(entryDirection) &
             _db.entries.kind.equalsValue(EntryKind.cash) &
             _db.entries.amount.isBiggerThanValue(0),
       )

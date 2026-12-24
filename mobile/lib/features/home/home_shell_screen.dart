@@ -167,8 +167,8 @@ class _NavPillItemState extends State<_NavPillItem> {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       textAlign: TextAlign.center,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        fontSize: 13,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        fontSize: 14,
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w600,
                         color: foreground,

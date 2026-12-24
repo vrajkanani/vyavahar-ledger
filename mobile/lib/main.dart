@@ -6,6 +6,7 @@ import 'core/l10n/l10n.dart';
 import 'core/l10n/locale_controller.dart';
 import 'core/router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/text_scale_controller.dart';
 import 'core/theme/theme_controller.dart';
 import 'core/ui/glass_controller.dart';
 
@@ -27,6 +28,9 @@ class VevaharBookApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final localeState = ref.watch(localeControllerProvider);
     final themeMode = ref.watch(themeModeProvider);
+    final textScalePref =
+        ref.watch(textScaleControllerProvider).value ??
+            AppTextScalePreference.medium;
     ref.watch(glassControllerProvider);
     final router = ref.watch(appRouterProvider);
 
@@ -41,6 +45,9 @@ class VevaharBookApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: router,
       builder: (context, child) {
+        final mediaQuery = MediaQuery.of(context);
+        final systemScale = mediaQuery.textScaler.scale(1.0);
+        final effectiveScale = textScalePref.computeEffectiveScale(systemScale);
         final isDark = Theme.of(context).brightness == Brightness.dark;
         final overlayStyle = SystemUiOverlayStyle(
           statusBarColor: Colors.transparent,
@@ -53,9 +60,14 @@ class VevaharBookApp extends ConsumerWidget {
               isDark ? Brightness.light : Brightness.dark,
           statusBarBrightness: isDark ? Brightness.dark : Brightness.light,
         );
-        return AnnotatedRegion<SystemUiOverlayStyle>(
-          value: overlayStyle,
-          child: child ?? const SizedBox.shrink(),
+        return MediaQuery(
+          data: mediaQuery.copyWith(
+            textScaler: TextScaler.linear(effectiveScale),
+          ),
+          child: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: overlayStyle,
+            child: child ?? const SizedBox.shrink(),
+          ),
         );
       },
     );

@@ -83,6 +83,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsThemeAutomatic => 'अपने आप';
 
   @override
+  String get settingsTextSizeTitle => 'अक्षरों का आकार';
+
+  @override
+  String get settingsTextSizeSmall => 'छोटा';
+
+  @override
+  String get settingsTextSizeMedium => 'मध्यम';
+
+  @override
+  String get settingsTextSizeLarge => 'बड़ा';
+
+  @override
+  String get settingsTextSizeExtraLarge => 'बहुत बड़ा';
+
+  @override
   String get settingsAboutTitle => 'ऐप के बारे में';
 
   @override
@@ -90,6 +105,18 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get changeLanguageTooltip => 'भाषा बदलें';
+
+  @override
+  String get commonBackTooltip => 'वापस जाएं';
+
+  @override
+  String get commonDismissTooltip => 'बंद करें';
+
+  @override
+  String get datePickerPreviousMonth => 'पिछला महीना';
+
+  @override
+  String get datePickerNextMonth => 'अगला महीना';
 
   @override
   String get datePickerToday => 'आज';
@@ -221,10 +248,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get eventDetailAddEntryButton => 'एंट्री जोड़ें';
 
   @override
-  String get eventDetailAddEntryComingSoon =>
-      'एंट्री जोड़ने की सुविधा जल्द ही आएगी।';
-
-  @override
   String get eventDetailNotFound => 'यह समारोह नहीं मिला।';
 
   @override
@@ -243,4 +266,203 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get eventDeleteBlockedHasEntries =>
       'इस समारोह को हटाने से पहले इसकी सभी एंट्री हटाएं।';
+
+  @override
+  String get addEntryTitle => 'नई एंट्री';
+
+  @override
+  String get addEntryReceivedFrom => 'किससे मिला';
+
+  @override
+  String get addEntryGivenTo => 'किसे दिया';
+
+  @override
+  String get addEntrySearchHint => 'व्यक्ति खोजें या जोड़ें';
+
+  @override
+  String addEntryLastExchangeLine(
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return 'पिछली बार: $amount · $eventTitle · $year';
+  }
+
+  @override
+  String get addEntryChangePersonButton => 'बदलें';
+
+  @override
+  String addEntryAddNewPersonRow(String name) {
+    return '+ \"$name\" को नए व्यक्ति के रूप में जोड़ें';
+  }
+
+  @override
+  String get addEntryNewPersonHeading => 'नए व्यक्ति का विवरण';
+
+  @override
+  String get addEntryPersonNameLabel => 'नाम';
+
+  @override
+  String get addEntryPersonVillageLabel => 'गाँव / शहर (ज़रूरी नहीं)';
+
+  @override
+  String get addEntryPersonPhoneLabel => 'फ़ोन नंबर (ज़रूरी नहीं)';
+
+  @override
+  String get addEntryAddPersonButton => 'व्यक्ति जोड़ें';
+
+  @override
+  String get addEntryPersonNameRequiredError => 'कृपया व्यक्ति का नाम लिखें।';
+
+  @override
+  String get addEntryDuplicateTitle => 'क्या यह वही व्यक्ति पहले से लिखे हैं?';
+
+  @override
+  String get addEntryDuplicateSubtitle =>
+      'आपकी किताब में मिलते-जुलते नाम मिले हैं।';
+
+  @override
+  String get addEntryDuplicateSamePersonButton => 'हाँ, यही व्यक्ति';
+
+  @override
+  String get addEntryDuplicateAddNewButton => 'नहीं, नए जोड़ें';
+
+  @override
+  String addEntryReturnHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return '$name ने $eventTitle ($year) में आपको $amount दिए थे। $amount या ज़्यादा दें?';
+  }
+
+  @override
+  String addEntryReturnHintUseButton(String amount) {
+    return '$amount चुनें';
+  }
+
+  @override
+  String addEntryGivenHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return 'आपने $eventTitle ($year) में $name को $amount दिए थे।';
+  }
+
+  @override
+  String get addEntryKindCash => 'नकद';
+
+  @override
+  String get addEntryKindGift => 'उपहार';
+
+  @override
+  String get addEntryAmountLabel => 'रकम';
+
+  @override
+  String get addEntryBackspaceTooltip => 'अंक मिटाएं';
+
+  @override
+  String get addEntryGiftLabel => 'उपहार का विवरण';
+
+  @override
+  String get addEntryGiftHint => 'उपहार, जैसे चांदी का सिक्का या साड़ी';
+
+  @override
+  String get addEntryRelationLabel => 'रिश्ता';
+
+  @override
+  String get relationMama => 'मामा';
+
+  @override
+  String get relationKaka => 'चाचा / काका';
+
+  @override
+  String get relationFriend => 'दोस्त';
+
+  @override
+  String get relationNeighbour => 'पड़ोसी';
+
+  @override
+  String get relationOther => 'अन्य';
+
+  @override
+  String get addEntryNoteLabel => 'नोट (ज़रूरी नहीं)';
+
+  @override
+  String get addEntryNoteHint => 'जैसे लिफ़ाफ़े पर लिखा नोट';
+
+  @override
+  String get addEntrySaveAndNextButton => 'सेव और आगे';
+
+  @override
+  String get addEntrySavedShort => 'सेव हो गया';
+
+  @override
+  String addEntrySavedWithSummary(String name, String value) {
+    return 'सेव हुआ: $name $value';
+  }
+
+  @override
+  String get commonUndo => 'वापस लें';
+
+  @override
+  String get addEntryValidationError =>
+      'कृपया व्यक्ति और रकम या उपहार का विवरण जांचें।';
+
+  @override
+  String get editEntryTitle => 'एंट्री बदलें';
+
+  @override
+  String get editEntrySaveChangesButton => 'बदलाव सेव करें';
+
+  @override
+  String get editEntryDeleteButton => 'एंट्री हटाएं';
+
+  @override
+  String get editEntryDeleteConfirmTitle => 'क्या यह एंट्री हटानी है?';
+
+  @override
+  String editEntryDeleteConfirmMessage(String name, String value) {
+    return '$name ($value) की एंट्री हटाएं?';
+  }
+
+  @override
+  String get entryDeletedBanner => 'एंट्री हटा दी गई';
+
+  @override
+  String get entrySearchHint => 'नाम, गाँव, उपहार या रकम खोजें';
+
+  @override
+  String get entrySortLatest => 'सबसे नया पहले';
+
+  @override
+  String get entrySortNameAZ => 'नाम (A–Z / अ–ज्ञ)';
+
+  @override
+  String get entrySortAmountHigh => 'ज़्यादा रकम पहले';
+
+  @override
+  String entryFilteredSummary(
+    int shownCount,
+    int totalCount,
+    String totalCash,
+  ) {
+    return '$totalCount में से $shownCount एंट्री · $totalCash';
+  }
+
+  @override
+  String get entrySearchEmptyMessage =>
+      'आपकी खोज के अनुसार कोई एंट्री नहीं मिली।';
+
+  @override
+  String get entrySearchResetButton => 'खोज रीसेट करें';
+
+  @override
+  String get entryDirectionReceivedBadge => 'मिला';
+
+  @override
+  String get entryDirectionGivenBadge => 'दिया';
 }

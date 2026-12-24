@@ -24,6 +24,32 @@ final class DuplicatePeopleFound extends CreatePersonResult {
   final List<Person> matches;
 }
 
+/// Most recent active cash exchange metadata paired with a [Person].
+class PersonLastExchange {
+  const PersonLastExchange({
+    required this.amount,
+    required this.direction,
+    required this.eventTitle,
+    required this.eventDate,
+  });
+
+  final int amount;
+  final EntryDirection direction;
+  final String eventTitle;
+  final DateTime eventDate;
+}
+
+/// A [Person] paired with their most recent cash entry (fetched in one query).
+class PersonWithLastExchange {
+  const PersonWithLastExchange({
+    required this.person,
+    this.lastExchange,
+  });
+
+  final Person person;
+  final PersonLastExchange? lastExchange;
+}
+
 /// Repository for creating, updating, soft-deleting, and querying [Person] rows.
 class PeopleRepository {
   PeopleRepository(this._db);
@@ -172,6 +198,102 @@ class PeopleRepository {
         (t) => OrderingTerm.asc(t.name),
       ]);
     return select.watch();
+  }
+
+  /// Watches up to [limit] active people matching [query] (case-insensitive,
+  /// LIKE-wildcard-escaped, UTF-8/Gujarati safe) paired with each person's most
+  /// recent active cash entry in a single SQL query.
+  Stream<List<PersonWithLastExchange>> watchPeopleWithLastExchange({
+    String query = '',
+    int limit = 20,
+  }) {
+    final trimmed = query.trim();
+    final hasQuery = trimmed.isNotEmpty;
+    final variables = <Variable<Object>>[
+      if (hasQuery) Variable.withString('%${escapeLikePattern(trimmed)}%'),
+      Variable.withInt(limit),
+    ];
+
+    final whereClause = hasQuery
+        ? r"WHERE p.deleted_at IS NULL AND p.name LIKE ? ESCAPE '\'"
+        : 'WHERE p.deleted_at IS NULL';
+
+    final sql = '''
+WITH latest_cash AS (
+  SELECT
+    en.person_id AS person_id,
+    en.amount AS last_amount,
+    en.direction AS last_direction,
+    ev.title AS last_event_title,
+    ev.date AS last_event_date,
+    ROW_NUMBER() OVER (
+      PARTITION BY en.person_id
+      ORDER BY ev.date DESC, en.created_at DESC, en.id DESC
+    ) AS rn
+  FROM entries en
+  INNER JOIN events ev ON ev.id = en.event_id
+  WHERE en.deleted_at IS NULL
+    AND ev.deleted_at IS NULL
+    AND en.kind = 'cash'
+    AND en.amount > 0
+)
+SELECT
+  p.id,
+  p.name,
+  p.village,
+  p.phone,
+  p.relation,
+  p.created_at,
+  p.updated_at,
+  p.deleted_at,
+  lc.last_amount,
+  lc.last_direction,
+  lc.last_event_title,
+  lc.last_event_date
+FROM people p
+LEFT JOIN latest_cash lc ON lc.person_id = p.id AND lc.rn = 1
+$whereClause
+ORDER BY LOWER(p.name) ASC, p.name ASC
+LIMIT ?
+''';
+
+    return _db
+        .customSelect(
+          sql,
+          variables: variables,
+          readsFrom: {_db.people, _db.entries, _db.events},
+        )
+        .watch()
+        .asyncMap(
+          (rows) => Future.wait(
+            rows.map((row) async {
+              final person = await _db.people.mapFromRow(row);
+              final lastAmount = row.readNullable<int>('last_amount');
+              final lastDirectionRaw =
+                  row.readNullable<String>('last_direction');
+              final lastTitle = row.readNullable<String>('last_event_title');
+              final lastDate = row.readNullable<DateTime>('last_event_date');
+
+              PersonLastExchange? lastExchange;
+              if (lastAmount != null &&
+                  lastDirectionRaw != null &&
+                  lastTitle != null &&
+                  lastDate != null) {
+                lastExchange = PersonLastExchange(
+                  amount: lastAmount,
+                  direction: EntryDirection.values.byName(lastDirectionRaw),
+                  eventTitle: lastTitle,
+                  eventDate: lastDate,
+                );
+              }
+
+              return PersonWithLastExchange(
+                person: person,
+                lastExchange: lastExchange,
+              );
+            }),
+          ),
+        );
   }
 
   Future<Person> _getActiveById(String id) async {

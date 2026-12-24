@@ -22,6 +22,7 @@ class AppPageScaffold extends StatefulWidget {
     this.floatingActionButton,
     this.showLanguageAction = true,
     this.scrollThreshold = 40.0,
+    this.scrollController,
   });
 
   final String title;
@@ -32,14 +33,18 @@ class AppPageScaffold extends StatefulWidget {
   final Widget? floatingActionButton;
   final bool showLanguageAction;
   final double scrollThreshold;
+  final ScrollController? scrollController;
 
   @override
   State<AppPageScaffold> createState() => _AppPageScaffoldState();
 }
 
 class _AppPageScaffoldState extends State<AppPageScaffold> {
-  final ScrollController _scrollController = ScrollController();
+  ScrollController? _ownedScrollController;
   bool _isScrolled = false;
+
+  ScrollController get _scrollController =>
+      widget.scrollController ?? (_ownedScrollController ??= ScrollController());
 
   @override
   void initState() {
@@ -48,10 +53,19 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
   }
 
   @override
+  void didUpdateWidget(covariant AppPageScaffold oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.scrollController != widget.scrollController) {
+      (oldWidget.scrollController ?? _ownedScrollController)
+          ?.removeListener(_onScroll);
+      _scrollController.addListener(_onScroll);
+    }
+  }
+
+  @override
   void dispose() {
-    _scrollController
-      ..removeListener(_onScroll)
-      ..dispose();
+    _scrollController.removeListener(_onScroll);
+    _ownedScrollController?.dispose();
     super.dispose();
   }
 
@@ -259,14 +273,14 @@ class AppCircleIconButton extends StatefulWidget {
     super.key,
     required this.icon,
     required this.onPressed,
-    this.tooltip,
+    required this.tooltip,
     this.iconSize = 24,
     this.color,
   });
 
   final IconData icon;
   final VoidCallback onPressed;
-  final String? tooltip;
+  final String tooltip;
   final double iconSize;
   final Color? color;
 
@@ -282,27 +296,32 @@ class _AppCircleIconButtonState extends State<AppCircleIconButton> {
     final colors = Theme.of(context).colorScheme;
     final radius = BorderRadius.circular(AppTokens.radiusPill);
 
-    return Tooltip(
-      message: widget.tooltip ?? '',
-      child: TactilePressEffect(
-        pressed: _pressed,
-        borderRadius: radius,
-        child: Material(
-          color: colors.surfaceContainerHigh,
-          shape: CircleBorder(
-            side: BorderSide(color: colors.outlineVariant, width: 1),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: widget.onPressed,
-            onHighlightChanged: (v) => setState(() => _pressed = v),
-            child: SizedBox(
-              width: 48,
-              height: 48,
-              child: Icon(
-                widget.icon,
-                size: widget.iconSize,
-                color: widget.color ?? colors.secondary,
+    return Semantics(
+      button: true,
+      label: widget.tooltip,
+      child: Tooltip(
+        message: widget.tooltip,
+        excludeFromSemantics: true,
+        child: TactilePressEffect(
+          pressed: _pressed,
+          borderRadius: radius,
+          child: Material(
+            color: colors.surfaceContainerHigh,
+            shape: CircleBorder(
+              side: BorderSide(color: colors.outlineVariant, width: 1),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: widget.onPressed,
+              onHighlightChanged: (v) => setState(() => _pressed = v),
+              child: SizedBox(
+                width: 48,
+                height: 48,
+                child: Icon(
+                  widget.icon,
+                  size: widget.iconSize,
+                  color: widget.color ?? colors.secondary,
+                ),
               ),
             ),
           ),

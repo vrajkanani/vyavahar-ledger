@@ -218,4 +218,84 @@ void main() {
     final allFromEmpty = await peopleRepo.searchByName('   ').first;
     expect(allFromEmpty, hasLength(5));
   });
+
+  test('watches up to 20 active people with their most recent cash exchange in one query',
+      () async {
+    final eventsRepo = EventsRepository(db);
+    final entriesRepo = EntriesRepository(db);
+
+    final ramesh = (await peopleRepo.create(
+      name: 'Rameshbhai',
+      village: 'Morbi',
+    ) as PersonCreated)
+        .person;
+    final suresh = (await peopleRepo.create(
+      name: 'Sureshbhai',
+      village: 'Rajkot',
+    ) as PersonCreated)
+        .person;
+    await peopleRepo.create(name: 'Maheshbhai');
+
+    final olderEvent = await eventsRepo.create(
+      title: "Kiran's Engagement",
+      type: EventTypes.engagement,
+      direction: EventDirection.hosted,
+      date: DateTime(2022, 5, 10),
+    );
+    final newerEvent = await eventsRepo.create(
+      title: "Rahul's Wedding",
+      type: EventTypes.wedding,
+      direction: EventDirection.hosted,
+      date: DateTime(2024, 12, 1),
+    );
+    final giftOnlyEvent = await eventsRepo.create(
+      title: 'Housewarming',
+      type: EventTypes.housewarming,
+      direction: EventDirection.attended,
+      date: DateTime(2025, 1, 15),
+    );
+
+    await entriesRepo.create(
+      eventId: olderEvent.id,
+      personId: ramesh.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 501,
+    );
+    await entriesRepo.create(
+      eventId: newerEvent.id,
+      personId: ramesh.id,
+      direction: EntryDirection.received,
+      kind: EntryKind.cash,
+      amount: 2101,
+    );
+    // Gift entries (amount 0) must not overwrite the latest cash exchange.
+    await entriesRepo.create(
+      eventId: giftOnlyEvent.id,
+      personId: suresh.id,
+      direction: EntryDirection.given,
+      kind: EntryKind.gift,
+      giftNote: 'Silver Coin',
+    );
+
+    final all = await peopleRepo.watchPeopleWithLastExchange().first;
+    expect(all, hasLength(3));
+
+    final rameshRow = all.firstWhere((r) => r.person.id == ramesh.id);
+    expect(rameshRow.lastExchange?.amount, 2101);
+    expect(rameshRow.lastExchange?.eventTitle, "Rahul's Wedding");
+    expect(rameshRow.lastExchange?.eventDate.year, 2024);
+
+    final sureshRow = all.firstWhere((r) => r.person.id == suresh.id);
+    expect(sureshRow.lastExchange, isNull);
+
+    final filtered =
+        await peopleRepo.watchPeopleWithLastExchange(query: 'ramesh').first;
+    expect(filtered.map((r) => r.person.name), ['Rameshbhai']);
+
+    // Respects limit parameter cleanly.
+    final limited =
+        await peopleRepo.watchPeopleWithLastExchange(limit: 2).first;
+    expect(limited, hasLength(2));
+  });
 }

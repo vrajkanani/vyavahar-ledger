@@ -2,6 +2,7 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/tables/events_table.dart';
+import '../../data/tables/people_table.dart';
 import 'l10n.dart';
 
 /// Formats integer rupee amounts using Indian grouping (`₹1,25,000`).
@@ -40,5 +41,16 @@ IconData eventTypeIcon(String typeKey) {
     EventTypes.babyShower => Icons.child_friendly_outlined,
     EventTypes.memorial => Icons.local_florist_outlined,
     _ => Icons.celebration_outlined,
+  };
+}
+
+/// Returns the localized display label for a [PersonRelations] key.
+String localizedPersonRelationLabel(AppLocalizations l10n, String relationKey) {
+  return switch (relationKey) {
+    PersonRelations.mama => l10n.relationMama,
+    PersonRelations.kaka => l10n.relationKaka,
+    PersonRelations.friend => l10n.relationFriend,
+    PersonRelations.neighbour => l10n.relationNeighbour,
+    _ => l10n.relationOther,
   };
 }

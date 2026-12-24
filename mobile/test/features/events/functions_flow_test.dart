@@ -2,8 +2,10 @@ import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:vevahar_book/core/l10n/formatters.dart';
 import 'package:vevahar_book/core/l10n/locale_controller.dart';
+import 'package:vevahar_book/core/theme/text_scale_controller.dart';
 import 'package:vevahar_book/core/theme/theme_controller.dart';
 import 'package:vevahar_book/core/ui/app_dropdown_field.dart';
 import 'package:vevahar_book/core/ui/glass_controller.dart';
@@ -57,6 +59,14 @@ class _InMemoryThemeStore implements ThemePreferenceStore {
   Future<void> writeThemeKey(String key) async {}
 }
 
+class _InMemoryTextScaleStore implements TextScalePreferenceStore {
+  @override
+  Future<String?> readTextScaleKey() async => 'medium';
+
+  @override
+  Future<void> writeTextScaleKey(String key) async {}
+}
+
 Future<void> _settleAsync(WidgetTester tester) async {
   await tester.pump();
   await tester.runAsync(
@@ -73,6 +83,13 @@ void main() {
     String languageCode = 'en',
     Future<void> Function(AppDatabase db)? seed,
   }) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Vevahar Book',
+      packageName: 'com.vevahar.book',
+      version: '1.0.0',
+      buildNumber: '1',
+      buildSignature: '',
+    );
     final db = AppDatabase(NativeDatabase.memory());
     await tester.runAsync(() async {
       await db.customSelect('SELECT 1').get();
@@ -96,6 +113,8 @@ void main() {
               .overrideWithValue(_InMemoryGlassStore(true)),
           themePreferenceStoreProvider
               .overrideWithValue(_InMemoryThemeStore()),
+          textScalePreferenceStoreProvider
+              .overrideWithValue(_InMemoryTextScaleStore()),
           lowRamDeviceCheckerProvider
               .overrideWithValue(const _FakeLowRamChecker()),
         ],
@@ -245,19 +264,15 @@ void main() {
     await _settleAsync(tester);
 
     expect(find.text('Cash received'), findsOneWidget);
-    expect(find.text('₹1,501'), findsNWidgets(2));
+    expect(find.text('₹1,501'), findsOneWidget);
     expect(find.text('2 entries'), findsOneWidget);
     expect(find.text('1 gift'), findsOneWidget);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -320));
+    await _settleAsync(tester);
     expect(find.text('Harishbhai'), findsNWidgets(2));
     expect(find.text('Silver Coin'), findsOneWidget);
-
-    // Add entry shows coming soon message.
-    await tester.tap(find.widgetWithText(FilledButton, 'Add entry'));
-    await _settleAsync(tester);
-    expect(find.text('Add entry screen is coming soon.'), findsOneWidget);
-    // Dismiss the info top banner so the header delete button is unobstructed.
-    await tester.tap(find.byIcon(Icons.close));
-    await _settleAsync(tester);
+    expect(find.text('₹1,501'), findsAtLeastNWidgets(1));
 
     // Deleting event while active entries exist shows clear localized error.
     await tester.tap(find.byIcon(Icons.delete_outline));
@@ -270,11 +285,8 @@ void main() {
       ),
       findsOneWidget,
     );
-    // Dismiss the top alert banner so the header delete button is unobstructed.
-    await tester.tap(find.byIcon(Icons.close));
-    await _settleAsync(tester);
 
-    // After entries are soft-deleted, deleting event succeeds.
+    // After entries are soft-deleted, deleting event succeeds without dismissing banner.
     final container = ProviderScope.containerOf(
       tester.element(find.byType(VevaharBookApp)),
     );
@@ -327,5 +339,78 @@ void main() {
     expect(expectedRupees, contains('1,25,000'));
     expect(find.text(expectedGujaratiDate), findsOneWidget);
     expect(find.textContaining(expectedRupees), findsOneWidget);
+  });
+
+  testWidgets(
+      'edits existing function, blocks direction change with active entries, and saves edits',
+      (WidgetTester tester) async {
+    await pumpFunctionsApp(
+      tester,
+      languageCode: 'en',
+      seed: (db) async {
+        final peopleRepo = PeopleRepository(db);
+        final eventsRepo = EventsRepository(db);
+        final entriesRepo = EntriesRepository(db);
+
+        final person =
+            (await peopleRepo.create(name: 'Sureshbhai') as PersonCreated).person;
+        final event = await eventsRepo.create(
+          title: 'Original Wedding',
+          type: EventTypes.wedding,
+          direction: EventDirection.hosted,
+          date: DateTime(2026, 12, 28),
+          place: 'Surat',
+        );
+        await entriesRepo.create(
+          eventId: event.id,
+          personId: person.id,
+          direction: EntryDirection.received,
+          kind: EntryKind.cash,
+          amount: 1101,
+        );
+      },
+    );
+
+    await tester.tap(find.text('Original Wedding'));
+    await _settleAsync(tester);
+
+    await tester.tap(find.byIcon(Icons.edit_outlined));
+    await _settleAsync(tester);
+
+    expect(find.text('Edit function'), findsAtLeastNWidgets(1));
+    final fields = find.byType(TextFormField);
+    expect(
+      tester.widget<TextFormField>(fields.at(0)).controller?.text,
+      'Original Wedding',
+    );
+    expect(
+      tester.widget<TextFormField>(fields.at(1)).controller?.text,
+      'Surat',
+    );
+
+    // Flipping direction while active entries exist triggers blocked banner.
+    await tester.tap(find.text('I attended a function'));
+    await _settleAsync(tester);
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await _settleAsync(tester);
+    expect(
+      find.text(
+        'Cannot switch between home and attended after entries are added.',
+      ),
+      findsOneWidget,
+    );
+
+    // Switch direction back, update title & place, and save successfully.
+    await tester.tap(find.text('Function at my home'));
+    await _settleAsync(tester);
+    await tester.enterText(fields.at(0), 'Updated Wedding');
+    await tester.enterText(fields.at(1), 'Vadodara');
+    await _settleAsync(tester);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await _settleAsync(tester);
+
+    expect(find.text('Updated Wedding'), findsAtLeastNWidgets(1));
+    expect(find.text('Vadodara'), findsOneWidget);
   });
 }

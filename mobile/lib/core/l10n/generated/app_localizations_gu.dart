@@ -83,6 +83,21 @@ class AppLocalizationsGu extends AppLocalizations {
   String get settingsThemeAutomatic => 'આપોઆપ';
 
   @override
+  String get settingsTextSizeTitle => 'અક્ષરોનું કદ';
+
+  @override
+  String get settingsTextSizeSmall => 'નાનું';
+
+  @override
+  String get settingsTextSizeMedium => 'મધ્યમ';
+
+  @override
+  String get settingsTextSizeLarge => 'મોટું';
+
+  @override
+  String get settingsTextSizeExtraLarge => 'ખૂબ મોટું';
+
+  @override
   String get settingsAboutTitle => 'એપ વિશે';
 
   @override
@@ -90,6 +105,18 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get changeLanguageTooltip => 'ભાષા બદલો';
+
+  @override
+  String get commonBackTooltip => 'પાછા જાઓ';
+
+  @override
+  String get commonDismissTooltip => 'બંધ કરો';
+
+  @override
+  String get datePickerPreviousMonth => 'પાછલો મહિનો';
+
+  @override
+  String get datePickerNextMonth => 'આગળનો મહિનો';
 
   @override
   String get datePickerToday => 'આજે';
@@ -220,10 +247,6 @@ class AppLocalizationsGu extends AppLocalizations {
   String get eventDetailAddEntryButton => 'નોંધ ઉમેરો';
 
   @override
-  String get eventDetailAddEntryComingSoon =>
-      'નોંધ ઉમેરવાની સુવિધા ટૂંક સમયમાં આવશે.';
-
-  @override
   String get eventDetailNotFound => 'આ પ્રસંગ મળ્યો નથી.';
 
   @override
@@ -242,4 +265,203 @@ class AppLocalizationsGu extends AppLocalizations {
   @override
   String get eventDeleteBlockedHasEntries =>
       'આ પ્રસંગ હટાવતા પહેલાં તેમાં રહેલી બધી નોંધો હટાવો.';
+
+  @override
+  String get addEntryTitle => 'નવી નોંધ';
+
+  @override
+  String get addEntryReceivedFrom => 'કોની પાસેથી મળ્યા';
+
+  @override
+  String get addEntryGivenTo => 'કોને આપ્યા';
+
+  @override
+  String get addEntrySearchHint => 'વ્યક્તિ શોધો અથવા ઉમેરો';
+
+  @override
+  String addEntryLastExchangeLine(
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return 'છેલ્લે: $amount · $eventTitle · $year';
+  }
+
+  @override
+  String get addEntryChangePersonButton => 'બદલો';
+
+  @override
+  String addEntryAddNewPersonRow(String name) {
+    return '+ \"$name\" ને નવા વ્યક્તિ તરીકે ઉમેરો';
+  }
+
+  @override
+  String get addEntryNewPersonHeading => 'નવા વ્યક્તિની વિગત';
+
+  @override
+  String get addEntryPersonNameLabel => 'નામ';
+
+  @override
+  String get addEntryPersonVillageLabel => 'ગામ / શહેર (જરૂરી નથી)';
+
+  @override
+  String get addEntryPersonPhoneLabel => 'ફોન નંબર (જરૂરી નથી)';
+
+  @override
+  String get addEntryAddPersonButton => 'વ્યક્તિ ઉમેરો';
+
+  @override
+  String get addEntryPersonNameRequiredError =>
+      'કૃપા કરીને વ્યક્તિનું નામ લખો.';
+
+  @override
+  String get addEntryDuplicateTitle => 'આ જ વ્યક્તિ પહેલાથી નોંધાયેલા છે?';
+
+  @override
+  String get addEntryDuplicateSubtitle =>
+      'તમારી બુકમાં મળતા આવતા નામ મળ્યા છે.';
+
+  @override
+  String get addEntryDuplicateSamePersonButton => 'હા, એ જ વ્યક્તિ';
+
+  @override
+  String get addEntryDuplicateAddNewButton => 'ના, નવા ઉમેરો';
+
+  @override
+  String addEntryReturnHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return '$name એ $eventTitle ($year) માં તમને $amount આપ્યા હતા. $amount કે વધુ આપશો?';
+  }
+
+  @override
+  String addEntryReturnHintUseButton(String amount) {
+    return '$amount વાપરો';
+  }
+
+  @override
+  String addEntryGivenHintMessage(
+    String name,
+    String amount,
+    String eventTitle,
+    String year,
+  ) {
+    return 'તમે $eventTitle ($year) માં $name ને $amount આપ્યા હતા.';
+  }
+
+  @override
+  String get addEntryKindCash => 'રોકડ';
+
+  @override
+  String get addEntryKindGift => 'ભેટ';
+
+  @override
+  String get addEntryAmountLabel => 'રકમ';
+
+  @override
+  String get addEntryBackspaceTooltip => 'અંક ભૂંસો';
+
+  @override
+  String get addEntryGiftLabel => 'ભેટની વિગત';
+
+  @override
+  String get addEntryGiftHint => 'ભેટ, જેમ કે ચાંદીનો સિક્કો અથવા સાડી';
+
+  @override
+  String get addEntryRelationLabel => 'સંબંધ';
+
+  @override
+  String get relationMama => 'મામા';
+
+  @override
+  String get relationKaka => 'કાકા';
+
+  @override
+  String get relationFriend => 'મિત્ર';
+
+  @override
+  String get relationNeighbour => 'પાડોશી';
+
+  @override
+  String get relationOther => 'અન્ય';
+
+  @override
+  String get addEntryNoteLabel => 'નોંધ (જરૂરી નથી)';
+
+  @override
+  String get addEntryNoteHint => 'દા.ત. કવર પર લખેલી નોંધ';
+
+  @override
+  String get addEntrySaveAndNextButton => 'સેવ અને આગળ';
+
+  @override
+  String get addEntrySavedShort => 'સેવ થઈ ગયું';
+
+  @override
+  String addEntrySavedWithSummary(String name, String value) {
+    return 'સેવ થયું: $name $value';
+  }
+
+  @override
+  String get commonUndo => 'પાછું લો';
+
+  @override
+  String get addEntryValidationError =>
+      'કૃપા કરીને વ્યક્તિ અને રકમ અથવા ભેટની વિગત ચકાસો.';
+
+  @override
+  String get editEntryTitle => 'નોંધ સુધારો';
+
+  @override
+  String get editEntrySaveChangesButton => 'ફેરફાર સેવ કરો';
+
+  @override
+  String get editEntryDeleteButton => 'નોંધ હટાવો';
+
+  @override
+  String get editEntryDeleteConfirmTitle => 'શું આ નોંધ હટાવવી છે?';
+
+  @override
+  String editEntryDeleteConfirmMessage(String name, String value) {
+    return '$name ($value) ની નોંધ હટાવવી છે?';
+  }
+
+  @override
+  String get entryDeletedBanner => 'નોંધ હટાવી દીધી';
+
+  @override
+  String get entrySearchHint => 'નામ, ગામ, ભેટ અથવા રકમ શોધો';
+
+  @override
+  String get entrySortLatest => 'સૌથી નવું પહેલા';
+
+  @override
+  String get entrySortNameAZ => 'નામ (A–Z / ક–જ્ઞ)';
+
+  @override
+  String get entrySortAmountHigh => 'મોટી રકમ પહેલા';
+
+  @override
+  String entryFilteredSummary(
+    int shownCount,
+    int totalCount,
+    String totalCash,
+  ) {
+    return '$totalCount માંથી $shownCount નોંધ · $totalCash';
+  }
+
+  @override
+  String get entrySearchEmptyMessage => 'તમારી શોધ મુજબ કોઈ નોંધ મળી નથી.';
+
+  @override
+  String get entrySearchResetButton => 'શોધ સાફ કરો';
+
+  @override
+  String get entryDirectionReceivedBadge => 'મળ્યા';
+
+  @override
+  String get entryDirectionGivenBadge => 'આપ્યા';
 }

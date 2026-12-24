@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/entries/add_entry_screen.dart';
 import '../../features/events/event_detail_screen.dart';
 import '../../features/events/event_form_screen.dart';
 import '../../features/events/functions_screen.dart';
@@ -10,6 +11,7 @@ import '../../features/home/tab_placeholders.dart';
 import '../../features/settings/language_picker_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import 'l10n/locale_controller.dart';
+import 'theme/text_scale_controller.dart';
 import 'theme/theme_controller.dart';
 import 'ui/glass_controller.dart';
 
@@ -24,6 +26,9 @@ abstract final class AppRoutes {
 
   static String eventDetail(String eventId) => '/events/$eventId';
   static String eventEdit(String eventId) => '/events/$eventId/edit';
+  static String entryCreate(String eventId) => '/events/$eventId/entries/new';
+  static String entryEdit(String eventId, String entryId) =>
+      '/events/$eventId/entries/$entryId/edit';
 }
 
 class _RouterRefreshNotifier extends ChangeNotifier {
@@ -61,6 +66,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     themeControllerProvider,
     (_, _) => refreshNotifier.refresh(),
   );
+  ref.listen<AsyncValue<AppTextScalePreference>>(
+    textScaleControllerProvider,
+    (_, _) => refreshNotifier.refresh(),
+  );
   ref.onDispose(refreshNotifier.dispose);
 
   final router = GoRouter(
@@ -70,11 +79,13 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       final localeAsync = ref.read(localeControllerProvider);
       final glassAsync = ref.read(glassControllerProvider);
       final themeAsync = ref.read(themeControllerProvider);
+      final textScaleAsync = ref.read(textScaleControllerProvider);
       final location = state.matchedLocation;
 
       if (localeAsync.isLoading ||
           glassAsync.isLoading ||
-          themeAsync.isLoading) {
+          themeAsync.isLoading ||
+          textScaleAsync.isLoading) {
         return location == AppRoutes.loading ? null : AppRoutes.loading;
       }
 
@@ -161,6 +172,25 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           key: state.pageKey,
           child: EventFormScreen(
             eventId: state.pathParameters['eventId']!,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/events/:eventId/entries/new',
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: AddEntryScreen(
+            eventId: state.pathParameters['eventId']!,
+          ),
+        ),
+      ),
+      GoRoute(
+        path: '/events/:eventId/entries/:entryId/edit',
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: AddEntryScreen(
+            eventId: state.pathParameters['eventId']!,
+            entryId: state.pathParameters['entryId']!,
           ),
         ),
       ),

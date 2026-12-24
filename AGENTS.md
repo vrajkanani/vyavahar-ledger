@@ -7,7 +7,7 @@ phones with poor network. Languages: Gujarati, Hindi, English.
 ## Repo layout
 
 - `mobile/` Flutter app (Dart), package `vevahar_book`. Android first.
-- `backend/` NestJS (TypeScript, Fastify) + PostgreSQL via Prisma. Added later.
+- `backend/` Not started (still the untouched NestJS starter). Do NOT write any backend code. The choice between NestJS + PostgreSQL and Firebase is still open.
 
 ## Core rules
 
@@ -24,7 +24,7 @@ phones with poor network. Languages: Gujarati, Hindi, English.
 
 ## UI performance
 
-- Use `ListView.builder` for lists.
+- Use `ListView.builder` or `SliverList.builder` for lists (never eager `Column` loops for dynamic records).
 - Use `const` widgets where possible.
 - Never use `Opacity` or `ShaderMask` over large areas.
 - Keep transitions to `200 ms` or less.
@@ -33,13 +33,13 @@ phones with poor network. Languages: Gujarati, Hindi, English.
 
 ## Design
 
-- Design system & screen references live in `docs/design/` (`docs/design/vevahar_book_design_system.md`, per-screen references in `docs/design/<screen>/`, and `docs/design/Screenshot 2026-12-21 184258.pdf`). `AGENTS.md` wins on performance, accessibility, glass rules, touch targets (`>= 56 dp`), and Gujarati/Hindi font fallback.
-- Tokens live in `mobile/lib/core/theme/app_tokens.dart` and `AppSemanticColors` (`app_theme.dart`): **Dark** is default (`#0E0E0E` canvas, `#161618` / `#1B1B1D` / `#232325` surfaces, `#323236` secondary container, `#2A2A2D` / `#38383C` borders, `#FFFFFF` primary text, `#9E9EA4` secondary text, `#4E7391` Slate-Blue primary / `#21303D` container / `#C8DFF2` text, `#7D98B0` secondary, semantic positive `#2E9E63` / `#163323` / `#7EE2A8`, warning `#E0961F` / `#36260E` / `#FFD082`, error `#F26B6B`), with a matching high-contrast **Light** theme and **Automatic** selectable in Settings (`>= 4.5:1` contrast); radii `8` / `12` / `16` (buttons/inputs) / `20` (cards) / `28` (bars) / `9999` (pills); spacing `4 / 8 / 12 / 16 / 24 / 32`.
-- Shared UI widgets live in `mobile/lib/core/ui/`: `AppBackground`, `GlassSurface`, `GlassBottomActionBar`, `AppPageScaffold`, `AppCircleIconButton`, `GroupedInsetCard`, `SectionHeader`, `StatusPill`, `SegmentedTabBar`, `EmptyState`, `LanguageMenuButton`, `AppDropdownField`, and `showAppDatePicker`.
+- Design system & screen references live in `docs/design/` (`docs/design/vevahar_book_design_system.md`, per-screen references in `docs/design/<screen>/`, and `docs/design/Screenshot 2026-12-21 184258.pdf`). `AGENTS.md` wins on performance, accessibility, glass rules, touch targets, and Gujarati/Hindi font fallback.
+- Tokens live in `mobile/lib/core/theme/app_tokens.dart` and `AppSemanticColors` (`app_theme.dart`): **Dark** is the default (`#0E0E0E` canvas, `#161618` / `#1B1B1D` / `#232325` surfaces, `#323236` secondary container, `#2A2A2D` / `#38383C` borders, `#FFFFFF` primary text, `#9E9EA4` secondary text, `#4E7391` Slate-Blue primary / `#21303D` container / `#C8DFF2` text, `#7D98B0` secondary, semantic positive `#2E9E63` / `#163323` / `#7EE2A8`, warning `#E0961F` / `#36260E` / `#FFD082`, error `#F26B6B`), and the matching high-contrast **Light** palette also lives in `app_tokens.dart` (`>= 4.5:1` contrast). Light, Dark, and Automatic modes plus an in-app **Text size** setting (multiplies system text scale by `0.9`, `1.0` default, `1.15`, or `1.3`, clamped to `<= 2.0`) are selectable in Settings; radii `8` / `12` / `16` (buttons/inputs) / `20` (cards) / `28` (bars) / `9999` (pills); spacing `4 / 8 / 12 / 16 / 24 / 32`.
+- Shared UI widgets live in `mobile/lib/core/ui/`: `AppBackground`, `GlassSurface`, `GlassBottomActionBar` (`glass_bottom_action_bar.dart`), `AppPageScaffold`, `AppCircleIconButton`, `GroupedInsetCard`, `SectionHeader`, `StatusPill`, `SegmentedTabBar`, `EmptyState`, `LanguageMenuButton`, `AppDropdownField`, `showAppDatePicker`, `showAppConfirmDialog` (`app_confirm_dialog.dart`), `showAppTopBanner` (`app_top_banner.dart`, floating bottom banner above bottom bars), and `TactilePressEffect` (`tactile_press.dart`).
 - Background uses static `AppBackground` (`RepaintBoundary` + soft corner radial gradient blobs `<= 25%` opacity, no images or animations).
-- `GlassSurface` (`lib/core/ui/glass_surface.dart`) uses a fixed blur sigma (`18.0`), dark frosted `#1E1E20` (`~78–86%`) or light frosted white (`~62–78%`) tint, 1 px gradient border, and soft shadow—and falls back to a solid surface of identical size when disabled. Glass is allowed only on the floating bottom nav pill, the scrolled compact header, and a bottom primary action bar (max 2 per screen; never inside lists, cards, or inputs).
+- `GlassSurface` (`lib/core/ui/glass_surface.dart`) uses a fixed blur sigma (`18.0`), dark frosted `#1E1E20` (`~78–86%`) or light frosted white (`~62–78%`) tint, 1 px gradient border, and soft shadow—and falls back to a solid surface of identical size when disabled. Glass (`GlassSurface` / `BackdropFilter`) is allowed ONLY on the floating bottom nav pill, the scrolled compact header, and `GlassBottomActionBar` (max 2 per screen; never inside lists, cards, inputs, or dialogs such as `AppConfirmDialog`).
 - All main/feature screens use `AppPageScaffold` (`CustomScrollView` slivers): scrolling 32 sp bold large title, compact glass header that fades in with `BackdropFilter` only after scrolling past `40 dp`, and bottom clearance so content never hides behind floating bars or FABs.
-- Typography bundles `Figtree` (`400`, `600`, `700`) for English and tabular numbers with `fontFamilyFallback` `['NotoSans', 'NotoSansGujarati', 'NotoSansDevanagari']`, body text `>= 16 sp` (regular body `16`/`18 sp`; `14 sp w600` labels strictly for pills/overlines), and layouts tested at large system font sizes.
+- Typography and touch targets: bundles `Figtree` (`400`, `600`, `700`) for English and tabular numbers with `fontFamilyFallback` `['NotoSans', 'NotoSansGujarati', 'NotoSansDevanagari']`; body text `>= 16 sp`; labels, pills, and navigation labels `>= 14 sp` semibold (`w600`); primary buttons `>= 56 dp` tall; other tappable items `>= 48 dp` (documented exception: 7-column calendar day cells in `app_date_picker.dart` are `>= 48 dp` tall and `>= 44 dp` wide as the 7-column grid allows); localized tooltips/semantic labels required on all icon-only buttons; layouts tested at large system font sizes.
 
 ## Tech
 

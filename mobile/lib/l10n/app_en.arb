@@ -92,6 +92,26 @@
   "@settingsThemeAutomatic": {
     "description": "System/automatic theme option"
   },
+  "settingsTextSizeTitle": "Text size",
+  "@settingsTextSizeTitle": {
+    "description": "Title for the in-app text size selector in Settings"
+  },
+  "settingsTextSizeSmall": "Small",
+  "@settingsTextSizeSmall": {
+    "description": "Small text size option"
+  },
+  "settingsTextSizeMedium": "Medium",
+  "@settingsTextSizeMedium": {
+    "description": "Default medium text size option"
+  },
+  "settingsTextSizeLarge": "Large",
+  "@settingsTextSizeLarge": {
+    "description": "Large text size option"
+  },
+  "settingsTextSizeExtraLarge": "Extra large",
+  "@settingsTextSizeExtraLarge": {
+    "description": "Extra large text size option"
+  },
   "settingsAboutTitle": "About",
   "@settingsAboutTitle": {
     "description": "Section label for app information"
@@ -103,6 +123,22 @@
   "changeLanguageTooltip": "Change language",
   "@changeLanguageTooltip": {
     "description": "Tooltip for top-right language switcher icon button"
+  },
+  "commonBackTooltip": "Back",
+  "@commonBackTooltip": {
+    "description": "Tooltip for back navigation icon button"
+  },
+  "commonDismissTooltip": "Dismiss",
+  "@commonDismissTooltip": {
+    "description": "Tooltip and semantic label for dismissing a notification banner"
+  },
+  "datePickerPreviousMonth": "Previous month",
+  "@datePickerPreviousMonth": {
+    "description": "Tooltip for previous month icon button in date picker"
+  },
+  "datePickerNextMonth": "Next month",
+  "@datePickerNextMonth": {
+    "description": "Tooltip for next month icon button in date picker"
   },
   "datePickerToday": "Today",
   "@datePickerToday": {
@@ -278,10 +314,6 @@
   "@eventDetailAddEntryButton": {
     "description": "Primary button label on function detail screen"
   },
-  "eventDetailAddEntryComingSoon": "Add entry screen is coming soon.",
-  "@eventDetailAddEntryComingSoon": {
-    "description": "Temporary snackbar message when Add entry is tapped"
-  },
   "eventDetailNotFound": "This function could not be found.",
   "@eventDetailNotFound": {
     "description": "Shown if the event was deleted or missing"
@@ -305,5 +337,297 @@
   "eventDeleteBlockedHasEntries": "Please delete the entries in this function first before deleting it.",
   "@eventDeleteBlockedHasEntries": {
     "description": "Message shown when soft-delete is rejected because active entries exist"
+  },
+  "addEntryTitle": "Add entry",
+  "@addEntryTitle": {
+    "description": "Screen title on Add Entry"
+  },
+  "addEntryReceivedFrom": "Received from",
+  "@addEntryReceivedFrom": {
+    "description": "Direction header label for hosted function entries"
+  },
+  "addEntryGivenTo": "Given to",
+  "@addEntryGivenTo": {
+    "description": "Direction header label for attended function entries"
+  },
+  "addEntrySearchHint": "Search or add person",
+  "@addEntrySearchHint": {
+    "description": "Hint text for person search box on Add Entry"
+  },
+  "addEntryLastExchangeLine": "Last: {amount} · {eventTitle} · {year}",
+  "@addEntryLastExchangeLine": {
+    "description": "Subtitle showing person's most recent cash exchange in search results",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "eventTitle": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "addEntryChangePersonButton": "Change",
+  "@addEntryChangePersonButton": {
+    "description": "Button to clear selected person and search again"
+  },
+  "addEntryAddNewPersonRow": "+ Add \"{name}\" as new person",
+  "@addEntryAddNewPersonRow": {
+    "description": "Action row shown when search query has no exact name match",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addEntryNewPersonHeading": "New person details",
+  "@addEntryNewPersonHeading": {
+    "description": "Heading inside inline new-person creation panel"
+  },
+  "addEntryPersonNameLabel": "Name",
+  "@addEntryPersonNameLabel": {
+    "description": "Name field label in inline new-person panel"
+  },
+  "addEntryPersonVillageLabel": "Village / City (optional)",
+  "@addEntryPersonVillageLabel": {
+    "description": "Village field label in inline new-person panel"
+  },
+  "addEntryPersonPhoneLabel": "Phone number (optional)",
+  "@addEntryPersonPhoneLabel": {
+    "description": "Phone field label in inline new-person panel"
+  },
+  "addEntryAddPersonButton": "Add person",
+  "@addEntryAddPersonButton": {
+    "description": "Button inside inline new-person panel to create and select person"
+  },
+  "addEntryPersonNameRequiredError": "Please enter a person name.",
+  "@addEntryPersonNameRequiredError": {
+    "description": "Validation message when new person name is blank"
+  },
+  "addEntryDuplicateTitle": "Same person already in book?",
+  "@addEntryDuplicateTitle": {
+    "description": "Bottom sheet title when duplicate people are detected"
+  },
+  "addEntryDuplicateSubtitle": "We found matching names in your book.",
+  "@addEntryDuplicateSubtitle": {
+    "description": "Bottom sheet description when duplicate people are detected"
+  },
+  "addEntryDuplicateSamePersonButton": "Yes, same person",
+  "@addEntryDuplicateSamePersonButton": {
+    "description": "Button to pick an existing matching person"
+  },
+  "addEntryDuplicateAddNewButton": "No, add as new",
+  "@addEntryDuplicateAddNewButton": {
+    "description": "Button to confirm adding a new person despite duplicate match"
+  },
+  "addEntryReturnHintMessage": "{name} gave you {amount} at {eventTitle} ({year}). Give {amount} or more?",
+  "@addEntryReturnHintMessage": {
+    "description": "Suggestion banner on attended function when person previously gave cash",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "eventTitle": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "addEntryReturnHintUseButton": "Use {amount}",
+  "@addEntryReturnHintUseButton": {
+    "description": "Button to fill the suggested return cash amount",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addEntryGivenHintMessage": "You gave {name} {amount} at {eventTitle} ({year}).",
+  "@addEntryGivenHintMessage": {
+    "description": "Informational history banner on hosted function when user previously gave cash",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "eventTitle": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "addEntryKindCash": "Cash",
+  "@addEntryKindCash": {
+    "description": "Segmented tab option for cash entry"
+  },
+  "addEntryKindGift": "Gift",
+  "@addEntryKindGift": {
+    "description": "Segmented tab option for gift entry"
+  },
+  "addEntryAmountLabel": "Amount",
+  "@addEntryAmountLabel": {
+    "description": "Label above large cash amount display"
+  },
+  "addEntryBackspaceTooltip": "Delete digit",
+  "@addEntryBackspaceTooltip": {
+    "description": "Tooltip and semantic label for number pad backspace key"
+  },
+  "addEntryGiftLabel": "Gift details",
+  "@addEntryGiftLabel": {
+    "description": "Label for required gift description field"
+  },
+  "addEntryGiftHint": "Gift, for example silver coin or saree",
+  "@addEntryGiftHint": {
+    "description": "Hint for gift description field"
+  },
+  "addEntryRelationLabel": "Relation",
+  "@addEntryRelationLabel": {
+    "description": "Section label for person relation chips"
+  },
+  "relationMama": "Mama",
+  "@relationMama": {
+    "description": "Relation chip: maternal uncle"
+  },
+  "relationKaka": "Kaka",
+  "@relationKaka": {
+    "description": "Relation chip: paternal uncle"
+  },
+  "relationFriend": "Friend",
+  "@relationFriend": {
+    "description": "Relation chip: friend"
+  },
+  "relationNeighbour": "Neighbour",
+  "@relationNeighbour": {
+    "description": "Relation chip: neighbour"
+  },
+  "relationOther": "Other",
+  "@relationOther": {
+    "description": "Relation chip: other"
+  },
+  "addEntryNoteLabel": "Note (optional)",
+  "@addEntryNoteLabel": {
+    "description": "Optional note input label"
+  },
+  "addEntryNoteHint": "e.g. Envelope note",
+  "@addEntryNoteHint": {
+    "description": "Hint for optional entry note"
+  },
+  "addEntrySaveAndNextButton": "Save & next",
+  "@addEntrySaveAndNextButton": {
+    "description": "Bottom action bar button that saves entry and resets for next entry"
+  },
+  "addEntrySavedShort": "Saved",
+  "@addEntrySavedShort": {
+    "description": "Short confirmation banner after Save returns to detail screen"
+  },
+  "addEntrySavedWithSummary": "Saved: {name} {value}",
+  "@addEntrySavedWithSummary": {
+    "description": "Banner message after Save & next with person name and cash/gift summary",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "commonUndo": "Undo",
+  "@commonUndo": {
+    "description": "Action label to undo a just-saved entry"
+  },
+  "addEntryValidationError": "Please check the person and amount or gift details.",
+  "@addEntryValidationError": {
+    "description": "Fallback validation error message when saving an entry"
+  },
+  "editEntryTitle": "Edit entry",
+  "@editEntryTitle": {
+    "description": "Screen title when editing an existing entry"
+  },
+  "editEntrySaveChangesButton": "Save changes",
+  "@editEntrySaveChangesButton": {
+    "description": "Primary bottom button label in Edit Entry mode"
+  },
+  "editEntryDeleteButton": "Delete entry",
+  "@editEntryDeleteButton": {
+    "description": "Destructive button label to delete an entry on Edit Entry screen"
+  },
+  "editEntryDeleteConfirmTitle": "Delete this entry?",
+  "@editEntryDeleteConfirmTitle": {
+    "description": "Confirmation dialog title when deleting an entry"
+  },
+  "editEntryDeleteConfirmMessage": "Delete entry for {name} ({value})?",
+  "@editEntryDeleteConfirmMessage": {
+    "description": "Confirmation dialog body showing person name and amount or gift",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "entryDeletedBanner": "Entry deleted",
+  "@entryDeletedBanner": {
+    "description": "Banner message shown after deleting an entry with Undo button"
+  },
+  "entrySearchHint": "Search name, village, gift, or amount",
+  "@entrySearchHint": {
+    "description": "Placeholder text in search field on Function detail screen"
+  },
+  "entrySortLatest": "Latest first",
+  "@entrySortLatest": {
+    "description": "Sort option ordering entries newest first"
+  },
+  "entrySortNameAZ": "Name A to Z",
+  "@entrySortNameAZ": {
+    "description": "Sort option ordering entries alphabetically by person name"
+  },
+  "entrySortAmountHigh": "Amount high to low",
+  "@entrySortAmountHigh": {
+    "description": "Sort option ordering entries by highest cash amount first"
+  },
+  "entryFilteredSummary": "{shownCount} of {totalCount} entries · {totalCash}",
+  "@entryFilteredSummary": {
+    "description": "Summary line shown while filtering entries on Function detail",
+    "placeholders": {
+      "shownCount": {
+        "type": "int"
+      },
+      "totalCount": {
+        "type": "int"
+      },
+      "totalCash": {
+        "type": "String"
+      }
+    }
+  },
+  "entrySearchEmptyMessage": "No entries match your search.",
+  "@entrySearchEmptyMessage": {
+    "description": "Message shown when entry search yields zero matches"
+  },
+  "entrySearchResetButton": "Reset search",
+  "@entrySearchResetButton": {
+    "description": "Button label to clear search filter when empty"
+  },
+  "entryDirectionReceivedBadge": "Received",
+  "@entryDirectionReceivedBadge": {
+    "description": "Short pill label on a received entry row"
+  },
+  "entryDirectionGivenBadge": "Given",
+  "@entryDirectionGivenBadge": {
+    "description": "Short pill label on a given entry row"
   }
 }
