@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,6 +8,7 @@ import '../../core/l10n/l10n.dart';
 import '../../core/router.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/app_tokens.dart';
+import '../../core/ui/app_loading_indicator.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/empty_state.dart';
 import '../../core/ui/segmented_tab_bar.dart';
@@ -33,29 +35,31 @@ class FunctionsScreen extends ConsumerStatefulWidget {
 class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
     with SingleTickerProviderStateMixin {
   _FunctionsTimeframe _selectedTab = _FunctionsTimeframe.upcoming;
-  bool _userPickedTab = false;
 
   late final AnimationController _slideController = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 180),
   );
   Animation<double>? _offsetAnimation;
-  double _dragOffset = 0.0;
+  final ValueNotifier<double> _dragOffset = ValueNotifier<double>(0.0);
+  late final Listenable _slideListenable =
+      Listenable.merge([_slideController, _dragOffset]);
 
   @override
   void dispose() {
     _slideController.dispose();
+    _dragOffset.dispose();
     super.dispose();
   }
 
-  double get _currentOffset => _offsetAnimation?.value ?? _dragOffset;
+  double get _currentOffset => _offsetAnimation?.value ?? _dragOffset.value;
 
   void _animateToZero({required double fromOffset}) {
     _slideController.stop();
     _offsetAnimation = Tween<double>(begin: fromOffset, end: 0.0).animate(
       CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
     );
-    _dragOffset = 0.0;
+    _dragOffset.value = 0.0;
     _slideController.forward(from: 0.0);
   }
 
@@ -71,9 +75,15 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
 
     setState(() {
       _selectedTab = next;
-      _userPickedTab = true;
     });
     _animateToZero(fromOffset: startOffset);
+  }
+
+  void _onDragStart(DragStartDetails details) {
+    final current = _currentOffset;
+    _slideController.stop();
+    _offsetAnimation = null;
+    _dragOffset.value = current;
   }
 
   void _onDragUpdate(DragUpdateDetails details) {
@@ -83,38 +93,38 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
     final width = MediaQuery.sizeOf(context).width;
     final maxDrag = width * 0.45;
     final dx = details.delta.dx;
+    final current = _dragOffset.value;
 
     // Gentle rubber-band damping when dragging past the edge tab.
-    final atLeftEdge = _selectedTab == _FunctionsTimeframe.upcoming &&
-        (_dragOffset + dx) > 0;
+    final atLeftEdge =
+        _selectedTab == _FunctionsTimeframe.upcoming && (current + dx) > 0;
     final atRightEdge =
-        _selectedTab == _FunctionsTimeframe.past && (_dragOffset + dx) < 0;
+        _selectedTab == _FunctionsTimeframe.past && (current + dx) < 0;
     final dampedDelta = (atLeftEdge || atRightEdge) ? dx * 0.25 : dx;
 
-    setState(() {
-      _dragOffset = (_dragOffset + dampedDelta).clamp(-maxDrag, maxDrag);
-    });
+    _dragOffset.value = (current + dampedDelta).clamp(-maxDrag, maxDrag);
   }
 
   void _onDragEnd(DragEndDetails details) {
     final width = MediaQuery.sizeOf(context).width;
     final v = details.primaryVelocity ?? 0.0;
-    final threshold = width * 0.16;
+    final offset = _dragOffset.value;
+    final threshold = (width * 0.08).clamp(24.0, 42.0);
 
     if (_selectedTab == _FunctionsTimeframe.upcoming &&
-        (v < -220 || _dragOffset < -threshold)) {
+        (v < -120 || offset < -threshold)) {
       _switchTab(_FunctionsTimeframe.past, fromSwipe: true);
     } else if (_selectedTab == _FunctionsTimeframe.past &&
-        (v > 220 || _dragOffset > threshold)) {
+        (v > 120 || offset > threshold)) {
       _switchTab(_FunctionsTimeframe.upcoming, fromSwipe: true);
     } else {
-      _animateToZero(fromOffset: _dragOffset);
+      _animateToZero(fromOffset: offset);
     }
   }
 
   void _onDragCancel() {
-    if (_dragOffset != 0.0) {
-      _animateToZero(fromOffset: _dragOffset);
+    if (_dragOffset.value != 0.0) {
+      _animateToZero(fromOffset: _dragOffset.value);
     }
   }
 
@@ -130,11 +140,25 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
 
     return GestureDetector(
       behavior: HitTestBehavior.translucent,
+      dragStartBehavior: DragStartBehavior.down,
+      onHorizontalDragStart: hasItems ? _onDragStart : null,
       onHorizontalDragUpdate: hasItems ? _onDragUpdate : null,
       onHorizontalDragEnd: hasItems ? _onDragEnd : null,
       onHorizontalDragCancel: hasItems ? _onDragCancel : null,
       child: AppPageScaffold(
         title: l10n.navFunctions,
+        onRefresh: () async {
+          ref.invalidate(upcomingEventsWithSummaryProvider);
+          ref.invalidate(pastEventsWithSummaryProvider);
+          try {
+            await Future.wait([
+              ref.read(upcomingEventsWithSummaryProvider.future),
+              ref.read(pastEventsWithSummaryProvider.future),
+            ]);
+          } catch (_) {
+            // Stream errors are already rendered cleanly in the sliver state.
+          }
+        },
         floatingActionButton: hasItems
             ? FloatingActionButton(
                 tooltip: l10n.functionsCreateButton,
@@ -161,7 +185,7 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
       return const [
         SliverFillRemaining(
           hasScrollBody: false,
-          child: Center(child: CircularProgressIndicator()),
+          child: Center(child: AppLoadingIndicator()),
         ),
       ];
     }
@@ -204,15 +228,12 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
       ];
     }
 
-    final effectiveTab = (!_userPickedTab && upcoming.isEmpty && past.isNotEmpty)
-        ? _FunctionsTimeframe.past
-        : _selectedTab;
     final visibleEvents =
-        effectiveTab == _FunctionsTimeframe.upcoming ? upcoming : past;
+        _selectedTab == _FunctionsTimeframe.upcoming ? upcoming : past;
 
     final rows = <_FunctionsRow>[
       _SegmentedTabRow(
-        selected: effectiveTab,
+        selected: _selectedTab,
         upcomingCount: upcoming.length,
         pastCount: past.length,
       ),
@@ -224,7 +245,7 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
 
     Widget wrapSwipeSlide(Widget child) {
       return AnimatedBuilder(
-        animation: _slideController,
+        animation: _slideListenable,
         builder: (context, inner) => Transform.translate(
           offset: Offset(_currentOffset, 0),
           child: inner,

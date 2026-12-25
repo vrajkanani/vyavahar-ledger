@@ -15,6 +15,10 @@ class PeoplePlaceholderScreen extends StatelessWidget {
     final l10n = context.l10n;
     return AppPageScaffold(
       title: l10n.navPeople,
+      onRefresh: () async {
+        // Placeholder refresh until the People directory repository stream is wired.
+        await Future<void>.delayed(const Duration(milliseconds: 250));
+      },
       slivers: [
         SliverToBoxAdapter(
           child: Padding(

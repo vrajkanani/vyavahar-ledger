@@ -8,6 +8,7 @@ import '../../core/l10n/l10n.dart';
 import '../../core/theme/app_tokens.dart';
 import '../../core/ui/app_background.dart';
 import '../../core/ui/app_confirm_dialog.dart';
+import '../../core/ui/app_loading_indicator.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/app_top_banner.dart';
 import '../../core/ui/glass_bottom_action_bar.dart';
@@ -198,31 +199,40 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
 
     final screenTitle = _isEditing ? l10n.editEntryTitle : l10n.addEntryTitle;
 
+    Widget wrapTransition(Widget child) {
+      return AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        child: child,
+      );
+    }
+
     if (eventAsync.isLoading || (_isEditing && existingAsync.isLoading)) {
-      return const AppBackground(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: Center(child: CircularProgressIndicator()),
-        ),
+      return wrapTransition(
+        const AppLoadingScreen(key: ValueKey('entry_loading')),
       );
     }
 
     if (eventAsync.hasError || (_isEditing && existingAsync.hasError)) {
-      return AppBackground(
-        child: AppPageScaffold(
-          title: screenTitle,
-          leading: AppCircleIconButton(
-            tooltip: l10n.commonBackTooltip,
-            icon: Icons.chevron_left,
-            iconSize: 28,
-            onPressed: () => context.pop(),
-          ),
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(child: Text(l10n.commonGenericError)),
+      return wrapTransition(
+        AppBackground(
+          key: const ValueKey('entry_error'),
+          child: AppPageScaffold(
+            title: screenTitle,
+            leading: AppCircleIconButton(
+              tooltip: l10n.commonBackTooltip,
+              icon: Icons.chevron_left,
+              iconSize: 28,
+              onPressed: () => context.pop(),
             ),
-          ],
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(child: Text(l10n.commonGenericError)),
+              ),
+            ],
+          ),
         ),
       );
     }
@@ -230,30 +240,33 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
     final event = eventAsync.value;
     final existing = existingAsync.value;
     if (event == null || (_isEditing && existing == null)) {
-      return AppBackground(
-        child: AppPageScaffold(
-          title: screenTitle,
-          leading: AppCircleIconButton(
-            tooltip: l10n.commonBackTooltip,
-            icon: Icons.chevron_left,
-            iconSize: 28,
-            onPressed: () => context.pop(),
-          ),
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppTokens.space24),
-                  child: Text(
-                    l10n.eventDetailNotFound,
-                    style: Theme.of(context).textTheme.bodyLarge,
-                    textAlign: TextAlign.center,
+      return wrapTransition(
+        AppBackground(
+          key: const ValueKey('entry_not_found'),
+          child: AppPageScaffold(
+            title: screenTitle,
+            leading: AppCircleIconButton(
+              tooltip: l10n.commonBackTooltip,
+              icon: Icons.chevron_left,
+              iconSize: 28,
+              onPressed: () => context.pop(),
+            ),
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppTokens.space24),
+                    child: Text(
+                      l10n.eventDetailNotFound,
+                      style: Theme.of(context).textTheme.bodyLarge,
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     }
@@ -270,86 +283,87 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
                 .prefillFromExisting(existing);
           }
         });
-        return const AppBackground(
-          child: Scaffold(
-            backgroundColor: Colors.transparent,
-            body: Center(child: CircularProgressIndicator()),
-          ),
+        return wrapTransition(
+          const AppLoadingScreen(key: ValueKey('entry_loading')),
         );
       }
     }
 
-    return AppBackground(
-      child: AppPageScaffold(
-        scrollController: _scrollController,
-        title: screenTitle,
-        leading: AppCircleIconButton(
-          tooltip: l10n.commonBackTooltip,
-          icon: Icons.chevron_left,
-          iconSize: 28,
-          onPressed: () => context.pop(),
-        ),
-        bottomBar: _AddEntryBottomBar(
-          entryArgs: _entryArgs,
-          isEditing: _isEditing,
-          onSave: () => _handleSave(
-            context: context,
-            event: event,
-            saveAndNext: false,
+    return wrapTransition(
+      AppBackground(
+        key: const ValueKey('entry_content'),
+        child: AppPageScaffold(
+          scrollController: _scrollController,
+          title: screenTitle,
+          leading: AppCircleIconButton(
+            tooltip: l10n.commonBackTooltip,
+            icon: Icons.chevron_left,
+            iconSize: 28,
+            onPressed: () => context.pop(),
           ),
-          onSaveAndNext: () => _handleSave(
-            context: context,
-            event: event,
-            saveAndNext: true,
-          ),
-        ),
-        slivers: [
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppTokens.space16,
+          bottomBar: _AddEntryBottomBar(
+            entryArgs: _entryArgs,
+            isEditing: _isEditing,
+            onSave: () => _handleSave(
+              context: context,
+              event: event,
+              saveAndNext: false,
             ),
-            sliver: SliverToBoxAdapter(
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _EventDirectionHeaderCard(event: event),
-                      const SizedBox(height: AppTokens.space16),
-                      PersonSelectorSection(
-                        entryArgs: _entryArgs,
-                        searchFocusNode: _searchFocusNode,
-                      ),
-                      const SizedBox(height: AppTokens.space16),
-                      HistoryHintBanner(
-                        entryArgs: _entryArgs,
-                        eventDirection: event.direction,
-                      ),
-                      _ConditionalHintSpacer(entryArgs: _entryArgs),
-                      AmountKeypadSection(entryArgs: _entryArgs),
-                      const SizedBox(height: AppTokens.space16),
-                      _EntryRelationSection(entryArgs: _entryArgs),
-                      const SizedBox(height: AppTokens.space16),
-                      _EntryNoteSection(
-                        entryArgs: _entryArgs,
-                        controller: _noteController,
-                      ),
-                      if (_isEditing && existing != null) ...[
-                        const SizedBox(height: AppTokens.space24),
-                        _DeleteEntryButton(
+            onSaveAndNext: () => _handleSave(
+              context: context,
+              event: event,
+              saveAndNext: true,
+            ),
+          ),
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppTokens.space16,
+              ),
+              sliver: SliverToBoxAdapter(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 520),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _EventDirectionHeaderCard(event: event),
+                        const SizedBox(height: AppTokens.space16),
+                        PersonSelectorSection(
                           entryArgs: _entryArgs,
-                          label: l10n.editEntryDeleteButton,
-                          onPressed: () => _confirmAndDelete(context, existing),
+                          searchFocusNode: _searchFocusNode,
                         ),
+                        const SizedBox(height: AppTokens.space16),
+                        HistoryHintBanner(
+                          entryArgs: _entryArgs,
+                          eventDirection: event.direction,
+                        ),
+                        _ConditionalHintSpacer(entryArgs: _entryArgs),
+                        AmountKeypadSection(entryArgs: _entryArgs),
+                        const SizedBox(height: AppTokens.space16),
+                        _EntryRelationSection(entryArgs: _entryArgs),
+                        const SizedBox(height: AppTokens.space16),
+                        _EntryNoteSection(
+                          entryArgs: _entryArgs,
+                          controller: _noteController,
+                        ),
+                        if (_isEditing && existing != null) ...[
+                          const SizedBox(height: AppTokens.space24),
+                          _DeleteEntryButton(
+                            entryArgs: _entryArgs,
+                            label: l10n.editEntryDeleteButton,
+                            onPressed: () =>
+                                _confirmAndDelete(context, existing),
+                          ),
+                        ],
                       ],
-                    ],
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

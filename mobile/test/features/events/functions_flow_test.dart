@@ -306,7 +306,8 @@ void main() {
 
   testWidgets('formats Gujarati dates and Indian rupee numbers accurately',
       (WidgetTester tester) async {
-    final eventDate = DateTime(2026, 12, 20);
+    final now = DateTime.now();
+    final eventDate = DateTime(now.year, now.month, now.day);
     await pumpFunctionsApp(
       tester,
       languageCode: 'gu',
@@ -412,5 +413,40 @@ void main() {
 
     expect(find.text('Updated Wedding'), findsAtLeastNWidgets(1));
     expect(find.text('Vadodara'), findsOneWidget);
+  });
+
+  testWidgets(
+      'opens Upcoming tab first even when empty with Past events, and swipes between Upcoming and Past',
+      (WidgetTester tester) async {
+    await pumpFunctionsApp(
+      tester,
+      languageCode: 'en',
+      seed: (db) async {
+        final eventsRepo = EventsRepository(db);
+        await eventsRepo.create(
+          title: 'Past Reception',
+          type: EventTypes.other,
+          direction: EventDirection.attended,
+          date: DateTime(2025, 1, 15),
+        );
+      },
+    );
+
+    // Must open on Upcoming (0), not Past (1).
+    expect(find.text('Upcoming (0)'), findsOneWidget);
+    expect(find.text('Past (1)'), findsOneWidget);
+    expect(find.text('No functions yet'), findsOneWidget);
+    expect(find.text('Past Reception'), findsNothing);
+
+    // Swipe right-to-left -> switches to Past tab.
+    await tester.drag(find.byType(CustomScrollView), const Offset(-260, 0));
+    await _settleAsync(tester);
+    expect(find.text('Past Reception'), findsOneWidget);
+
+    // Swipe left-to-right -> switches back to Upcoming tab.
+    await tester.drag(find.byType(CustomScrollView), const Offset(260, 0));
+    await _settleAsync(tester);
+    expect(find.text('Past Reception'), findsNothing);
+    expect(find.text('No functions yet'), findsOneWidget);
   });
 }

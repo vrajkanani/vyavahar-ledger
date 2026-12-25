@@ -10,6 +10,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../core/ui/app_background.dart';
 import '../../core/ui/app_confirm_dialog.dart';
 import '../../core/ui/app_dropdown_field.dart';
+import '../../core/ui/app_loading_indicator.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/app_top_banner.dart';
 import '../../core/ui/empty_state.dart';
@@ -133,14 +134,10 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       );
     }
 
-    return eventAsync.when(
-      loading: () => const AppBackground(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: Center(child: CircularProgressIndicator()),
-        ),
-      ),
+    final Widget body = eventAsync.when(
+      loading: () => const AppLoadingScreen(key: ValueKey('detail_loading')),
       error: (error, stackTrace) => AppBackground(
+        key: const ValueKey('detail_error'),
         child: AppPageScaffold(
           title: l10n.navFunctions,
           leading: AppCircleIconButton(
@@ -160,6 +157,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
       data: (event) {
         if (event == null) {
           return AppBackground(
+            key: const ValueKey('detail_not_found'),
             child: AppPageScaffold(
               title: l10n.navFunctions,
               leading: AppCircleIconButton(
@@ -200,8 +198,23 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
         );
 
         return AppBackground(
+          key: const ValueKey('detail_content'),
           child: AppPageScaffold(
             title: event.title,
+            onRefresh: () async {
+              ref.invalidate(eventByIdProvider(widget.eventId));
+              ref.invalidate(eventSummaryProvider(widget.eventId));
+              ref.invalidate(eventEntriesProvider(widget.eventId));
+              try {
+                await Future.wait([
+                  ref.read(eventByIdProvider(widget.eventId).future),
+                  ref.read(eventSummaryProvider(widget.eventId).future),
+                  ref.read(eventEntriesProvider(widget.eventId).future),
+                ]);
+              } catch (_) {
+                // Stream errors are already rendered cleanly in the screen.
+              }
+            },
             leading: AppCircleIconButton(
               tooltip: l10n.commonBackTooltip,
               icon: Icons.chevron_left,
@@ -292,7 +305,14 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                   ],
                 ),
               ),
-              if (entries.isEmpty)
+              if (entriesAsync.isLoading && !entriesAsync.hasValue)
+                const SliverPadding(
+                  padding: EdgeInsets.all(AppTokens.space24),
+                  sliver: SliverToBoxAdapter(
+                    child: Center(child: AppLoadingIndicator()),
+                  ),
+                )
+              else if (entries.isEmpty)
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppTokens.space16,
@@ -352,6 +372,13 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
           ),
         );
       },
+    );
+
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 200),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      child: body,
     );
   }
 }

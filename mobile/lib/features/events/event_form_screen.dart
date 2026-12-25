@@ -8,6 +8,7 @@ import '../../core/theme/app_tokens.dart';
 import '../../core/ui/app_background.dart';
 import '../../core/ui/app_date_picker.dart';
 import '../../core/ui/app_dropdown_field.dart';
+import '../../core/ui/app_loading_indicator.dart';
 import '../../core/ui/app_page_scaffold.dart';
 import '../../core/ui/app_top_banner.dart';
 import '../../core/ui/glass_bottom_action_bar.dart';
@@ -182,14 +183,10 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
 
     if (_isEditing) {
       final eventAsync = ref.watch(eventByIdProvider(widget.eventId!));
-      return eventAsync.when(
-        loading: () => const AppBackground(
-          child: Scaffold(
-            backgroundColor: Colors.transparent,
-            body: Center(child: CircularProgressIndicator()),
-          ),
-        ),
+      final Widget body = eventAsync.when(
+        loading: () => const AppLoadingScreen(key: ValueKey('form_loading')),
         error: (error, stackTrace) => AppBackground(
+          key: const ValueKey('form_error'),
           child: AppPageScaffold(
             title: l10n.eventFormEditTitle,
             leading: AppCircleIconButton(
@@ -209,6 +206,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
         data: (event) {
           if (event == null) {
             return AppBackground(
+              key: const ValueKey('form_not_found'),
               child: AppPageScaffold(
                 title: l10n.eventFormEditTitle,
                 leading: AppCircleIconButton(
@@ -236,8 +234,17 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
             );
           }
           _populateFromExisting(event);
-          return _buildFormScaffold(context);
+          return KeyedSubtree(
+            key: const ValueKey('form_content'),
+            child: _buildFormScaffold(context),
+          );
         },
+      );
+      return AnimatedSwitcher(
+        duration: const Duration(milliseconds: 200),
+        switchInCurve: Curves.easeOutCubic,
+        switchOutCurve: Curves.easeInCubic,
+        child: body,
       );
     }
 
@@ -262,10 +269,9 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           child: FilledButton(
             onPressed: _isSaving ? null : _save,
             child: _isSaving
-                ? const SizedBox(
-                    height: 24,
-                    width: 24,
-                    child: CircularProgressIndicator(strokeWidth: 2.5),
+                ? AppLoadingIndicator(
+                    compact: true,
+                    color: Theme.of(context).colorScheme.onPrimary,
                   )
                 : Text(l10n.eventFormSaveButton),
           ),

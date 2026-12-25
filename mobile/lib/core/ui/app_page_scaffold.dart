@@ -23,6 +23,7 @@ class AppPageScaffold extends StatefulWidget {
     this.showLanguageAction = true,
     this.scrollThreshold = 40.0,
     this.scrollController,
+    this.onRefresh,
   });
 
   final String title;
@@ -34,6 +35,7 @@ class AppPageScaffold extends StatefulWidget {
   final bool showLanguageAction;
   final double scrollThreshold;
   final ScrollController? scrollController;
+  final Future<void> Function()? onRefresh;
 
   @override
   State<AppPageScaffold> createState() => _AppPageScaffoldState();
@@ -82,7 +84,9 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
     final theme = Theme.of(context);
     final outerPadding = MediaQuery.paddingOf(context);
     final textScale = MediaQuery.textScalerOf(context).scale(1.0);
-    final compactBarHeight = (56.0 * textScale.clamp(1.0, 1.35)).ceilToDouble();
+    // 64 dp keeps 48 dp circular/pill controls concentrically inset by 8 dp on
+    // top, bottom, left, and right inside the rounded glass pill.
+    final compactBarHeight = (64.0 * textScale.clamp(1.0, 1.35)).ceilToDouble();
 
     final effectiveActions = <Widget>[
       ...?widget.actions,
@@ -104,35 +108,46 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
               math.max(outerPadding.bottom, bodyPadding.bottom);
           final fabReserve = widget.floatingActionButton != null ? 88.0 : 0.0;
 
+          final scrollView = CustomScrollView(
+            controller: _scrollController,
+            physics: const AlwaysScrollableScrollPhysics(),
+            slivers: [
+              SliverToBoxAdapter(
+                child: Padding(
+                  padding: EdgeInsets.fromLTRB(
+                    AppTokens.space16 + AppTokens.space4,
+                    topInset + compactBarHeight + AppTokens.space12,
+                    AppTokens.space16 + AppTokens.space4,
+                    AppTokens.space16,
+                  ),
+                  child: Text(
+                    widget.title,
+                    style: theme.textTheme.displaySmall,
+                  ),
+                ),
+              ),
+              ...widget.slivers,
+              SliverToBoxAdapter(
+                child: SizedBox(
+                  height: bottomClearance + fabReserve + AppTokens.space24,
+                ),
+              ),
+            ],
+          );
+
+          final bodyScroll = widget.onRefresh == null
+              ? scrollView
+              : RefreshIndicator(
+                  color: theme.colorScheme.primary,
+                  backgroundColor: theme.colorScheme.surfaceContainer,
+                  edgeOffset: topInset + compactBarHeight + AppTokens.space8,
+                  onRefresh: widget.onRefresh!,
+                  child: scrollView,
+                );
+
           return Stack(
             children: [
-              CustomScrollView(
-                controller: _scrollController,
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverToBoxAdapter(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        AppTokens.space16 + AppTokens.space4,
-                        topInset + compactBarHeight + AppTokens.space8,
-                        AppTokens.space16 + AppTokens.space4,
-                        AppTokens.space16,
-                      ),
-                      child: Text(
-                        widget.title,
-                        style: theme.textTheme.displaySmall,
-                      ),
-                    ),
-                  ),
-                  ...widget.slivers,
-                  SliverToBoxAdapter(
-                    child: SizedBox(
-                      height:
-                          bottomClearance + fabReserve + AppTokens.space24,
-                    ),
-                  ),
-                ],
-              ),
+              bodyScroll,
               if (widget.floatingActionButton != null)
                 Positioned(
                   right: AppTokens.space16,
@@ -147,8 +162,8 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
                   bottom: false,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: AppTokens.space12,
-                      vertical: AppTokens.space4,
+                      horizontal: AppTokens.space16,
+                      vertical: AppTokens.space8,
                     ),
                     child: SizedBox(
                       height: compactBarHeight,
@@ -177,20 +192,26 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
                               children: [
                                 _HeaderLeadingSlot(
                                   leading: widget.leading,
-                                  trailingCount: effectiveActions.length,
                                 ),
+                                if (widget.leading != null)
+                                  const SizedBox(width: AppTokens.space8),
                                 Expanded(
                                   child: AnimatedSwitcher(
                                     duration: const Duration(milliseconds: 180),
                                     child: _isScrolled
-                                        ? Center(
+                                        ? Align(
                                             key: const ValueKey('compact_title'),
+                                            alignment: widget.leading == null
+                                                ? Alignment.centerLeft
+                                                : Alignment.center,
                                             child: Text(
                                               widget.title,
                                               style: theme.textTheme.titleMedium,
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
-                                              textAlign: TextAlign.center,
+                                              textAlign: widget.leading == null
+                                                  ? TextAlign.start
+                                                  : TextAlign.center,
                                             ),
                                           )
                                         : const SizedBox.shrink(
@@ -200,6 +221,7 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
                                           ),
                                   ),
                                 ),
+                                const SizedBox(width: AppTokens.space8),
                                 _HeaderActionsSlot(actions: effectiveActions),
                               ],
                             ),
@@ -219,13 +241,9 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
 }
 
 class _HeaderLeadingSlot extends StatelessWidget {
-  const _HeaderLeadingSlot({
-    required this.leading,
-    required this.trailingCount,
-  });
+  const _HeaderLeadingSlot({required this.leading});
 
   final Widget? leading;
-  final int trailingCount;
 
   @override
   Widget build(BuildContext context) {
@@ -235,10 +253,7 @@ class _HeaderLeadingSlot extends StatelessWidget {
         child: Center(child: leading),
       );
     }
-    if (trailingCount == 1) {
-      return const SizedBox(width: 48);
-    }
-    return const SizedBox(width: 12);
+    return const SizedBox(width: AppTokens.space12);
   }
 }
 

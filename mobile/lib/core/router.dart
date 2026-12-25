@@ -13,6 +13,7 @@ import '../../features/settings/settings_screen.dart';
 import 'l10n/locale_controller.dart';
 import 'theme/text_scale_controller.dart';
 import 'theme/theme_controller.dart';
+import 'ui/app_loading_indicator.dart';
 import 'ui/glass_controller.dart';
 
 /// Route paths for the application.
@@ -43,9 +44,21 @@ CustomTransitionPage<void> _fastFadePage({
     key: key,
     child: child,
     transitionDuration: const Duration(milliseconds: 200),
-    reverseTransitionDuration: const Duration(milliseconds: 150),
+    reverseTransitionDuration: const Duration(milliseconds: 160),
     transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      return FadeTransition(opacity: animation, child: child);
+      final curved = animation.drive(CurveTween(curve: Curves.easeOutCubic));
+      return FadeTransition(
+        opacity: curved,
+        child: SlideTransition(
+          position: curved.drive(
+            Tween<Offset>(
+              begin: const Offset(0.03, 0),
+              end: Offset.zero,
+            ),
+          ),
+          child: child,
+        ),
+      );
     },
   );
 }
@@ -108,7 +121,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.loading,
         pageBuilder: (context, state) => _fastFadePage(
           key: state.pageKey,
-          child: const Scaffold(),
+          child: const AppLoadingScreen(),
         ),
       ),
       GoRoute(
