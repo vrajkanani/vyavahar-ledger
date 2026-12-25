@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,11 +5,15 @@ import '../../../core/l10n/formatters.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/ui/app_top_banner.dart';
-import '../../../core/ui/tactile_press.dart';
 import '../../../data/app_database.dart';
 import '../../../data/repositories/people_repository.dart';
 import '../../../data/repositories/repository_exceptions.dart';
+import '../../people/widgets/contact_pick_helper.dart';
+import '../../people/widgets/duplicate_person_sheet.dart';
+import '../../people/widgets/new_person_form.dart';
 import '../add_entry_controller.dart';
+
+export '../../people/widgets/new_person_form.dart' show RelationChipGroup;
 
 /// Person search, inline new-person creation, and duplicate confirmation sheet.
 class PersonSelectorSection extends ConsumerStatefulWidget {
@@ -18,10 +21,14 @@ class PersonSelectorSection extends ConsumerStatefulWidget {
     super.key,
     required this.entryArgs,
     required this.searchFocusNode,
+    this.initialPerson,
   });
 
   final AddEntryArgs entryArgs;
   final FocusNode searchFocusNode;
+
+  /// Optional person preselected when arriving from Person History.
+  final Person? initialPerson;
 
   @override
   ConsumerState<PersonSelectorSection> createState() =>
@@ -33,6 +40,8 @@ class _PersonSelectorSectionState extends ConsumerState<PersonSelectorSection> {
   final TextEditingController _newNameController = TextEditingController();
   final TextEditingController _newVillageController = TextEditingController();
   final TextEditingController _newPhoneController = TextEditingController();
+  bool _appliedInitialPerson = false;
+  bool _isPickingContact = false;
 
   @override
   void dispose() {
@@ -41,6 +50,27 @@ class _PersonSelectorSectionState extends ConsumerState<PersonSelectorSection> {
     _newVillageController.dispose();
     _newPhoneController.dispose();
     super.dispose();
+  }
+
+  Future<void> _pickFromContacts() async {
+    if (_isPickingContact) return;
+    setState(() => _isPickingContact = true);
+    final notifier =
+        ref.read(addEntryControllerProvider(widget.entryArgs).notifier);
+    try {
+      await pickContactIntoPersonControllers(
+        context: context,
+        ref: ref,
+        nameController: _newNameController,
+        phoneController: _newPhoneController,
+        onNameChanged: notifier.setNewPersonName,
+        onPhoneChanged: notifier.setNewPersonPhone,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isPickingContact = false);
+      }
+    }
   }
 
   Future<void> _submitNewPerson(BuildContext context) async {
@@ -61,7 +91,20 @@ class _PersonSelectorSectionState extends ConsumerState<PersonSelectorSection> {
       final result = await notifier.submitNewPerson();
       if (!context.mounted) return;
       if (result case DuplicatePeopleFound(:final matches)) {
-        await _showDuplicateSheet(context, matches);
+        final picked = await showDuplicatePersonSheet(
+          context,
+          matches: matches,
+        );
+        if (picked == null || !context.mounted) return;
+        if (picked.person != null) {
+          notifier.selectPerson(picked.person!);
+          _searchController.clear();
+        } else if (picked.addNew) {
+          final created = await notifier.submitNewPerson(allowDuplicate: true);
+          if (created is PersonCreated && context.mounted) {
+            _searchController.clear();
+          }
+        }
       } else if (result is PersonCreated) {
         _searchController.clear();
       }
@@ -84,131 +127,23 @@ class _PersonSelectorSectionState extends ConsumerState<PersonSelectorSection> {
     }
   }
 
-  Future<void> _showDuplicateSheet(
-    BuildContext context,
-    List<Person> matches,
-  ) async {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final notifier =
-        ref.read(addEntryControllerProvider(widget.entryArgs).notifier);
-
-    final picked = await showModalBottomSheet<({bool addNew, Person? person})>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      backgroundColor: colors.surfaceContainer,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(AppTokens.radiusCard),
-        ),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          top: false,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(
-              AppTokens.space16,
-              AppTokens.space24,
-              AppTokens.space16,
-              AppTokens.space24,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.addEntryDuplicateTitle,
-                  style: theme.textTheme.headlineSmall,
-                ),
-                const SizedBox(height: AppTokens.space4),
-                Text(
-                  l10n.addEntryDuplicateSubtitle,
-                  style: theme.textTheme.bodyMedium,
-                ),
-                const SizedBox(height: AppTokens.space16),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxHeight: 280),
-                  child: ListView.separated(
-                    shrinkWrap: true,
-                    itemCount: matches.length,
-                    separatorBuilder: (context, index) =>
-                        const SizedBox(height: AppTokens.space8),
-                    itemBuilder: (itemContext, index) {
-                      final match = matches[index];
-                      final details = [
-                        if (match.village != null) match.village!,
-                        if (match.phone != null) match.phone!,
-                      ].join(' · ');
-
-                      return Container(
-                        padding: const EdgeInsets.all(AppTokens.space12),
-                        decoration: BoxDecoration(
-                          color: colors.surfaceContainerHigh,
-                          borderRadius:
-                              BorderRadius.circular(AppTokens.radiusCard),
-                          border: Border.all(color: colors.outlineVariant),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Text(
-                              match.name,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            if (details.isNotEmpty) ...[
-                              const SizedBox(height: AppTokens.space4),
-                              Text(
-                                details,
-                                style: theme.textTheme.bodyMedium,
-                              ),
-                            ],
-                            const SizedBox(height: AppTokens.space12),
-                            OutlinedButton(
-                              onPressed: () => Navigator.of(sheetContext).pop(
-                                (addNew: false, person: match),
-                              ),
-                              child: Text(l10n.addEntryDuplicateSamePersonButton),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                const SizedBox(height: AppTokens.space16),
-                FilledButton(
-                  onPressed: () => Navigator.of(sheetContext).pop(
-                    (addNew: true, person: null),
-                  ),
-                  child: Text(l10n.addEntryDuplicateAddNewButton),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-
-    if (picked == null || !context.mounted) return;
-    if (picked.person != null) {
-      notifier.selectPerson(picked.person!);
-      _searchController.clear();
-    } else if (picked.addNew) {
-      final created = await notifier.submitNewPerson(allowDuplicate: true);
-      if (created is PersonCreated && context.mounted) {
-        _searchController.clear();
-      }
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final provider = addEntryControllerProvider(widget.entryArgs);
+
+    final initialPerson = widget.initialPerson;
+    if (!_appliedInitialPerson && initialPerson != null) {
+      _appliedInitialPerson = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (ref.read(provider).selectedPerson == null) {
+          ref.read(provider.notifier).selectPerson(initialPerson);
+        }
+      });
+    }
 
     final selectedPerson = ref.watch(provider.select((s) => s.selectedPerson));
     final searchQuery = ref.watch(provider.select((s) => s.searchQuery));
@@ -275,16 +210,18 @@ class _PersonSelectorSectionState extends ConsumerState<PersonSelectorSection> {
         ),
         if (inlineOpen) ...[
           const SizedBox(height: AppTokens.space12),
-          _InlineNewPersonPanel(
+          NewPersonForm(
             nameController: _newNameController,
             villageController: _newVillageController,
             phoneController: _newPhoneController,
             selectedRelation: newPersonRelation,
             isSubmitting: isCreatingPerson,
+            isPickingContact: _isPickingContact,
             onNameChanged: notifier.setNewPersonName,
             onVillageChanged: notifier.setNewPersonVillage,
             onPhoneChanged: notifier.setNewPersonPhone,
             onRelationTap: notifier.toggleNewPersonRelation,
+            onPickFromContacts: _pickFromContacts,
             onCancel: notifier.closeInlineNewPerson,
             onSubmit: () => _submitNewPerson(context),
           ),
@@ -497,229 +434,6 @@ class _PersonSuggestionTile extends StatelessWidget {
                 color: colors.onSurfaceVariant,
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _InlineNewPersonPanel extends StatelessWidget {
-  const _InlineNewPersonPanel({
-    required this.nameController,
-    required this.villageController,
-    required this.phoneController,
-    required this.selectedRelation,
-    required this.isSubmitting,
-    required this.onNameChanged,
-    required this.onVillageChanged,
-    required this.onPhoneChanged,
-    required this.onRelationTap,
-    required this.onCancel,
-    required this.onSubmit,
-  });
-
-  final TextEditingController nameController;
-  final TextEditingController villageController;
-  final TextEditingController phoneController;
-  final String? selectedRelation;
-  final bool isSubmitting;
-  final ValueChanged<String> onNameChanged;
-  final ValueChanged<String> onVillageChanged;
-  final ValueChanged<String> onPhoneChanged;
-  final ValueChanged<String> onRelationTap;
-  final VoidCallback onCancel;
-  final VoidCallback onSubmit;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppTokens.space16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              l10n.addEntryNewPersonHeading,
-              style: theme.textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppTokens.space12),
-            TextField(
-              controller: nameController,
-              textInputAction: TextInputAction.next,
-              onChanged: onNameChanged,
-              decoration: InputDecoration(
-                labelText: l10n.addEntryPersonNameLabel,
-              ),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            TextField(
-              controller: villageController,
-              textInputAction: TextInputAction.next,
-              onChanged: onVillageChanged,
-              decoration: InputDecoration(
-                labelText: l10n.addEntryPersonVillageLabel,
-              ),
-            ),
-            const SizedBox(height: AppTokens.space12),
-            TextField(
-              controller: phoneController,
-              keyboardType: TextInputType.phone,
-              textInputAction: TextInputAction.done,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-              onChanged: onPhoneChanged,
-              decoration: InputDecoration(
-                labelText: l10n.addEntryPersonPhoneLabel,
-              ),
-            ),
-            const SizedBox(height: AppTokens.space16),
-            Text(
-              l10n.addEntryRelationLabel,
-              style: theme.textTheme.labelMedium,
-            ),
-            const SizedBox(height: AppTokens.space8),
-            RelationChipGroup(
-              selectedRelation: selectedRelation,
-              onTapRelation: onRelationTap,
-            ),
-            const SizedBox(height: AppTokens.space16),
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: isSubmitting ? null : onCancel,
-                    child: Text(l10n.commonCancel),
-                  ),
-                ),
-                const SizedBox(width: AppTokens.space8),
-                Expanded(
-                  child: FilledButton(
-                    onPressed: isSubmitting ? null : onSubmit,
-                    child: Text(l10n.addEntryAddPersonButton),
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Shared selectable relation chips (`mama`, `kaka`, `friend`, `neighbour`,
-/// `other`), reused on both the inline new-person panel and main form.
-class RelationChipGroup extends StatelessWidget {
-  const RelationChipGroup({
-    super.key,
-    required this.selectedRelation,
-    required this.onTapRelation,
-  });
-
-  final String? selectedRelation;
-  final ValueChanged<String> onTapRelation;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
-
-    return Wrap(
-      spacing: AppTokens.space8,
-      runSpacing: AppTokens.space8,
-      children: [
-        for (final key in PersonRelations.all)
-          _RelationPillChip(
-            label: localizedPersonRelationLabel(l10n, key),
-            selected: selectedRelation == key,
-            colors: colors,
-            isDark: isDark,
-            theme: theme,
-            onTap: () => onTapRelation(key),
-          ),
-      ],
-    );
-  }
-}
-
-class _RelationPillChip extends StatefulWidget {
-  const _RelationPillChip({
-    required this.label,
-    required this.selected,
-    required this.colors,
-    required this.isDark,
-    required this.theme,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool selected;
-  final ColorScheme colors;
-  final bool isDark;
-  final ThemeData theme;
-  final VoidCallback onTap;
-
-  @override
-  State<_RelationPillChip> createState() => _RelationPillChipState();
-}
-
-class _RelationPillChipState extends State<_RelationPillChip> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final pillRadius = BorderRadius.circular(AppTokens.radiusPill);
-    final bg = widget.selected
-        ? widget.colors.primary
-        : widget.colors.surfaceContainer;
-    final border = widget.selected
-        ? widget.colors.primary
-        : widget.colors.outline;
-    final fg = widget.selected
-        ? widget.colors.onPrimary
-        : widget.colors.onSurface;
-
-    return Semantics(
-      button: true,
-      selected: widget.selected,
-      label: widget.label,
-      child: TactilePressEffect(
-        pressed: _pressed,
-        borderRadius: pillRadius,
-        child: Material(
-          color: bg,
-          shape: StadiumBorder(
-            side: BorderSide(color: border, width: widget.selected ? 1.5 : 1),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: widget.onTap,
-            onHighlightChanged: (v) => setState(() => _pressed = v),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 48),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.space16,
-                  vertical: AppTokens.space8,
-                ),
-                child: Center(
-                  widthFactor: 1.0,
-                  child: Text(
-                    widget.label,
-                    style: widget.theme.textTheme.labelMedium?.copyWith(
-                      color: fg,
-                      fontWeight:
-                          widget.selected ? FontWeight.w700 : FontWeight.w600,
-                    ),
-                  ),
-                ),
-              ),
-            ),
           ),
         ),
       ),

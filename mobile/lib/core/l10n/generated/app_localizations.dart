@@ -926,6 +926,184 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Given'**
   String get entryDirectionGivenBadge;
+
+  /// Hint text for searching people on the People tab
+  ///
+  /// In en, this message translates to:
+  /// **'Search name, village, or phone'**
+  String get peopleSearchHint;
+
+  /// People count subtitle below the People tab large title
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 people} =1{1 person} other{{count} people}}'**
+  String peopleCountLabel(int count);
+
+  /// Empty state title when People search returns no rows
+  ///
+  /// In en, this message translates to:
+  /// **'No people match your search'**
+  String get peopleSearchEmptyTitle;
+
+  /// Empty state body when People search returns no rows
+  ///
+  /// In en, this message translates to:
+  /// **'Try another name, village, or phone number.'**
+  String get peopleSearchEmptyMessage;
+
+  /// Heading inside the Add person bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Add person'**
+  String get peopleAddPersonSheetTitle;
+
+  /// Heading inside the Edit person bottom sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Edit person'**
+  String get peopleEditPersonTitle;
+
+  /// Button label to dial a person's phone number
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get personHistoryCallButton;
+
+  /// Banner message if launching tel: link fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the phone dialer.'**
+  String get personHistoryCallError;
+
+  /// Label for total money received from a person
+  ///
+  /// In en, this message translates to:
+  /// **'Total received'**
+  String get personHistoryTotalReceived;
+
+  /// Label for total money given to a person
+  ///
+  /// In en, this message translates to:
+  /// **'Total given'**
+  String get personHistoryTotalGiven;
+
+  /// Summary line showing the newest received entry with this person
+  ///
+  /// In en, this message translates to:
+  /// **'Last received: {value} · {eventTitle} · {date}'**
+  String personHistoryLastReceived(
+    String value,
+    String eventTitle,
+    String date,
+  );
+
+  /// Summary line showing the newest given entry with this person
+  ///
+  /// In en, this message translates to:
+  /// **'Last given: {value} · {eventTitle} · {date}'**
+  String personHistoryLastGiven(String value, String eventTitle, String date);
+
+  /// Primary button on Person History to choose a function and add an entry
+  ///
+  /// In en, this message translates to:
+  /// **'Add entry for this person'**
+  String get personHistoryAddEntryButton;
+
+  /// Section heading above entries timeline on Person History
+  ///
+  /// In en, this message translates to:
+  /// **'Vyavahar timeline'**
+  String get personHistoryTimelineHeading;
+
+  /// Empty state text when a person has zero entries
+  ///
+  /// In en, this message translates to:
+  /// **'No entries with this person yet.'**
+  String get personHistoryNoEntries;
+
+  /// Shown if the person was deleted or missing
+  ///
+  /// In en, this message translates to:
+  /// **'This person could not be found.'**
+  String get personHistoryNotFound;
+
+  /// Confirmation dialog title when deleting a person
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this person?'**
+  String get personDeleteConfirmTitle;
+
+  /// Confirmation dialog body when deleting a person
+  ///
+  /// In en, this message translates to:
+  /// **'You can delete {name} only if there are no entries for them.'**
+  String personDeleteConfirmMessage(String name);
+
+  /// Message shown when deleting a person fails due to active entries
+  ///
+  /// In en, this message translates to:
+  /// **'Please delete the entries for this person first before deleting them.'**
+  String get personDeleteBlockedHasEntries;
+
+  /// Title of bottom sheet to pick a function before adding an entry
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a function'**
+  String get personFunctionPickerTitle;
+
+  /// Hint text in function picker search field
+  ///
+  /// In en, this message translates to:
+  /// **'Search functions'**
+  String get personFunctionPickerSearchHint;
+
+  /// Empty message inside function picker sheet
+  ///
+  /// In en, this message translates to:
+  /// **'No functions found.'**
+  String get personFunctionPickerEmpty;
+
+  /// Hint inside function picker sheet when there are no functions
+  ///
+  /// In en, this message translates to:
+  /// **'Create a function first from the Functions tab.'**
+  String get personFunctionPickerCreateHint;
+
+  /// Button label inside person add/edit form to pick a contact from device Contacts app
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from contacts'**
+  String get personPickFromContactsButton;
+
+  /// Banner message shown if user denies Contacts permission when tapping Pick from contacts
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts permission is needed to pick a phone number.'**
+  String get personContactPermissionDenied;
+
+  /// Banner action button to open app settings when Contacts permission is permanently denied
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get personContactOpenSettingsButton;
+
+  /// Banner message when a picked device contact has no phone number
+  ///
+  /// In en, this message translates to:
+  /// **'The selected contact has no phone number.'**
+  String get personContactNoPhoneError;
+
+  /// Sheet title when a picked device contact has multiple phone numbers
+  ///
+  /// In en, this message translates to:
+  /// **'Choose phone number'**
+  String get personContactChooseNumberTitle;
+
+  /// Fallback banner message when opening device contacts fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open contacts.'**
+  String get personContactPickerError;
 }
 
 class _AppLocalizationsDelegate

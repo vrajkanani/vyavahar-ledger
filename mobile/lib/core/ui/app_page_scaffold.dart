@@ -15,6 +15,7 @@ class AppPageScaffold extends StatefulWidget {
   const AppPageScaffold({
     super.key,
     required this.title,
+    this.titleSubtitle,
     required this.slivers,
     this.leading,
     this.actions,
@@ -27,6 +28,7 @@ class AppPageScaffold extends StatefulWidget {
   });
 
   final String title;
+  final String? titleSubtitle;
   final List<Widget> slivers;
   final Widget? leading;
   final List<Widget>? actions;
@@ -120,9 +122,23 @@ class _AppPageScaffoldState extends State<AppPageScaffold> {
                     AppTokens.space16 + AppTokens.space4,
                     AppTokens.space16,
                   ),
-                  child: Text(
-                    widget.title,
-                    style: theme.textTheme.displaySmall,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.title,
+                        style: theme.textTheme.displaySmall,
+                      ),
+                      if (widget.titleSubtitle != null) ...[
+                        const SizedBox(height: AppTokens.space4),
+                        Text(
+                          widget.titleSubtitle!,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontFeatures: const [FontFeature.tabularFigures()],
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
               ),

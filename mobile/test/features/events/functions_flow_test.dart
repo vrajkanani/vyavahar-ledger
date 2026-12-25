@@ -202,7 +202,7 @@ void main() {
   });
 
   testWidgets(
-      'shows detail summary, read-only entries, coming soon button, and blocked delete message',
+      'shows detail summary, entry list, and blocked delete message until entries are removed',
       (WidgetTester tester) async {
     late String cashEntryId;
     late String giftEntryId;

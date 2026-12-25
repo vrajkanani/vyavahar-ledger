@@ -7,7 +7,8 @@ import '../../features/events/event_detail_screen.dart';
 import '../../features/events/event_form_screen.dart';
 import '../../features/events/functions_screen.dart';
 import '../../features/home/home_shell_screen.dart';
-import '../../features/home/tab_placeholders.dart';
+import '../../features/people/people_screen.dart';
+import '../../features/people/person_history_screen.dart';
 import '../../features/settings/language_picker_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import 'l10n/locale_controller.dart';
@@ -27,7 +28,11 @@ abstract final class AppRoutes {
 
   static String eventDetail(String eventId) => '/events/$eventId';
   static String eventEdit(String eventId) => '/events/$eventId/edit';
-  static String entryCreate(String eventId) => '/events/$eventId/entries/new';
+  static String personDetail(String personId) => '/people/$personId';
+  static String entryCreate(String eventId, {String? personId}) =>
+      personId == null
+          ? '/events/$eventId/entries/new'
+          : '/events/$eventId/entries/new?personId=${Uri.encodeQueryComponent(personId)}';
   static String entryEdit(String eventId, String entryId) =>
       '/events/$eventId/entries/$entryId/edit';
 }
@@ -149,7 +154,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.people,
-                builder: (context, state) => const PeoplePlaceholderScreen(),
+                builder: (context, state) => const PeopleScreen(),
               ),
             ],
           ),
@@ -189,11 +194,21 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(
+        path: '/people/:personId',
+        pageBuilder: (context, state) => _fastFadePage(
+          key: state.pageKey,
+          child: PersonHistoryScreen(
+            personId: state.pathParameters['personId']!,
+          ),
+        ),
+      ),
+      GoRoute(
         path: '/events/:eventId/entries/new',
         pageBuilder: (context, state) => _fastFadePage(
           key: state.pageKey,
           child: AddEntryScreen(
             eventId: state.pathParameters['eventId']!,
+            initialPersonId: state.uri.queryParameters['personId'],
           ),
         ),
       ),

@@ -464,4 +464,115 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get entryDirectionGivenBadge => 'આપ્યા';
+
+  @override
+  String get peopleSearchHint => 'નામ, ગામ અથવા ફોન નંબર શોધો';
+
+  @override
+  String peopleCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count વ્યક્તિઓ',
+      one: '1 વ્યક્તિ',
+      zero: '0 વ્યક્તિ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get peopleSearchEmptyTitle => 'તમારી શોધ મુજબ કોઈ વ્યક્તિ મળ્યા નથી';
+
+  @override
+  String get peopleSearchEmptyMessage =>
+      'બીજું નામ, ગામ અથવા ફોન નંબર શોધી જુઓ.';
+
+  @override
+  String get peopleAddPersonSheetTitle => 'વ્યક્તિ ઉમેરો';
+
+  @override
+  String get peopleEditPersonTitle => 'વ્યક્તિની વિગત સુધારો';
+
+  @override
+  String get personHistoryCallButton => 'કોલ કરો';
+
+  @override
+  String get personHistoryCallError => 'ફોન ડાયલર ખોલી શકાયું નથી.';
+
+  @override
+  String get personHistoryTotalReceived => 'કુલ મળેલા';
+
+  @override
+  String get personHistoryTotalGiven => 'કુલ આપેલા';
+
+  @override
+  String personHistoryLastReceived(
+    String value,
+    String eventTitle,
+    String date,
+  ) {
+    return 'છેલ્લે મળ્યા: $value · $eventTitle · $date';
+  }
+
+  @override
+  String personHistoryLastGiven(String value, String eventTitle, String date) {
+    return 'છેલ્લે આપ્યા: $value · $eventTitle · $date';
+  }
+
+  @override
+  String get personHistoryAddEntryButton => 'આ વ્યક્તિ માટે નોંધ ઉમેરો';
+
+  @override
+  String get personHistoryTimelineHeading => 'વ્યવહાર યાદી';
+
+  @override
+  String get personHistoryNoEntries => 'આ વ્યક્તિ સાથે હજુ કોઈ નોંધ નથી.';
+
+  @override
+  String get personHistoryNotFound => 'આ વ્યક્તિ મળી શક્યા નથી.';
+
+  @override
+  String get personDeleteConfirmTitle => 'શું આ વ્યક્તિને હટાવવા છે?';
+
+  @override
+  String personDeleteConfirmMessage(String name) {
+    return '$name ને ત્યારે જ હટાવી શકાય જ્યારે તેમની કોઈ નોંધ ન હોય.';
+  }
+
+  @override
+  String get personDeleteBlockedHasEntries =>
+      'પહેલા આ વ્યક્તિની બધી નોંધો હટાવો, પછી તેમને હટાવી શકશો.';
+
+  @override
+  String get personFunctionPickerTitle => 'પ્રસંગ પસંદ કરો';
+
+  @override
+  String get personFunctionPickerSearchHint => 'પ્રસંગ શોધો';
+
+  @override
+  String get personFunctionPickerEmpty => 'કોઈ પ્રસંગ મળ્યો નથી.';
+
+  @override
+  String get personFunctionPickerCreateHint =>
+      'પહેલા પ્રસંગ ટૅબમાંથી નવો પ્રસંગ બનાવો.';
+
+  @override
+  String get personPickFromContactsButton => 'કોન્ટેક્ટ્સમાંથી પસંદ કરો';
+
+  @override
+  String get personContactPermissionDenied =>
+      'ફોન નંબર પસંદ કરવા માટે કોન્ટેક્ટ્સની પરવાનગી જરૂરી છે.';
+
+  @override
+  String get personContactOpenSettingsButton => 'સેટિંગ્સ';
+
+  @override
+  String get personContactNoPhoneError =>
+      'પસંદ કરેલા કોન્ટેક્ટમાં કોઈ ફોન નંબર નથી.';
+
+  @override
+  String get personContactChooseNumberTitle => 'ફોન નંબર પસંદ કરો';
+
+  @override
+  String get personContactPickerError => 'કોન્ટેક્ટ્સ ખોલી શકાયા નથી.';
 }

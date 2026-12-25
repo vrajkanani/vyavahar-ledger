@@ -13,6 +13,7 @@ class EmptyState extends StatelessWidget {
     required this.description,
     this.actionLabel,
     this.onAction,
+    this.actionIcon = Icons.add_circle_outline,
   });
 
   final IconData icon;
@@ -20,6 +21,7 @@ class EmptyState extends StatelessWidget {
   final String description;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final IconData actionIcon;
 
   @override
   Widget build(BuildContext context) {
@@ -70,7 +72,7 @@ class EmptyState extends StatelessWidget {
                 const SizedBox(height: AppTokens.space24),
                 FilledButton.icon(
                   onPressed: onAction,
-                  icon: const Icon(Icons.add_circle_outline, size: 22),
+                  icon: Icon(actionIcon, size: 22),
                   label: Text(actionLabel!),
                 ),
               ],

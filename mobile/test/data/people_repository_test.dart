@@ -298,4 +298,62 @@ void main() {
         await peopleRepo.watchPeopleWithLastExchange(limit: 2).first;
     expect(limited, hasLength(2));
   });
+
+  test('watchActivePeople searches by name, village, and phone digits with Gujarati & LIKE escaping',
+      () async {
+    final ramesh = (await peopleRepo.create(
+      name: 'રમેશભાઈ પટેલ',
+      village: 'Morbi',
+      phone: '9825012345',
+      relation: PersonRelations.mama,
+    ) as PersonCreated)
+        .person;
+    final suresh = (await peopleRepo.create(
+      name: 'Suresh Shah',
+      village: 'Rajkot',
+      phone: '9900112233',
+    ) as PersonCreated)
+        .person;
+    final kiran = (await peopleRepo.create(
+      name: 'Kiran 100%',
+      village: 'Surat',
+    ) as PersonCreated)
+        .person;
+
+    final all = await peopleRepo.watchActivePeople().first;
+    expect(all.map((p) => p.id).toList(), hasLength(3));
+
+    // Gujarati name search
+    expect(
+      (await peopleRepo.watchActivePeople(query: 'રમેશ').first)
+          .map((e) => e.id),
+      [ramesh.id],
+    );
+    // Village search (case-insensitive)
+    expect(
+      (await peopleRepo.watchActivePeople(query: 'rajkot').first)
+          .map((e) => e.id),
+      [suresh.id],
+    );
+    // Phone digits search
+    expect(
+      (await peopleRepo.watchActivePeople(query: '12345').first)
+          .map((e) => e.id),
+      [ramesh.id],
+    );
+    expect(
+      (await peopleRepo.watchActivePeople(query: '9900 11').first)
+          .map((e) => e.id),
+      [suresh.id],
+    );
+    // Escaped LIKE wildcard '%'
+    expect(
+      (await peopleRepo.watchActivePeople(query: '100%').first)
+          .map((e) => e.id),
+      [kiran.id],
+    );
+    // watchPersonById
+    expect((await peopleRepo.watchPersonById(ramesh.id).first)?.id, ramesh.id);
+    expect(await peopleRepo.watchPersonById('missing').first, isNull);
+  });
 }

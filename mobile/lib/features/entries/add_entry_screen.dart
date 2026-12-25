@@ -18,6 +18,7 @@ import '../../data/repositories/entries_repository.dart';
 import '../../data/repositories/providers.dart';
 import '../../data/repositories/repository_exceptions.dart';
 import '../events/events_providers.dart';
+import '../people/people_providers.dart';
 import 'add_entry_controller.dart';
 import 'widgets/amount_keypad_section.dart';
 import 'widgets/history_hint_banner.dart';
@@ -35,16 +36,19 @@ class AddEntryResult {
 }
 
 /// Fast single-handed screen for recording or editing a cash/gift vyavahar
-/// entry. Pass [entryId] to open in edit mode.
+/// entry. Pass [entryId] to open in edit mode, or [initialPersonId] to
+/// preselect a person when creating an entry from Person History.
 class AddEntryScreen extends ConsumerStatefulWidget {
   const AddEntryScreen({
     super.key,
     required this.eventId,
     this.entryId,
+    this.initialPersonId,
   });
 
   final String eventId;
   final String? entryId;
+  final String? initialPersonId;
 
   @override
   ConsumerState<AddEntryScreen> createState() => _AddEntryScreenState();
@@ -196,6 +200,10 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
     final existingAsync = _isEditing
         ? ref.watch(entryWithPersonProvider(widget.entryId!))
         : const AsyncData<EntryWithPerson?>(null);
+    final initialPersonAsync =
+        (!_isEditing && widget.initialPersonId != null)
+            ? ref.watch(personByIdProvider(widget.initialPersonId!))
+            : const AsyncData<Person?>(null);
 
     final screenTitle = _isEditing ? l10n.editEntryTitle : l10n.addEntryTitle;
 
@@ -208,7 +216,11 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
       );
     }
 
-    if (eventAsync.isLoading || (_isEditing && existingAsync.isLoading)) {
+    if (eventAsync.isLoading ||
+        (_isEditing && existingAsync.isLoading) ||
+        (!_isEditing &&
+            widget.initialPersonId != null &&
+            initialPersonAsync.isLoading)) {
       return wrapTransition(
         const AppLoadingScreen(key: ValueKey('entry_loading')),
       );
@@ -332,6 +344,7 @@ class _AddEntryScreenState extends ConsumerState<AddEntryScreen> {
                         PersonSelectorSection(
                           entryArgs: _entryArgs,
                           searchFocusNode: _searchFocusNode,
+                          initialPerson: initialPersonAsync.value,
                         ),
                         const SizedBox(height: AppTokens.space16),
                         HistoryHintBanner(

@@ -168,15 +168,45 @@ class PeopleRepository {
     });
   }
 
-  /// Watches all active people sorted alphabetically by name.
-  Stream<List<Person>> watchActivePeople() {
+  /// Watches active people sorted alphabetically by name, optionally filtered
+  /// by [query] across name, village, and phone digits (case-insensitive,
+  /// LIKE-wildcard-escaped, UTF-8/Gujarati safe).
+  Stream<List<Person>> watchActivePeople({String query = ''}) {
+    final trimmed = query.trim();
+    final select = _db.select(_db.people);
+    if (trimmed.isEmpty) {
+      select.where((t) => t.deletedAt.isNull());
+    } else {
+      final textPattern = '%${escapeLikePattern(trimmed)}%';
+      final digitsOnly = trimmed.replaceAll(RegExp(r'\D'), '');
+      final hasExtraDigits = digitsOnly.isNotEmpty && digitsOnly != trimmed;
+
+      select.where((t) {
+        Expression<bool> match = t.name.like(textPattern, escapeChar: r'\') |
+            t.village.like(textPattern, escapeChar: r'\') |
+            t.phone.like(textPattern, escapeChar: r'\');
+        if (hasExtraDigits) {
+          match = match |
+              t.phone.like(
+                '%${escapeLikePattern(digitsOnly)}%',
+                escapeChar: r'\',
+              );
+        }
+        return t.deletedAt.isNull() & match;
+      });
+    }
+    select.orderBy([
+      (t) => OrderingTerm.asc(t.name.lower()),
+      (t) => OrderingTerm.asc(t.name),
+    ]);
+    return select.watch();
+  }
+
+  /// Watches a single active [Person] by [id], or `null` if missing/deleted.
+  Stream<Person?> watchPersonById(String id) {
     final query = _db.select(_db.people)
-      ..where((t) => t.deletedAt.isNull())
-      ..orderBy([
-        (t) => OrderingTerm.asc(t.name.lower()),
-        (t) => OrderingTerm.asc(t.name),
-      ]);
-    return query.watch();
+      ..where((t) => t.id.equals(id) & t.deletedAt.isNull());
+    return query.watchSingleOrNull();
   }
 
   /// Watches active people whose name matches [query] (case-insensitive,

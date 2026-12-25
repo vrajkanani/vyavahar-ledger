@@ -84,6 +84,7 @@ class SegmentedTabBar<T> extends StatelessWidget {
                     child: _SegmentButton(
                       option: options[i],
                       selected: options[i].value == selectedValue,
+                      compact: count >= 3,
                       onTap: () => onChanged(options[i].value),
                     ),
                   ),
@@ -100,11 +101,13 @@ class _SegmentButton<T> extends StatefulWidget {
   const _SegmentButton({
     required this.option,
     required this.selected,
+    required this.compact,
     required this.onTap,
   });
 
   final SegmentedTabOption<T> option;
   final bool selected;
+  final bool compact;
   final VoidCallback onTap;
 
   @override
@@ -140,8 +143,9 @@ class _SegmentButtonState<T> extends State<_SegmentButton<T>> {
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 56),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppTokens.space12,
+                padding: EdgeInsets.symmetric(
+                  horizontal:
+                      widget.compact ? AppTokens.space8 : AppTokens.space12,
                   vertical: AppTokens.space8,
                 ),
                 child: Row(
@@ -155,10 +159,14 @@ class _SegmentButtonState<T> extends State<_SegmentButton<T>> {
                       child: Text(
                         widget.option.label,
                         textAlign: TextAlign.center,
-                        style: theme.textTheme.labelLarge?.copyWith(
+                        style: (widget.compact
+                                ? theme.textTheme.labelMedium
+                                : theme.textTheme.labelLarge)
+                            ?.copyWith(
                           color: fg,
                           fontWeight:
                               selected ? FontWeight.w700 : FontWeight.w600,
+                          fontFeatures: const [FontFeature.tabularFigures()],
                         ),
                       ),
                     ),

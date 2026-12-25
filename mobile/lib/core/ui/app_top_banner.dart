@@ -17,6 +17,14 @@ enum AppBannerTone {
 
 OverlayEntry? _activeTopBannerEntry;
 
+/// Dismisses any currently visible banner immediately.
+void dismissAppTopBanner() {
+  if (_activeTopBannerEntry?.mounted ?? false) {
+    _activeTopBannerEntry!.remove();
+  }
+  _activeTopBannerEntry = null;
+}
+
 /// Displays a floating alert/warning/info banner at the bottom of the screen,
 /// positioned cleanly above any bottom action bar or floating bottom nav pill
 /// so header actions are never obscured. Replaces any currently visible banner
@@ -40,10 +48,7 @@ void showAppTopBanner(
       )?.commonDismissTooltip ??
       '';
 
-  if (_activeTopBannerEntry?.mounted ?? false) {
-    _activeTopBannerEntry!.remove();
-  }
-  _activeTopBannerEntry = null;
+  dismissAppTopBanner();
 
   late final OverlayEntry entry;
   entry = OverlayEntry(

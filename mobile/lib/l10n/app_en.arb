@@ -629,5 +629,153 @@
   "entryDirectionGivenBadge": "Given",
   "@entryDirectionGivenBadge": {
     "description": "Short pill label on a given entry row"
+  },
+  "peopleSearchHint": "Search name, village, or phone",
+  "@peopleSearchHint": {
+    "description": "Hint text for searching people on the People tab"
+  },
+  "peopleCountLabel": "{count, plural, =0{0 people} =1{1 person} other{{count} people}}",
+  "@peopleCountLabel": {
+    "description": "People count subtitle below the People tab large title",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "peopleSearchEmptyTitle": "No people match your search",
+  "@peopleSearchEmptyTitle": {
+    "description": "Empty state title when People search returns no rows"
+  },
+  "peopleSearchEmptyMessage": "Try another name, village, or phone number.",
+  "@peopleSearchEmptyMessage": {
+    "description": "Empty state body when People search returns no rows"
+  },
+  "peopleAddPersonSheetTitle": "Add person",
+  "@peopleAddPersonSheetTitle": {
+    "description": "Heading inside the Add person bottom sheet"
+  },
+  "peopleEditPersonTitle": "Edit person",
+  "@peopleEditPersonTitle": {
+    "description": "Heading inside the Edit person bottom sheet"
+  },
+  "personHistoryCallButton": "Call",
+  "@personHistoryCallButton": {
+    "description": "Button label to dial a person's phone number"
+  },
+  "personHistoryCallError": "Could not open the phone dialer.",
+  "@personHistoryCallError": {
+    "description": "Banner message if launching tel: link fails"
+  },
+  "personHistoryTotalReceived": "Total received",
+  "@personHistoryTotalReceived": {
+    "description": "Label for total money received from a person"
+  },
+  "personHistoryTotalGiven": "Total given",
+  "@personHistoryTotalGiven": {
+    "description": "Label for total money given to a person"
+  },
+  "personHistoryLastReceived": "Last received: {value} · {eventTitle} · {date}",
+  "@personHistoryLastReceived": {
+    "description": "Summary line showing the newest received entry with this person",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "eventTitle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personHistoryLastGiven": "Last given: {value} · {eventTitle} · {date}",
+  "@personHistoryLastGiven": {
+    "description": "Summary line showing the newest given entry with this person",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "eventTitle": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "personHistoryAddEntryButton": "Add entry for this person",
+  "@personHistoryAddEntryButton": {
+    "description": "Primary button on Person History to choose a function and add an entry"
+  },
+  "personHistoryTimelineHeading": "Vyavahar timeline",
+  "@personHistoryTimelineHeading": {
+    "description": "Section heading above entries timeline on Person History"
+  },
+  "personHistoryNoEntries": "No entries with this person yet.",
+  "@personHistoryNoEntries": {
+    "description": "Empty state text when a person has zero entries"
+  },
+  "personHistoryNotFound": "This person could not be found.",
+  "@personHistoryNotFound": {
+    "description": "Shown if the person was deleted or missing"
+  },
+  "personDeleteConfirmTitle": "Delete this person?",
+  "@personDeleteConfirmTitle": {
+    "description": "Confirmation dialog title when deleting a person"
+  },
+  "personDeleteConfirmMessage": "You can delete {name} only if there are no entries for them.",
+  "@personDeleteConfirmMessage": {
+    "description": "Confirmation dialog body when deleting a person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "personDeleteBlockedHasEntries": "Please delete the entries for this person first before deleting them.",
+  "@personDeleteBlockedHasEntries": {
+    "description": "Message shown when deleting a person fails due to active entries"
+  },
+  "personFunctionPickerTitle": "Choose a function",
+  "@personFunctionPickerTitle": {
+    "description": "Title of bottom sheet to pick a function before adding an entry"
+  },
+  "personFunctionPickerSearchHint": "Search functions",
+  "@personFunctionPickerSearchHint": {
+    "description": "Hint text in function picker search field"
+  },
+  "personFunctionPickerEmpty": "No functions found.",
+  "@personFunctionPickerEmpty": {
+    "description": "Empty message inside function picker sheet"
+  },
+  "personFunctionPickerCreateHint": "Create a function first from the Functions tab.",
+  "@personFunctionPickerCreateHint": {
+    "description": "Hint inside function picker sheet when there are no functions"
+  },
+  "personPickFromContactsButton": "Pick from contacts",
+  "@personPickFromContactsButton": {
+    "description": "Button label inside person add/edit form to pick a contact from device Contacts app"
+  },
+  "personContactPermissionDenied": "Contacts permission is needed to pick a phone number.",
+  "@personContactPermissionDenied": {
+    "description": "Banner message shown if user denies Contacts permission when tapping Pick from contacts"
+  },
+  "personContactOpenSettingsButton": "Settings",
+  "@personContactOpenSettingsButton": {
+    "description": "Banner action button to open app settings when Contacts permission is permanently denied"
+  },
+  "personContactNoPhoneError": "The selected contact has no phone number.",
+  "@personContactNoPhoneError": {
+    "description": "Banner message when a picked device contact has no phone number"
+  },
+  "personContactChooseNumberTitle": "Choose phone number",
+  "@personContactChooseNumberTitle": {
+    "description": "Sheet title when a picked device contact has multiple phone numbers"
+  },
+  "personContactPickerError": "Could not open contacts.",
+  "@personContactPickerError": {
+    "description": "Fallback banner message when opening device contacts fails"
   }
 }

@@ -161,6 +161,7 @@ class _FunctionsScreenState extends ConsumerState<FunctionsScreen>
         },
         floatingActionButton: hasItems
             ? FloatingActionButton(
+                heroTag: 'functions_fab',
                 tooltip: l10n.functionsCreateButton,
                 backgroundColor: colors.primary,
                 foregroundColor: colors.onPrimary,

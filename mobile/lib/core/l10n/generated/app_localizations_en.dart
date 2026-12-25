@@ -479,4 +479,115 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get entryDirectionGivenBadge => 'Given';
+
+  @override
+  String get peopleSearchHint => 'Search name, village, or phone';
+
+  @override
+  String peopleCountLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+      zero: '0 people',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get peopleSearchEmptyTitle => 'No people match your search';
+
+  @override
+  String get peopleSearchEmptyMessage =>
+      'Try another name, village, or phone number.';
+
+  @override
+  String get peopleAddPersonSheetTitle => 'Add person';
+
+  @override
+  String get peopleEditPersonTitle => 'Edit person';
+
+  @override
+  String get personHistoryCallButton => 'Call';
+
+  @override
+  String get personHistoryCallError => 'Could not open the phone dialer.';
+
+  @override
+  String get personHistoryTotalReceived => 'Total received';
+
+  @override
+  String get personHistoryTotalGiven => 'Total given';
+
+  @override
+  String personHistoryLastReceived(
+    String value,
+    String eventTitle,
+    String date,
+  ) {
+    return 'Last received: $value · $eventTitle · $date';
+  }
+
+  @override
+  String personHistoryLastGiven(String value, String eventTitle, String date) {
+    return 'Last given: $value · $eventTitle · $date';
+  }
+
+  @override
+  String get personHistoryAddEntryButton => 'Add entry for this person';
+
+  @override
+  String get personHistoryTimelineHeading => 'Vyavahar timeline';
+
+  @override
+  String get personHistoryNoEntries => 'No entries with this person yet.';
+
+  @override
+  String get personHistoryNotFound => 'This person could not be found.';
+
+  @override
+  String get personDeleteConfirmTitle => 'Delete this person?';
+
+  @override
+  String personDeleteConfirmMessage(String name) {
+    return 'You can delete $name only if there are no entries for them.';
+  }
+
+  @override
+  String get personDeleteBlockedHasEntries =>
+      'Please delete the entries for this person first before deleting them.';
+
+  @override
+  String get personFunctionPickerTitle => 'Choose a function';
+
+  @override
+  String get personFunctionPickerSearchHint => 'Search functions';
+
+  @override
+  String get personFunctionPickerEmpty => 'No functions found.';
+
+  @override
+  String get personFunctionPickerCreateHint =>
+      'Create a function first from the Functions tab.';
+
+  @override
+  String get personPickFromContactsButton => 'Pick from contacts';
+
+  @override
+  String get personContactPermissionDenied =>
+      'Contacts permission is needed to pick a phone number.';
+
+  @override
+  String get personContactOpenSettingsButton => 'Settings';
+
+  @override
+  String get personContactNoPhoneError =>
+      'The selected contact has no phone number.';
+
+  @override
+  String get personContactChooseNumberTitle => 'Choose phone number';
+
+  @override
+  String get personContactPickerError => 'Could not open contacts.';
 }
